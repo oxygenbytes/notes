@@ -70,3 +70,24 @@ public:
 
      
 ```
+
+## JavaScript 解法
+
+```js
+var fib = function(n) {
+    if (n == 0) return 0;
+    if (n == 1 || n == 2) return 1;
+
+    const mod = 1e9 + 7;
+    let a = 1, b = 1;
+
+    for (let i = 3;i <= n;i++) {
+        let sum = (a + b) % mod;
+        a = b, b = sum;
+    }
+    return b;
+
+};
+```
+
+原始代码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-10-I.cpp) · [C++ (swordoffer)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-10-I.cpp) · [JavaScript](https://github.com/oxygenbytes/notes/blob/main/solutions/js/leetcode/offer-10-I.js)

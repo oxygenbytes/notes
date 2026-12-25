@@ -50,3 +50,31 @@ public:
 
      
 ```
+
+## Go 解法
+
+```go
+import "strings"
+
+func replaceSpace(s string) string {
+	// return strings.Replace(s, " ", "%20", -1)
+	return strings.ReplaceAll(s, " ", "%20")
+}
+```
+
+## JavaScript 解法
+
+```js
+var replaceSpace = function (s) {
+    const replaceStr = '%20';
+    let res = '';
+
+    for (let i = 0; i < s.length; i++) {
+        if (s[i] == ' ') res += replaceStr;
+        else res += s[i];
+    }
+    return res;
+};
+```
+
+原始代码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-05.cpp) · [C++ (swordoffer)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-05.cpp) · [Go](https://github.com/oxygenbytes/notes/blob/main/solutions/go/leetcode/offer-05.go) · [JavaScript](https://github.com/oxygenbytes/notes/blob/main/solutions/js/leetcode/offer-05.js)

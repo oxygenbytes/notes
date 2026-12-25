@@ -146,3 +146,5 @@ public:
 ## 其他版本
 
 - [2021-02-27 的题解](/leetcode/list/142环形链表-ii/)
+
+原始代码　[C++](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/lc-142.cpp)

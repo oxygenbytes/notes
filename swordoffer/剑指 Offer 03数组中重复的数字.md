@@ -56,3 +56,65 @@ public:
 };
 
 ```
+
+## Go 解法
+
+```go
+func findRepeatNumber(nums []int) int {
+	for i := 0; i < len(nums); i++ {
+		for nums[i] != i {
+			if nums[nums[i]] == nums[i] {
+				return nums[i]
+			}
+			nums[nums[i]], nums[i] = nums[i], nums[nums[i]]
+		}
+	}
+	return -1
+}
+```
+
+## Java 解法
+
+```java
+class Solution {
+    public int findRepeatNumber(int[] nums) {
+        for (int i = 0;i < nums.length;i++) {
+            while(nums[i] != i) {
+                if (nums[i] == nums[nums[i]]) {
+                    return nums[i];
+                }
+                swap(nums, i, nums[i]);
+            }
+        }
+        return -1;
+    }
+
+    private static void swap(int[] nums, int i, int j) {
+        int t = nums[i];
+        nums[i] = nums[j];
+        nums[j] = t;
+    }
+}
+```
+
+## JavaScript 解法
+
+```js
+let findRepeatNumber = function (nums) {
+    for (let i = 0;i < nums.length;i++) {
+        while (i != nums[i]) {
+            if (nums[i] == nums[nums[i]]) {
+                return nums[i];
+            }
+            swap(nums, i, nums[i]);
+        }
+    }
+    return -1;
+};
+
+const swap = (nums, i, j) => {
+    [nums[i], nums[j]] = [nums[j], nums[i]]
+}
+```
+
+原始代码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-03.cpp) · [C++ (swordoffer)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-03.cpp) · [Go](https://github.com/oxygenbytes/notes/blob/main/solutions/go/leetcode/offer-03.go) · [Java](https://github.com/oxygenbytes/notes/blob/main/solutions/java/leetcode/offer-03.java) · [JavaScript](https://github.com/oxygenbytes/notes/blob/main/solutions/js/leetcode/offer-03.js)

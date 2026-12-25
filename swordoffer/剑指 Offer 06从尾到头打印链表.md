@@ -60,3 +60,21 @@ public:
 
      
 ```
+
+## JavaScript 解法
+
+```js
+var reversePrint = function(head) {
+    let arr = [];
+
+    let ptr = head;
+    while (ptr != null) {
+        arr.push(ptr.val);
+        ptr = ptr.next;
+    }
+
+    return arr.reverse();
+};
+```
+
+原始代码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-06.cpp) · [C++ (swordoffer)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-06.cpp) · [JavaScript](https://github.com/oxygenbytes/notes/blob/main/solutions/js/leetcode/offer-06.js)

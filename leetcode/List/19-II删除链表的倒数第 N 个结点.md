@@ -116,3 +116,5 @@ public:
 ## 其他版本
 
 - [2021-02-22 的题解](/leetcode/list/19删除链表的倒数第-n-个结点/)
+
+原始代码　[C++](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/lc-19.cpp)

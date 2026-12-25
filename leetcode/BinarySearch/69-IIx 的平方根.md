@@ -61,3 +61,5 @@ public:
 ## 其他版本
 
 - [2021-02-26 的题解](/leetcode/69x-的平方根/)
+
+原始代码　[C++](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/lc-69.cpp)

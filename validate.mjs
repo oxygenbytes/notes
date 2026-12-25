@@ -1,5 +1,6 @@
 import {readFileSync,readdirSync,lstatSync} from 'node:fs'
 const urls=new Map()
+const sources=new Set(readdirSync('solutions',{recursive:true}).filter(f=>/\.(cpp|go|js|java)$/.test(f)))
 const patterns=[/-----BEGIN (?:[A-Z ]+ )?PRIVATE KEY-----/,/gh[pousr]_[A-Za-z0-9]{30,}/,/github_pat_[A-Za-z0-9_]{30,}/,/AKIA[A-Z0-9]{16}/,/\/Users\/[^/]+\//,/https?:\/\/(?:www\.)?notion\.so\//i]
 const check=(file,why)=>{throw new Error(file+' — '+why)}
 for(const folder of ['posts','leetcode','swordoffer','thoughts','assets']){
@@ -30,6 +31,9 @@ for(const folder of ['posts','leetcode','swordoffer','thoughts','assets']){
     const path=header.match(/^path: *(.+)$/m)?.[1].trim()
     if(!path?.startsWith(folder+'/')||/[?#\\]|(^|\/)\.\.?(\/|$)|\/\//.test(path)||path.endsWith('/'))check(file,'请填写稳定的相对 path')
     if(urls.has(path))check(file,'与 '+urls.get(path)+' 的路径重复')
+    for(const [,source] of text.matchAll(/https:\/\/github\.com\/oxygenbytes\/notes\/blob\/main\/solutions\/([^)]*)\)/g)){
+      if(!sources.delete(source))check(file,'源码链接重复或文件不存在 '+source)
+    }
     urls.set(path,file)
   }
 }
@@ -37,3 +41,5 @@ for(const entry of JSON.parse(readFileSync('thoughts/entries.json','utf8'))){
   if(entry.path && !urls.has('posts/'+entry.path))check(entry.path,'摘记引用的文章不存在')
 }
 console.log('已检查 '+urls.size+' 个 Markdown 地址和摘记')
+
+if(sources.size)check([...sources][0],'缺少题解引用')

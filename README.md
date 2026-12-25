@@ -4,6 +4,7 @@
 
 - posts 存放技术文章。
 - leetcode 和 swordoffer 存放题解。同题的旧版页面用 editionOf 指向主版本。
+- [solutions](solutions/) 保留各语言的原始源码，题解末尾可直接跳转。
 - thoughts/entries.json 存放摘记。date 为笔记更新时间，lines 为摘录的句子。
 - assets 存放公开配图，在 Markdown 中使用 /assets/文件名 引用。
 

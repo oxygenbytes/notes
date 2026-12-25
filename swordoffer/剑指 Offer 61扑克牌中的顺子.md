@@ -60,3 +60,5 @@ public:
 
      
 ```
+
+原始代码　[C++ (swordoffer)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-61.cpp)

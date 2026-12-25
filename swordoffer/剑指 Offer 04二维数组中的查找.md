@@ -73,3 +73,43 @@ public:
 
      
 ```
+
+## Go 解法
+
+```go
+func findNumberIn2DArray(matrix [][]int, target int) bool {
+	if len(matrix) == 0 || len(matrix[0]) == 0 {
+		return false
+	}
+
+	for x, y := 0, len(matrix[0])-1; x < len(matrix) && y >= 0; {
+		if matrix[x][y] == target {
+			return true
+		} else if matrix[x][y] > target {
+			y--
+		} else {
+			x++
+		}
+	}
+	return false
+}
+```
+
+## JavaScript 解法
+
+```js
+var findNumberIn2DArray = function (matrix, target) {
+    if (!matrix.length || !matrix[0].length) {
+        return false;
+    }
+
+    for (let x = 0, y = matrix[0].length - 1; x < matrix.length && y >= 0;) {
+        if (matrix[x][y] == target) return true;
+        else if (matrix[x][y] < target) x++;
+        else y--;
+    }
+    return false;
+};
+```
+
+原始代码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-04.cpp) · [C++ (swordoffer)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-04.cpp) · [Go](https://github.com/oxygenbytes/notes/blob/main/solutions/go/leetcode/offer-04.go) · [JavaScript](https://github.com/oxygenbytes/notes/blob/main/solutions/js/leetcode/offer-04.js)
