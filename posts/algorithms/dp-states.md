@@ -1,6 +1,6 @@
 ---
 title: "DP 分析法"
-date: 2026-12-26
+date: 2026-09-05
 path: posts/algorithms/dp-states
 topic: 算法原理
 tags: [动态规划, 算法]

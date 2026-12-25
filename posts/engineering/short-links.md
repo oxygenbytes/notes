@@ -1,6 +1,6 @@
 ---
 title: "系统设计思考"
-date: 2026-12-26
+date: 2025-08-08
 path: posts/engineering/short-links
 topic: 工程实践
 tags: [系统设计, 后端]

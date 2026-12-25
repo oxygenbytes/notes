@@ -1,6 +1,6 @@
 ---
 title: "如何接手耦合严重的代码库"
-date: 2026-12-26
+date: 2026-12-18
 path: posts/engineering/legacy-code
 topic: 工程实践
 tags: [源码阅读, 测试]

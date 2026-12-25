@@ -1,6 +1,6 @@
 ---
 title: "如何读源码？"
-date: 2026-12-26
+date: 2025-08-08
 path: posts/engineering/read-source
 topic: 工程实践
 tags: [源码阅读, 后端]

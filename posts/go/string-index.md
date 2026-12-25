@@ -1,6 +1,6 @@
 ---
 title: "Go 中的 s[i] 和 for range"
-date: 2026-12-26
+date: 2026-03-07
 path: posts/go/string-index
 topic: Go
 tags: [Go, 字符串]

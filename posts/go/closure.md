@@ -1,6 +1,6 @@
 ---
 title: "Go 语言的闭包"
-date: 2026-12-26
+date: 2026-01-08
 path: posts/go/closure
 topic: Go
 tags: [Go, 闭包]
