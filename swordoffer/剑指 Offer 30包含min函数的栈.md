@@ -7,42 +7,40 @@ tags:
   - SwordOffer
   - LeetCode
 draft: false
+visualization: swordoffer/30
 ---
 
 ## 题目
 
-```text
-定义栈的数据结构，请在该类型中实现一个能够得到栈的最小元素的 min 函数在该栈中，调用 min、push 及 pop 的时间复杂度都是 O(1)。
+[原题 · LCR 147 最小栈 ↗](https://leetcode.cn/problems/bao-han-minhan-shu-de-zhan-lcof/)
 
-示例:
+定义一个栈，实现 push、pop、top 和 min。min 返回当前栈中的最小值，所有操作都要求在常数时间内完成。
 
-MinStack minStack = new MinStack();
-minStack.push(-2);
-minStack.push(0);
-minStack.push(-3);
-minStack.min();   --> 返回 -3.
-minStack.pop();
-minStack.top();      --> 返回 0.
-minStack.min();   --> 返回 -2.
+> 输入　`push(3) → push(1) → push(2) → pop() → min()`
+>
+> 输出　`min() = 1`
+>
+> 2 出栈后，剩下 3 和 1。栈顶和最小值恰好都是 1。
 
-提示：
+**范围**　各函数的调用总次数不超过 20000 次。
 
-各函数的调用总次数不超过 20000 次
+## 解题思路
 
-注意：本题与主站 155 题相同：https://leetcode-cn.com/problems/min-stack/
-Related Topics 栈 设计
-```
+主栈照常压入，辅助栈只在新值不大于当前最小值时压入。相同的最小值也要保留，弹出一个后另一个仍然有效。
 
-## 参考实现
+图解把出栈的值也显示出来，方便看最小值有没有变化。代码里的 `pop()` 只删除栈顶，不返回这个值。
+
+## 交互图解
+
+[分步示例](https://github.com/oxygenbytes/notes/blob/main/visualizations/swordoffer/30.json)
+
+## 代码实现
+
+### 参考实现
+
+[GitHub ↗](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-30.cpp)
 
 ```cpp
-/*
-* 剑指 Offer 30 包含min函数的栈
-* 2021-02-18 11:36:32
-* @author oxygenbytes
-*/ 
-#include "leetcode.h" 
-
 class MinStack {
 public:
     stack<int> stk;
@@ -83,8 +81,14 @@ public:
  * int param_3 = obj->top();
  * int param_4 = obj->min();
  */
-
-     
 ```
 
-原始代码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-30.cpp) · [C++ (swordoffer)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-30.cpp)
+历史源码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-30.cpp)
+
+## 复杂度分析
+
+**时间**　`O(1)`。
+
+**额外空间**　`O(n)`。
+
+每次操作只检查两个栈顶。连续压入递减的数时，辅助栈也要存 n 项。

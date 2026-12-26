@@ -1,0 +1,89 @@
+{
+  "title": "删除给定节点",
+  "example": "只能访问 B",
+  "kind": "list",
+  "simulation": {
+    "type": "algorithm",
+    "group": "lists",
+    "algorithm": "copyNext",
+    "fields": [
+      "head",
+      "index"
+    ],
+    "variants": [
+      [
+        [
+          4,
+          5,
+          1,
+          9
+        ],
+        1
+      ],
+      [
+        [
+          4,
+          5,
+          1,
+          9
+        ],
+        2
+      ]
+    ],
+    "question": "没有前驱，如何用后继代替当前节点？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "A"
+          },
+          {
+            "value": "B",
+            "state": "current"
+          },
+          {
+            "value": "C"
+          }
+        ]
+      ],
+      "caption": "拿到中间节点 B。",
+      "watch": "B 的后继 C"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "A"
+          },
+          {
+            "value": "C",
+            "state": "current"
+          },
+          {
+            "value": "C"
+          }
+        ]
+      ],
+      "caption": "把后继 C 的值复制到当前节点。",
+      "watch": "B.val ← C.val"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "A",
+            "state": "kept"
+          },
+          {
+            "value": "C",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "跳过原来的后继，链上只剩 A 和 C。",
+      "watch": "B.next ← C.next"
+    }
+  ]
+}

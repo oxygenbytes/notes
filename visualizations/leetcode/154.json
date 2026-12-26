@@ -1,0 +1,122 @@
+{
+  "title": "二分",
+  "example": "有重复值",
+  "kind": "array",
+  "simulation": {
+    "type": "algorithm",
+    "group": "search",
+    "algorithm": "minimumDup",
+    "fields": [
+      "nums"
+    ],
+    "variants": [
+      [
+        [
+          2,
+          2,
+          2,
+          0,
+          1
+        ]
+      ],
+      [
+        [
+          2,
+          0,
+          2,
+          2,
+          2
+        ]
+      ]
+    ],
+    "question": "中点等于右端，为什么不能排除整段？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          }
+        ]
+      ],
+      "caption": "中点与右端相等，只去掉末尾的 2。",
+      "watch": "[0, 5] → [0, 4]"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "2",
+            "state": "unused"
+          }
+        ]
+      ],
+      "caption": "中点大于右端 1，最小值在右边。",
+      "watch": "[0, 4] → [3, 4]"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "unused"
+          },
+          {
+            "value": "2",
+            "state": "unused"
+          },
+          {
+            "value": "2",
+            "state": "unused"
+          },
+          {
+            "value": "0",
+            "state": "current"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "2",
+            "state": "unused"
+          }
+        ]
+      ],
+      "caption": "0 小于 1，右端收至中点，返回 0。",
+      "watch": "[3, 4] → [3, 3]"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "title": "同值路径",
+  "example": "以边计数",
+  "kind": "tree",
+  "simulation": {
+    "type": "algorithm",
+    "group": "trees",
+    "algorithm": "samePath",
+    "fields": [
+      "root"
+    ],
+    "variants": [
+      [
+        [
+          5,
+          4,
+          5,
+          1,
+          1,
+          null,
+          5
+        ]
+      ],
+      [
+        [
+          5,
+          5,
+          5,
+          1,
+          1,
+          null,
+          5
+        ]
+      ]
+    ],
+    "question": "哪一条边能够把左右两段同值链接起来？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "5"
+          }
+        ],
+        [
+          {
+            "value": "5",
+            "state": "current"
+          },
+          {
+            "value": "5"
+          }
+        ]
+      ],
+      "caption": "左孩子和根相同，贡献一条边。",
+      "watch": "左链 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "5"
+          }
+        ],
+        [
+          {
+            "value": "5",
+            "state": "kept"
+          },
+          {
+            "value": "5",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "右侧也贡献一条边。",
+      "watch": "右链 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "5",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "5",
+            "state": "kept"
+          },
+          {
+            "value": "5",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "两边接起来，最长路径有 2 条边。",
+      "watch": "经过根 2  ·  向上返回 1"
+    }
+  ]
+}

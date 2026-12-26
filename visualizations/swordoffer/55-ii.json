@@ -1,0 +1,119 @@
+{
+  "title": "平衡判定",
+  "example": "高度差",
+  "kind": "tree",
+  "simulation": {
+    "type": "algorithm",
+    "group": "trees",
+    "algorithm": "balanced",
+    "fields": [
+      "root"
+    ],
+    "variants": [
+      [
+        [
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      [
+        [
+          1,
+          2,
+          3,
+          4,
+          null,
+          null,
+          null,
+          5
+        ]
+      ]
+    ],
+    "question": "哪个节点的左右高度差先超过一？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          }
+        ],
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "",
+            "state": "blank"
+          }
+        ],
+        [
+          {
+            "value": "3",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "叶子 3 的高度是 1。",
+      "watch": "节点 3  ·  高差 0"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "",
+            "state": "blank"
+          }
+        ],
+        [
+          {
+            "value": "3",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "节点 2 的左右高度差为 1。",
+      "watch": "节点 2  ·  高差 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "",
+            "state": "blank"
+          }
+        ],
+        [
+          {
+            "value": "3",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "根的左高 2、右高 0，差值超过 1，不平衡。",
+      "watch": "节点 1  ·  高差 2"
+    }
+  ]
+}

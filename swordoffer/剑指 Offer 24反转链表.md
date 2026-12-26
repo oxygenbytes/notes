@@ -7,36 +7,38 @@ tags:
   - SwordOffer
   - LeetCode
 draft: false
+visualization: swordoffer/24
 ---
 
 ## 题目
 
-```text
+[原题 · LCR 141 训练计划 III ↗](https://leetcode.cn/problems/fan-zhuan-lian-biao-lcof/)
+
 定义一个函数，输入一个链表的头节点，反转该链表并输出反转后链表的头节点。
 
-示例:
+> 输入　`head = [1, 2, 3, 4]`
+>
+> 输出　`[4, 3, 2, 1]`
+>
+> 最后一个节点 4 成为新头。递归返回时，3、2、1 依次接到后面。
 
-输入: 1->2->3->4->5->NULL
-输出: 5->4->3->2->1->NULL
+**范围**　0 ≤ 节点个数 ≤ 5000。
 
-限制：
+## 解题思路
 
-0 <= 节点个数 <= 5000
+先递归反转头节点之后的链。返回时让原来的第二个节点指回头节点，再把原头的 next 清空，避免成环。
 
-注意：本题与主站 206 题相同：https://leetcode-cn.com/problems/reverse-linked-list/
-Related Topics 链表
-```
+## 交互图解
 
-## 参考实现
+[分步示例](https://github.com/oxygenbytes/notes/blob/main/visualizations/swordoffer/24.json)
+
+## 代码实现
+
+### 参考实现
+
+[GitHub ↗](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-24.cpp)
 
 ```cpp
-/*
-* 剑指 Offer 24 反转链表
-* 2021-02-18 11:34:23
-* @author oxygenbytes
-*/ 
-#include "leetcode.h" 
-
 /**
  * Definition for singly-linked list.
  * struct ListNode {
@@ -55,8 +57,14 @@ public:
         return newHead;
     }
 };
-
-     
 ```
 
-原始代码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-24.cpp) · [C++ (swordoffer)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-24.cpp)
+历史源码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-24.cpp)
+
+## 复杂度分析
+
+**时间**　`O(n)`。
+
+**额外空间**　`O(n)`。
+
+每个节点递归一次，改链只需常数步，栈上最深有 n 层调用。

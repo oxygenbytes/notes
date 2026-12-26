@@ -7,49 +7,46 @@ tags:
   - SwordOffer
   - LeetCode
 draft: false
+visualization: swordoffer/10-i
 ---
 
 ## 题目
 
-```text
-写一个函数，输入 n ，求斐波那契（Fibonacci）数列的第 n 项（即 F(N)）。斐波那契数列的定义如下：
+[原题 · LCR 126 斐波那契数 ↗](https://leetcode.cn/problems/fei-bo-na-qi-shu-lie-lcof/)
 
-F(0) = 0,   F(1) = 1
-F(N) = F(N - 1) + F(N - 2), 其中 N > 1.
+写一个函数，输入 n，求斐波那契数列的第 n 项。第 0 项为 0，第 1 项为 1，之后每一项为前两项之和。结果对 1000000007 取余。
 
-斐波那契数列由 0 和 1 开始，之后的斐波那契数就是由之前的两数相加而得出。
+> 输入　`n = 7`
+>
+> 输出　`13`
+>
+> 从第 0 项起依次是 0、1、1、2、3、5、8、13，第 7 项为 13。
 
-答案需要取模 1e9+7（1000000007），如计算初始结果为：1000000008，请返回 1。
+**范围**　0 ≤ n ≤ 100。
 
-示例 1：
+<details>
+<summary>其他示例</summary>
 
-输入：n = 2
-输出：1
+- `n = 2` → `1`
+- `n = 5` → `5`
 
-示例 2：
+</details>
 
-输入：n = 5
-输出：5
+## 解题思路
 
-提示：
+从 0 和 1 出发，每次只保留相邻两项，把它们的和作为下一项。每次加法后都对 1000000007 取余。
 
-0 <= n <= 100
+## 交互图解
 
-Related Topics 递归
-```
+[分步示例](https://github.com/oxygenbytes/notes/blob/main/visualizations/swordoffer/10-i.json)
 
-## 参考实现
+## 代码实现
+
+### 参考实现
+
+[GitHub ↗](https://github.com/oxygenbytes/notes/blob/main/solutions/articles/swordoffer/10-i.cpp)
 
 ```cpp
-/*
-* 剑指 Offer 10- I 斐波那契数列
-* 2021-02-18 11:30:00
-* @author oxygenbytes
-*/ 
-#include "leetcode.h" 
-
-#include "leetcode.h"
-
 class Solution {
 public:
     int fib(int n) {
@@ -67,11 +64,11 @@ public:
         return b;
     }
 };
-
-     
 ```
 
-## JavaScript 解法
+### JavaScript 解法
+
+[GitHub ↗](https://github.com/oxygenbytes/notes/blob/main/solutions/js/leetcode/offer-10-I.js)
 
 ```js
 var fib = function(n) {
@@ -90,4 +87,12 @@ var fib = function(n) {
 };
 ```
 
-原始代码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-10-I.cpp) · [C++ (swordoffer)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-10-I.cpp) · [JavaScript](https://github.com/oxygenbytes/notes/blob/main/solutions/js/leetcode/offer-10-I.js)
+历史源码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-10-I.cpp) · [C++ (swordoffer)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-10-I.cpp)
+
+## 复杂度分析
+
+**时间**　`O(n)`。
+
+**额外空间**　`O(1)`。
+
+每前进一步只做一次加法和取模，始终保留相邻两项。

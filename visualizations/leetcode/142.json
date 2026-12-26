@@ -1,0 +1,135 @@
+{
+  "title": "寻找环入口",
+  "example": "C 指回 B",
+  "kind": "list",
+  "simulation": {
+    "type": "algorithm",
+    "group": "lists",
+    "algorithm": "entry",
+    "fields": [
+      "head",
+      "pos"
+    ],
+    "variants": [
+      [
+        [
+          3,
+          2,
+          0,
+          -4
+        ],
+        1
+      ],
+      [
+        [
+          3,
+          2,
+          0,
+          -4
+        ],
+        0
+      ]
+    ],
+    "question": "相遇点和入环点是同一个位置吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "A"
+          },
+          {
+            "value": "B",
+            "state": "current",
+            "above": "慢"
+          },
+          {
+            "value": "C",
+            "state": "kept",
+            "below": "快"
+          }
+        ]
+      ],
+      "caption": "一步后，慢指针在 B，快指针在 C。",
+      "watch": "慢 B  ·  快 C",
+      "arrow": [
+        2,
+        1
+      ]
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "A"
+          },
+          {
+            "value": "B"
+          },
+          {
+            "value": "C",
+            "state": "current",
+            "above": "慢",
+            "below": "快"
+          }
+        ]
+      ],
+      "caption": "第二轮都到达 C。",
+      "watch": "慢 C  ·  快 C",
+      "arrow": [
+        2,
+        1
+      ]
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "A",
+            "state": "current",
+            "above": "甲"
+          },
+          {
+            "value": "B"
+          },
+          {
+            "value": "C",
+            "state": "kept",
+            "below": "乙"
+          }
+        ]
+      ],
+      "caption": "一根回到 A，另一根留在 C。",
+      "watch": "指针一 A  ·  指针二 C",
+      "arrow": [
+        2,
+        1
+      ]
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "A"
+          },
+          {
+            "value": "B",
+            "state": "kept",
+            "above": "甲",
+            "below": "乙"
+          },
+          {
+            "value": "C"
+          }
+        ]
+      ],
+      "caption": "同时前进一步都到 B，入口就是 B。",
+      "watch": "指针一 B  ·  指针二 B",
+      "arrow": [
+        2,
+        1
+      ]
+    }
+  ]
+}

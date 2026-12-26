@@ -1,0 +1,144 @@
+{
+  "title": "重复子树",
+  "example": "后序",
+  "kind": "tree",
+  "simulation": {
+    "type": "algorithm",
+    "group": "trees",
+    "algorithm": "duplicates",
+    "fields": [
+      "root"
+    ],
+    "variants": [
+      [
+        [
+          1,
+          2,
+          3,
+          4,
+          null,
+          2,
+          4,
+          null,
+          null,
+          4
+        ]
+      ],
+      [
+        [
+          1,
+          2,
+          3,
+          4,
+          null,
+          2,
+          4,
+          null,
+          null,
+          5
+        ]
+      ]
+    ],
+    "question": "相同子树出现三次，应该报告几次？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "2"
+          }
+        ],
+        [
+          {
+            "value": "3"
+          },
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "caption": "左侧先登记叶子 3，再登记带左孩子 3 的子树 2。",
+      "watch": "左侧 3 和 2 各登记一次"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          }
+        ],
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "2"
+          }
+        ],
+        [
+          {
+            "value": "3",
+            "state": "kept"
+          },
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "右侧的叶子 3 再次出现，记录一次。",
+      "watch": "叶子 3  ·  次数 2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "3"
+          },
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "caption": "右侧的 2 连同孩子也重复，返回两类。",
+      "watch": "子树 [2, 3]  ·  次数 2"
+    }
+  ]
+}

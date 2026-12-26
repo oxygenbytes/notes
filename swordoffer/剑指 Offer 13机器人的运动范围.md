@@ -7,41 +7,46 @@ tags:
   - SwordOffer
   - LeetCode
 draft: false
+visualization: swordoffer/13
 ---
 
 ## 题目
 
-```text
-地上有一个m行n列的方格，从坐标 [0,0] 到坐标 [m-1,n-1] 。一个机器人从坐标 [0, 0] 的格子开始移动，它每次可以向左、右、上、下移动一
-格（不能移动到方格外），也不能进入行坐标和列坐标的数位之和大于k的格子。例如，当k为18时，机器人能够进入方格 [35, 37] ，因为3+5+3+7=18。但
-它不能进入方格 [35, 38]，因为3+5+3+8=19。请问该机器人能够到达多少个格子？
+[原题 · LCR 130 衣橱整理 ↗](https://leetcode.cn/problems/ji-qi-ren-de-yun-dong-fan-wei-lcof/)
 
-示例 1：
+地上有一个 m 行 n 列的方格，机器人从坐标 (0, 0) 出发，每次可以向上下左右移动一格。行、列坐标的数位和相加大于 k 的格子不能进入。机器人能到达多少个格子？
 
-输入：m = 2, n = 3, k = 1
-输出：3
+> 输入　`m = 4，n = 5，k = 3`
+>
+> 输出　`10`
+>
+> 这张小网格的坐标都只有一位。四行从上到下分别能走到 4、3、2、1 格。
 
-示例 2：
+**范围**　1 ≤ n,m ≤ 100，0 ≤ k ≤ 20。
 
-输入：m = 3, n = 1, k = 0
-输出：1
+<details>
+<summary>其他示例</summary>
 
-提示：
+- `m = 2, n = 3, k = 1` → `3`
+- `m = 3, n = 1, k = 0` → `1`
 
-1 <= n,m <= 100
-0 <= k <= 20
-```
+</details>
 
-## 参考实现
+## 解题思路
+
+从原点开始只访问数位和符合限制的相邻格子，标记已访问的位置。只统计实际能从原点走到的格子。
+
+## 交互图解
+
+[分步示例](https://github.com/oxygenbytes/notes/blob/main/visualizations/swordoffer/13.json)
+
+## 代码实现
+
+### 参考实现
+
+[GitHub ↗](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-13.cpp)
 
 ```cpp
-/*
-* 剑指 Offer 13 机器人的运动范围
-* 2021-02-18 11:31:20
-* @author oxygenbytes
-*/ 
-#include "leetcode.h" 
-
 class Solution {
 public:
     int calc(int x, int y){
@@ -79,8 +84,12 @@ public:
         }
     }
 };
-
-     
 ```
 
-原始代码　[C++ (swordoffer)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-13.cpp)
+## 复杂度分析
+
+**时间**　`O(mn)`。
+
+**额外空间**　`O(mn)`。
+
+题目范围内数位和计算只需常数次运算，每格至多访问一次。访问表和最深的搜索栈都受网格大小限制。

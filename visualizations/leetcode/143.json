@@ -1,0 +1,146 @@
+{
+  "title": "重排链表",
+  "example": "输入 1 → 2 → 3 → 4",
+  "kind": "list",
+  "simulation": {
+    "type": "algorithm",
+    "group": "lists",
+    "algorithm": "reorder",
+    "fields": [
+      "head"
+    ],
+    "variants": [
+      [
+        [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      ],
+      [
+        [
+          1,
+          2,
+          3,
+          4
+        ]
+      ]
+    ],
+    "question": "拆成两半交替接入，奇数长度时谁留在最后？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "4"
+          }
+        ]
+      ],
+      "watch": "slow = 1  ·  fast = 1",
+      "caption": "快指针每次走两步，慢指针走一步。看清循环条件，偶数长度时慢指针会停在右中点。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          },
+          {
+            "value": "4"
+          }
+        ]
+      ],
+      "watch": "slow = 2  ·  fast = 3",
+      "caption": "快指针的后继 4 还在，这轮之后还要继续走。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          },
+          {
+            "value": "4"
+          }
+        ]
+      ],
+      "watch": "slow = 3  ·  fast = ∅",
+      "caption": "循环结束。代码从 slow 的后继开始反转，所以下半段只有 4。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "4",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "a = 1  ·  b = 4",
+      "caption": "把 3 的后继清空。单节点 4 反转后不变。记住 1 原来的后继 2。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "4",
+            "state": "current"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "watch": "1.next → 4  ·  4.next → 2",
+      "caption": "插入 4 后第二条链用完，剩余的 2 → 3 沿用原来的顺序。结果是 1 → 4 → 2 → 3。"
+    }
+  ]
+}

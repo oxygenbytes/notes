@@ -1,0 +1,172 @@
+{
+  "title": "滑动窗口",
+  "example": "abba",
+  "kind": "array",
+  "simulation": {
+    "type": "algorithm",
+    "group": "search",
+    "algorithm": "distinct",
+    "fields": [
+      "s"
+    ],
+    "variants": [
+      [
+        "abba"
+      ],
+      [
+        "abca"
+      ]
+    ],
+    "question": "重复字符进入窗口，左端要移几次？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "a",
+            "state": "current",
+            "below": "左",
+            "above": "右"
+          },
+          {
+            "value": "b"
+          },
+          {
+            "value": "b"
+          },
+          {
+            "value": "a"
+          }
+        ]
+      ],
+      "watch": "a×1  ·  最长 1",
+      "caption": "从第一个 a 开始，窗口里只有一个字符。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "a",
+            "state": "kept",
+            "below": "左"
+          },
+          {
+            "value": "b",
+            "state": "current",
+            "above": "右"
+          },
+          {
+            "value": "b"
+          },
+          {
+            "value": "a"
+          }
+        ]
+      ],
+      "watch": "a×1  b×1  ·  最长 2",
+      "caption": "b 还没出现，窗口扩成 ab。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "a",
+            "state": "kept",
+            "below": "左"
+          },
+          {
+            "value": "b",
+            "state": "kept"
+          },
+          {
+            "value": "b",
+            "state": "current",
+            "above": "右"
+          },
+          {
+            "value": "a"
+          }
+        ]
+      ],
+      "watch": "集合 {a,b}  ·  最长 2",
+      "caption": "下一个字符也是 b，左端必须移动。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "a",
+            "state": "unused"
+          },
+          {
+            "value": "b",
+            "state": "kept",
+            "below": "左"
+          },
+          {
+            "value": "b",
+            "state": "current",
+            "above": "右"
+          },
+          {
+            "value": "a"
+          }
+        ]
+      ],
+      "watch": "集合 {b}  ·  最长 2",
+      "caption": "先移出 a。旧的 b 还在，不能在这里停。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "a",
+            "state": "unused"
+          },
+          {
+            "value": "b",
+            "state": "unused"
+          },
+          {
+            "value": "b",
+            "state": "current",
+            "below": "左",
+            "above": "右"
+          },
+          {
+            "value": "a"
+          }
+        ]
+      ],
+      "watch": "移出旧 b  ·  最长 2",
+      "caption": "再移出旧的 b。此时窗口里只保留第二个 b。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "a",
+            "state": "unused"
+          },
+          {
+            "value": "b",
+            "state": "unused"
+          },
+          {
+            "value": "b",
+            "state": "kept",
+            "below": "左"
+          },
+          {
+            "value": "a",
+            "state": "current",
+            "above": "右"
+          }
+        ]
+      ],
+      "watch": "b×1  a×1  ·  最长 2",
+      "caption": "a 可以再次进入。ba 与之前的 ab 一样长，答案是 2。"
+    }
+  ]
+}

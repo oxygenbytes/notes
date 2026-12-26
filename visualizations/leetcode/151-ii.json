@@ -1,0 +1,71 @@
+{
+  "title": "单词反转",
+  "example": "go home",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "strings",
+    "algorithm": "allFirst",
+    "fields": [
+      "s"
+    ],
+    "variants": [
+      [
+        "the  sky is blue"
+      ],
+      [
+        "one two"
+      ]
+    ],
+    "question": "压缩空格后，整串和每个单词各反转一次。"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "go",
+            "state": "current"
+          },
+          {
+            "value": "home"
+          }
+        ]
+      ],
+      "caption": "先压缩空格，两个单词间留一个空格。",
+      "watch": "go home"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "emoh",
+            "state": "current"
+          },
+          {
+            "value": "og",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "反转整串，单词顺序已经正确。",
+      "watch": "emoh og"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "home",
+            "state": "kept"
+          },
+          {
+            "value": "go",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "再分别反转每个词，得到 home go。",
+      "watch": "home go"
+    }
+  ]
+}

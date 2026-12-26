@@ -1,0 +1,90 @@
+{
+  "title": "前缀树",
+  "example": "插入 cat",
+  "kind": "list",
+  "simulation": {
+    "type": "algorithm",
+    "group": "structures",
+    "algorithm": "trie",
+    "fields": [
+      "words",
+      "word"
+    ],
+    "variants": [
+      [
+        [
+          "apple",
+          "apt"
+        ],
+        "app"
+      ],
+      [
+        [
+          "apple",
+          "apt"
+        ],
+        "apple"
+      ]
+    ],
+    "question": "路径存在，末尾就一定有单词标记吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "根"
+          },
+          {
+            "value": "c",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "从根新建 c。",
+      "watch": "根 → c"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "根"
+          },
+          {
+            "value": "c",
+            "state": "kept"
+          },
+          {
+            "value": "a",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "沿 c 新建 a，ca 是前缀，还没有结束标记。",
+      "watch": "ca  ·  isEnd = false"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "根"
+          },
+          {
+            "value": "c",
+            "state": "kept"
+          },
+          {
+            "value": "a",
+            "state": "kept"
+          },
+          {
+            "value": "t✓",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "加入 t 并标记结尾。cat 是完整单词，ca 不是。",
+      "watch": "cat  ·  isEnd = true"
+    }
+  ]
+}

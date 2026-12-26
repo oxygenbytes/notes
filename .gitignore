@@ -4,3 +4,5 @@
 drafts/
 private/
 .env*
+
+node_modules/

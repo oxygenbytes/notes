@@ -1,0 +1,134 @@
+{
+  "title": "杨辉三角",
+  "example": "4 行",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "dp",
+    "algorithm": "pascal",
+    "fields": [
+      "numRows"
+    ],
+    "variants": [
+      [
+        5
+      ],
+      [
+        6
+      ]
+    ],
+    "question": "两个肩膀上的数怎样传到下一行？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "第一行只有 1。",
+      "watch": "行和 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          }
+        ],
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "第二行两端都是 1。",
+      "watch": "行和 2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          }
+        ],
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "1"
+          }
+        ],
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "1"
+          }
+        ]
+      ],
+      "caption": "中间填 1 + 1 = 2。",
+      "watch": "行和 4"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          }
+        ],
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "1"
+          }
+        ],
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "1"
+          }
+        ],
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          },
+          {
+            "value": "1"
+          }
+        ]
+      ],
+      "caption": "第四行的两个内侧位置分别是 1 + 2 和 2 + 1。",
+      "watch": "行和 8"
+    }
+  ]
+}

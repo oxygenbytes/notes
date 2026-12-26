@@ -1,0 +1,107 @@
+{
+  "title": "二分上限",
+  "example": "9 个球，最多拆 2 次",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "search",
+    "algorithm": "bag",
+    "fields": [
+      "nums",
+      "maxOperations"
+    ],
+    "variants": [
+      [
+        [
+          9,
+          4
+        ],
+        2
+      ],
+      [
+        [
+          9,
+          4
+        ],
+        3
+      ]
+    ],
+    "question": "多分一次，能把最大袋子缩小多少？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "9",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "上限区间 [1, 9]  ·  mid = 5",
+      "caption": "先猜每袋最多 5 个。拆成 5 和 4，只需一次，可以继续压低上限。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "3",
+            "state": "current"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "watch": "区间 [1, 5]  ·  mid = 3",
+      "caption": "先拆成 3 和 6，再把 6 拆成两个 3。两次刚好够，把右端缩到 3。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "1"
+          }
+        ]
+      ],
+      "watch": "区间 [1, 3]  ·  mid = 2",
+      "caption": "上限为 2 至少要 5 袋。每拆一次只多一袋，4 次超过预算，排除 2 和更小的上限。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "3",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          }
+        ]
+      ],
+      "watch": "区间 [3, 3]  ·  返回 3",
+      "caption": "上限 3 可行而 2 不可行。注意分袋次数是 (9 − 1) 整除 3，不是 9 整除 3。"
+    }
+  ]
+}

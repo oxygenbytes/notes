@@ -1,0 +1,105 @@
+{
+  "title": "原地标记",
+  "example": "值域 1 到 4",
+  "kind": "array",
+  "simulation": {
+    "type": "algorithm",
+    "group": "structures",
+    "algorithm": "absent",
+    "fields": [
+      "nums"
+    ],
+    "variants": [
+      [
+        [
+          4,
+          3,
+          2,
+          7,
+          8,
+          2,
+          3,
+          1
+        ]
+      ],
+      [
+        [
+          4,
+          3,
+          2,
+          7,
+          8,
+          5,
+          3,
+          1
+        ]
+      ]
+    ],
+    "question": "标记结束后，正数所在位置代表哪个缺失值？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "1"
+          }
+        ]
+      ],
+      "caption": "读到 2，在下标 1 留标记。",
+      "watch": "2 → 下标 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "−2",
+            "state": "current"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "1"
+          }
+        ]
+      ],
+      "caption": "再读到 2，保持负号。",
+      "watch": "−abs(−2) = −2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "−2"
+          },
+          {
+            "value": "−2"
+          },
+          {
+            "value": "−3"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "3 和 1 也标记完，只有下标 3 为正，缺失 4。",
+      "watch": "下标 3 → 数字 4"
+    }
+  ]
+}

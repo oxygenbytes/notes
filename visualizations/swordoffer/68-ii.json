@@ -1,0 +1,124 @@
+{
+  "title": "最近公共祖先",
+  "example": "目标 4 和 3",
+  "kind": "tree",
+  "simulation": {
+    "type": "algorithm",
+    "group": "trees",
+    "algorithm": "lca",
+    "fields": [
+      "root",
+      "p",
+      "q"
+    ],
+    "variants": [
+      [
+        [
+          3,
+          5,
+          1,
+          6,
+          2,
+          0,
+          8
+        ],
+        5,
+        1
+      ],
+      [
+        [
+          3,
+          5,
+          1,
+          6,
+          2,
+          0,
+          8
+        ],
+        5,
+        2
+      ]
+    ],
+    "question": "目标本身也是祖先时，递归返回谁？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          }
+        ],
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          }
+        ],
+        [
+          {
+            "value": "4",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "左侧先找到 4，经过 2 向上返回。",
+      "watch": "左侧返回 4"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          }
+        ],
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "4",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "右侧也找到了 3。",
+      "watch": "右侧返回 3"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "4",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "两侧结果在根相遇，返回 1。",
+      "watch": "两侧非空  ·  返回 1"
+    }
+  ]
+}

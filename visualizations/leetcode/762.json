@@ -1,0 +1,84 @@
+{
+  "title": "置位计数",
+  "example": "区间 [5, 7]",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "numbers",
+    "algorithm": "bitPrimes",
+    "fields": [
+      "left",
+      "right"
+    ],
+    "variants": [
+      [
+        6,
+        10
+      ],
+      [
+        7,
+        10
+      ]
+    ],
+    "question": "置位数是质数，原数也一定是质数吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "101",
+            "state": "current"
+          },
+          {
+            "value": "110"
+          },
+          {
+            "value": "111"
+          }
+        ]
+      ],
+      "caption": "5 有两个 1，2 是质数。",
+      "watch": "5 → 2 个 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "101",
+            "state": "kept"
+          },
+          {
+            "value": "110",
+            "state": "current"
+          },
+          {
+            "value": "111"
+          }
+        ]
+      ],
+      "caption": "6 也有两个 1。",
+      "watch": "6 → 2 个 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "101",
+            "state": "kept"
+          },
+          {
+            "value": "110",
+            "state": "kept"
+          },
+          {
+            "value": "111",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "7 有三个 1，3 也是质数，共 3 个数符合条件。",
+      "watch": "7 → 3 个 1"
+    }
+  ]
+}

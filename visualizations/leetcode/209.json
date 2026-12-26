@@ -1,0 +1,191 @@
+{
+  "title": "滑动窗口",
+  "example": "目标 ≥ 7",
+  "kind": "array",
+  "simulation": {
+    "type": "algorithm",
+    "group": "search",
+    "algorithm": "short",
+    "fields": [
+      "nums",
+      "target"
+    ],
+    "variants": [
+      [
+        [
+          2,
+          3,
+          1,
+          2,
+          4,
+          3
+        ],
+        7
+      ],
+      [
+        [
+          2,
+          3,
+          1,
+          2,
+          4,
+          3
+        ],
+        8
+      ]
+    ],
+    "question": "窗口达到目标后，左端还能再缩一格吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "current",
+            "below": "左",
+            "above": "右"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "4"
+          }
+        ]
+      ],
+      "watch": "和 2 < 7",
+      "caption": "还不够，右端继续读。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "kept",
+            "below": "左"
+          },
+          {
+            "value": "3",
+            "state": "current",
+            "above": "右"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "4"
+          }
+        ]
+      ],
+      "watch": "和 5 < 7",
+      "caption": "加入 3。数组中全是正数，向左缩只会让和更小。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "kept",
+            "below": "左"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "current",
+            "above": "右"
+          },
+          {
+            "value": "4"
+          }
+        ]
+      ],
+      "watch": "和 6 < 7",
+      "caption": "再加 1，仍未达到目标。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "kept",
+            "below": "左"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "4",
+            "state": "current",
+            "above": "右"
+          }
+        ]
+      ],
+      "watch": "和 10  ·  最短 4",
+      "caption": "第一次够了。记下长度，再移出左端的 2。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "unused"
+          },
+          {
+            "value": "3",
+            "state": "kept",
+            "below": "左"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "4",
+            "state": "current",
+            "above": "右"
+          }
+        ]
+      ],
+      "watch": "和 8  ·  最短 3",
+      "caption": "仍满足条件，把答案更新成 3，再移出 3。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "unused"
+          },
+          {
+            "value": "3",
+            "state": "unused"
+          },
+          {
+            "value": "1",
+            "state": "kept",
+            "below": "左"
+          },
+          {
+            "value": "4",
+            "state": "current",
+            "above": "右"
+          }
+        ]
+      ],
+      "watch": "和 5  ·  最短 3",
+      "caption": "现在不足 7，右边也没有数了。最短可行段是 [3, 1, 4]。"
+    }
+  ]
+}

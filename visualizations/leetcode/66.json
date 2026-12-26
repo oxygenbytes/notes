@@ -1,0 +1,83 @@
+{
+  "title": "逐位进位",
+  "example": "输入 99",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "arrays",
+    "algorithm": "increment",
+    "fields": [
+      "digits"
+    ],
+    "variants": [
+      [
+        [
+          1,
+          9,
+          9
+        ]
+      ],
+      [
+        [
+          9,
+          9,
+          9
+        ]
+      ]
+    ],
+    "question": "进位会一路传到最高位吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "9"
+          },
+          {
+            "value": "9",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "从个位开始加一。",
+      "watch": "9 + 1 = 10"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "9",
+            "state": "current"
+          },
+          {
+            "value": "0",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "个位变 0，进位传到十位。",
+      "watch": "写 0  ·  向左进 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "0",
+            "state": "kept"
+          },
+          {
+            "value": "0",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "十位也变 0，最前面补一个 1，得到 100。",
+      "watch": "新增长度 1"
+    }
+  ]
+}

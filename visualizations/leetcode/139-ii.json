@@ -1,0 +1,102 @@
+{
+  "title": "前缀递推",
+  "example": "字典 go、to",
+  "kind": "array",
+  "simulation": {
+    "type": "algorithm",
+    "group": "dp",
+    "algorithm": "splitDP",
+    "fields": [
+      "s",
+      "dict"
+    ],
+    "variants": [
+      [
+        "catsand",
+        [
+          "cat",
+          "cats",
+          "sand"
+        ]
+      ],
+      [
+        "catsand",
+        [
+          "cat",
+          "cats",
+          "and"
+        ]
+      ]
+    ],
+    "question": "当前缀可拆，末尾还需要哪个词？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "g",
+            "state": "current"
+          },
+          {
+            "value": "o"
+          },
+          {
+            "value": "t"
+          },
+          {
+            "value": "o"
+          }
+        ]
+      ],
+      "caption": "空前缀可拆，g 不在字典里。",
+      "watch": "dp[0] = true"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "g",
+            "state": "kept"
+          },
+          {
+            "value": "o",
+            "state": "kept"
+          },
+          {
+            "value": "t"
+          },
+          {
+            "value": "o"
+          }
+        ]
+      ],
+      "caption": "go 在字典里，前两位可拆。",
+      "watch": "dp[2] ← dp[0]"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "g",
+            "state": "kept"
+          },
+          {
+            "value": "o",
+            "state": "kept"
+          },
+          {
+            "value": "t",
+            "state": "current"
+          },
+          {
+            "value": "o",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "后两位是 to，前缀也成立，可以拆成 go 和 to。",
+      "watch": "dp[4] ← dp[2]"
+    }
+  ]
+}

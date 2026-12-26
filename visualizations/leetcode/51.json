@@ -1,0 +1,1818 @@
+{
+  "title": "N 皇后回溯",
+  "example": "n = 4  ·  × 表示冲突",
+  "kind": "matrix",
+  "simulation": {
+    "type": "algorithm",
+    "group": "backtrack",
+    "algorithm": "queens",
+    "fields": [
+      "n"
+    ],
+    "variants": [
+      [
+        4
+      ],
+      [
+        3
+      ]
+    ],
+    "question": "同列和两条斜线都不能冲突，哪一行走不下去？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "Q",
+            "state": "current"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "×",
+            "state": "current"
+          },
+          {
+            "value": "×",
+            "state": "current"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ]
+      ],
+      "watch": "列号 [1]  ·  已找到 0 组",
+      "caption": "第 1 行试第 1 列。下一行要避开标 × 的位置。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "Q",
+            "state": "kept"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "Q",
+            "state": "current"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "×",
+            "state": "current"
+          },
+          {
+            "value": "×",
+            "state": "current"
+          },
+          {
+            "value": "×",
+            "state": "current"
+          },
+          {
+            "value": "×",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ]
+      ],
+      "watch": "列号 [1, 3]  ·  已找到 0 组",
+      "caption": "第 2 行试第 3 列。下一行要避开标 × 的位置。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "Q",
+            "state": "kept"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "Q",
+            "state": "current"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "×",
+            "state": "current"
+          },
+          {
+            "value": "×",
+            "state": "current"
+          },
+          {
+            "value": "×",
+            "state": "current"
+          },
+          {
+            "value": "×",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ]
+      ],
+      "watch": "列号 [1, 3]  ·  已找到 0 组",
+      "caption": "第 3 行的四列都和上方皇后同列或共用斜线。退回第 2 行换一个位置。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "Q",
+            "state": "current"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "×",
+            "state": "current"
+          },
+          {
+            "value": "×",
+            "state": "current"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ]
+      ],
+      "watch": "列号 [1]  ·  已找到 0 组",
+      "caption": "撤掉第 2 行第 3 列的皇后，释放这一列和两条斜线。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "Q",
+            "state": "kept"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "Q",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "×",
+            "state": "current"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "×",
+            "state": "current"
+          },
+          {
+            "value": "×",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ]
+      ],
+      "watch": "列号 [1, 4]  ·  已找到 0 组",
+      "caption": "第 2 行试第 4 列。下一行要避开标 × 的位置。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "Q",
+            "state": "kept"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "Q",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "Q",
+            "state": "current"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "×",
+            "state": "current"
+          },
+          {
+            "value": "×",
+            "state": "current"
+          },
+          {
+            "value": "×",
+            "state": "current"
+          },
+          {
+            "value": "×",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "列号 [1, 4, 2]  ·  已找到 0 组",
+      "caption": "第 3 行试第 2 列。下一行要避开标 × 的位置。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "Q",
+            "state": "kept"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "Q",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "Q",
+            "state": "current"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "×",
+            "state": "current"
+          },
+          {
+            "value": "×",
+            "state": "current"
+          },
+          {
+            "value": "×",
+            "state": "current"
+          },
+          {
+            "value": "×",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "列号 [1, 4, 2]  ·  已找到 0 组",
+      "caption": "第 4 行的四列都和上方皇后同列或共用斜线。退回第 3 行换一个位置。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ]
+      ],
+      "watch": "列号 []  ·  已找到 0 组",
+      "caption": "第一行放第 1 列的分支已经穷尽。清空棋盘，把第一行右移一列。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "Q",
+            "state": "current"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "×",
+            "state": "current"
+          },
+          {
+            "value": "×",
+            "state": "current"
+          },
+          {
+            "value": "×",
+            "state": "current"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ]
+      ],
+      "watch": "列号 [2]  ·  已找到 0 组",
+      "caption": "第 1 行试第 2 列。下一行要避开标 × 的位置。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "Q",
+            "state": "kept"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "Q",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "×",
+            "state": "current"
+          },
+          {
+            "value": "×",
+            "state": "current"
+          },
+          {
+            "value": "×",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ]
+      ],
+      "watch": "列号 [2, 4]  ·  已找到 0 组",
+      "caption": "第 2 行试第 4 列。下一行要避开标 × 的位置。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "Q",
+            "state": "kept"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "Q",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "Q",
+            "state": "current"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "×",
+            "state": "current"
+          },
+          {
+            "value": "×",
+            "state": "current"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "×",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "列号 [2, 4, 1]  ·  已找到 0 组",
+      "caption": "第 3 行试第 1 列。下一行要避开标 × 的位置。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "Q",
+            "state": "kept"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "Q",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "Q",
+            "state": "kept"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "Q",
+            "state": "current"
+          },
+          {
+            "value": "·"
+          }
+        ]
+      ],
+      "watch": "列号 [2, 4, 1, 3]  ·  已找到 1 组",
+      "caption": "四行全部放好，保存这组棋盘。接着撤销最后一次放置，继续找下一组。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ]
+      ],
+      "watch": "列号 []  ·  已找到 1 组",
+      "caption": "第一行放第 2 列的分支已经穷尽。清空棋盘，把第一行右移一列。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "Q",
+            "state": "current"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "×",
+            "state": "current"
+          },
+          {
+            "value": "×",
+            "state": "current"
+          },
+          {
+            "value": "×",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ]
+      ],
+      "watch": "列号 [3]  ·  已找到 1 组",
+      "caption": "第 1 行试第 3 列。下一行要避开标 × 的位置。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "Q",
+            "state": "kept"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "Q",
+            "state": "current"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "×",
+            "state": "current"
+          },
+          {
+            "value": "×",
+            "state": "current"
+          },
+          {
+            "value": "×",
+            "state": "current"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ]
+      ],
+      "watch": "列号 [3, 1]  ·  已找到 1 组",
+      "caption": "第 2 行试第 1 列。下一行要避开标 × 的位置。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "Q",
+            "state": "kept"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "Q",
+            "state": "kept"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "Q",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "×",
+            "state": "current"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "×",
+            "state": "current"
+          },
+          {
+            "value": "×",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "列号 [3, 1, 4]  ·  已找到 1 组",
+      "caption": "第 3 行试第 4 列。下一行要避开标 × 的位置。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "Q",
+            "state": "kept"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "Q",
+            "state": "kept"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "Q",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "Q",
+            "state": "current"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ]
+      ],
+      "watch": "列号 [3, 1, 4, 2]  ·  已找到 2 组",
+      "caption": "四行全部放好，保存这组棋盘。接着撤销最后一次放置，继续找下一组。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ]
+      ],
+      "watch": "列号 []  ·  已找到 2 组",
+      "caption": "第一行放第 3 列的分支已经穷尽。清空棋盘，把第一行右移一列。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "Q",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "×",
+            "state": "current"
+          },
+          {
+            "value": "×",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ]
+      ],
+      "watch": "列号 [4]  ·  已找到 2 组",
+      "caption": "第 1 行试第 4 列。下一行要避开标 × 的位置。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "Q",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "Q",
+            "state": "current"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "×",
+            "state": "current"
+          },
+          {
+            "value": "×",
+            "state": "current"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "×",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ]
+      ],
+      "watch": "列号 [4, 1]  ·  已找到 2 组",
+      "caption": "第 2 行试第 1 列。下一行要避开标 × 的位置。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "Q",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "Q",
+            "state": "kept"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "Q",
+            "state": "current"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "×",
+            "state": "current"
+          },
+          {
+            "value": "×",
+            "state": "current"
+          },
+          {
+            "value": "×",
+            "state": "current"
+          },
+          {
+            "value": "×",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "列号 [4, 1, 3]  ·  已找到 2 组",
+      "caption": "第 3 行试第 3 列。下一行要避开标 × 的位置。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "Q",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "Q",
+            "state": "kept"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "Q",
+            "state": "current"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "×",
+            "state": "current"
+          },
+          {
+            "value": "×",
+            "state": "current"
+          },
+          {
+            "value": "×",
+            "state": "current"
+          },
+          {
+            "value": "×",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "列号 [4, 1, 3]  ·  已找到 2 组",
+      "caption": "第 4 行的四列都和上方皇后同列或共用斜线。退回第 3 行换一个位置。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "Q",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "×",
+            "state": "current"
+          },
+          {
+            "value": "×",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ]
+      ],
+      "watch": "列号 [4]  ·  已找到 2 组",
+      "caption": "撤掉第 2 行第 1 列的皇后，释放这一列和两条斜线。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "Q",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "Q",
+            "state": "current"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "×",
+            "state": "current"
+          },
+          {
+            "value": "×",
+            "state": "current"
+          },
+          {
+            "value": "×",
+            "state": "current"
+          },
+          {
+            "value": "×",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ]
+      ],
+      "watch": "列号 [4, 2]  ·  已找到 2 组",
+      "caption": "第 2 行试第 2 列。下一行要避开标 × 的位置。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "Q",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "Q",
+            "state": "current"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "×",
+            "state": "current"
+          },
+          {
+            "value": "×",
+            "state": "current"
+          },
+          {
+            "value": "×",
+            "state": "current"
+          },
+          {
+            "value": "×",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ]
+      ],
+      "watch": "列号 [4, 2]  ·  已找到 2 组",
+      "caption": "第 3 行的四列都和上方皇后同列或共用斜线。退回第 2 行换一个位置。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "Q",
+            "state": "kept"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "Q",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "Q",
+            "state": "kept"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "Q",
+            "state": "current"
+          },
+          {
+            "value": "·"
+          }
+        ]
+      ],
+      "watch": "列号 [2, 4, 1, 3]  ·  已找到 2 组",
+      "caption": "全部分支都已走完。这是第 1 组解。把它左右翻转，就得到下一组。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "Q",
+            "state": "kept"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "Q",
+            "state": "kept"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "Q",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "Q",
+            "state": "current"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ]
+      ],
+      "watch": "列号 [3, 1, 4, 2]  ·  已找到 2 组",
+      "caption": "全部分支都已走完。这是第 2 组解。两组互为镜像。"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "title": "双指针旋转",
+  "example": "k = 1",
+  "kind": "list",
+  "simulation": {
+    "type": "algorithm",
+    "group": "lists",
+    "algorithm": "rotateGap",
+    "fields": [
+      "head",
+      "k"
+    ],
+    "variants": [
+      [
+        [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        2
+      ],
+      [
+        [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        3
+      ]
+    ],
+    "question": "快慢指针相距几格才能找到新尾？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "caption": "快指针先走一步。",
+      "watch": "n = 3  ·  k % n = 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "同时走一步，快指针到尾部。",
+      "watch": "新尾在第 2 个位置"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "3",
+            "state": "kept"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "尾部接回原头，在 2 后断开。",
+      "watch": "新头 3  ·  新尾 2"
+    }
+  ]
+}

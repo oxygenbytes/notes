@@ -7,51 +7,38 @@ tags:
   - SwordOffer
   - LeetCode
 draft: false
+visualization: swordoffer/27
 ---
 
 ## 题目
 
-```text
-请完成一个函数，输入一个二叉树，该函数输出它的镜像。
+[原题 · LCR 144 翻转二叉树 ↗](https://leetcode.cn/problems/er-cha-shu-de-jing-xiang-lcof/)
 
-例如输入：
+输入一棵二叉树，输出它的镜像。每个节点的左子树和右子树都要互换。
 
-4
-/ \
-2 7
-/ \ / \
-1 3 6 9
-镜像输出：
+> 输入　`root = [4, 2, 7, 1, 3, 6, 9]`
+>
+> 输出　`[4, 7, 2, 9, 6, 3, 1]`
+>
+> 2 和 7 交换位置，各自的左右孩子也对调。
 
-4
-/ \
-7 2
-/ \ / \
-9 6 3 1
+**范围**　0 ≤ 节点个数 ≤ 1000。
 
-示例 1：
+## 解题思路
 
-输入：root = [4,2,7,1,3,6,9]
-输出：[4,7,2,9,6,3,1]
+先记住左右孩子。把原来的左子树递归翻转后接到右边，再把原来的右子树递归翻转后接到左边。若没事先保存，第一步就会覆盖原来的右孩子。
 
-限制：
+## 交互图解
 
-0 <= 节点个数 <= 1000
+[分步示例](https://github.com/oxygenbytes/notes/blob/main/visualizations/swordoffer/27.json)
 
-注意：本题与主站 226 题相同：https://leetcode-cn.com/problems/invert-binary-tree/
-Related Topics 树
-```
+## 代码实现
 
-## 参考实现
+### 参考实现
+
+[GitHub ↗](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-27.cpp)
 
 ```cpp
-/*
-* 剑指 Offer 27 二叉树的镜像
-* 2021-02-18 11:35:20
-* @author oxygenbytes
-*/ 
-#include "leetcode.h" 
-
 /**
  * Definition for a binary tree node.
  * struct TreeNode {
@@ -72,8 +59,14 @@ public:
         return root;
     }
 };
-
-     
 ```
 
-原始代码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-27.cpp) · [C++ (swordoffer)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-27.cpp)
+历史源码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-27.cpp)
+
+## 复杂度分析
+
+**时间**　`O(n)`。
+
+**额外空间**　`O(h)`。
+
+每个节点只交换一次孩子，栈深最多为树高 h。

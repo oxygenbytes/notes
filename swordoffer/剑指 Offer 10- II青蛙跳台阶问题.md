@@ -7,49 +7,47 @@ tags:
   - SwordOffer
   - LeetCode
 draft: false
+visualization: swordoffer/10-ii
 ---
 
 ## 题目
 
-```text
-一只青蛙一次可以跳上1级台阶，也可以跳上2级台阶。求该青蛙跳上一个 n 级的台阶总共有多少种跳法。
+[原题 · LCR 127 跳跃训练 ↗](https://leetcode.cn/problems/qing-wa-tiao-tai-jie-wen-ti-lcof/)
 
-答案需要取模 1e9+7（1000000007），如计算初始结果为：1000000008，请返回 1。
+一只青蛙一次可以跳上 1 级台阶，也可以跳上 2 级台阶。求跳上 n 级台阶一共有多少种跳法，结果对 1000000007 取余。
 
-示例 1：
+> 输入　`n = 4`
+>
+> 输出　`5`
+>
+> 最后跳一级有 3 种走法，最后跳两级有 2 种，合起来是 5 种。
 
-输入：n = 2
-输出：2
+**范围**　0 ≤ n ≤ 100。
 
-示例 2：
+<details>
+<summary>其他示例</summary>
 
-输入：n = 7
-输出：21
+- `n = 2` → `2`
+- `n = 7` → `21`
+- `n = 0` → `1`
 
-示例 3：
+</details>
 
-输入：n = 0
-输出：1
+## 解题思路
 
-提示：
+最后一次只能跨一级或两级，分别来自前一级和前两级，把两种走法相加。只保留最近两项即可。每次相加后对 1000000007 取余。
 
-0 <= n <= 100
+## 交互图解
 
-注意：本题与主站 70 题相同：https://leetcode-cn.com/problems/climbing-stairs/
+[分步示例](https://github.com/oxygenbytes/notes/blob/main/visualizations/swordoffer/10-ii.json)
 
-Related Topics 递归
-```
+## 代码实现
 
-## 参考实现
+### 参考实现
+
+[GitHub ↗](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-10-II.cpp)
 
 ```cpp
-/*
-* 剑指 Offer 10- II 青蛙跳台阶问题
-* 2021-02-18 11:30:15
-* @author oxygenbytes
-*/ 
-#include "leetcode.h" 
-
 class Solution {
 public:
     int mod = 1e9 + 7;
@@ -68,8 +66,14 @@ public:
         return b;
     }
 };
-
-     
 ```
 
-原始代码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-10-II.cpp) · [C++ (swordoffer)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-10-II.cpp)
+历史源码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-10-II.cpp)
+
+## 复杂度分析
+
+**时间**　`O(n)`。
+
+**额外空间**　`O(1)`。
+
+从低到高逐级相加，只保留最近两级的方案数。

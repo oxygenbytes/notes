@@ -1,0 +1,90 @@
+{
+  "title": "删除节点",
+  "example": "删除 2",
+  "kind": "list",
+  "simulation": {
+    "type": "algorithm",
+    "group": "lists",
+    "algorithm": "delOne",
+    "fields": [
+      "head",
+      "val"
+    ],
+    "variants": [
+      [
+        [
+          4,
+          5,
+          1,
+          9
+        ],
+        5
+      ],
+      [
+        [
+          4,
+          5,
+          1,
+          9
+        ],
+        4
+      ]
+    ],
+    "question": "头节点就是目标时，新头是谁？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "caption": "头节点不是 2。",
+      "watch": "head = 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "caption": "找到 2，记住前驱 1。",
+      "watch": "前驱 1  ·  目标 2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "让 1 的后继改成 3。",
+      "watch": "1.next → 3"
+    }
+  ]
+}

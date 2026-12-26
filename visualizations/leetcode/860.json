@@ -1,0 +1,102 @@
+{
+  "title": "找零",
+  "example": "每杯 5 元",
+  "kind": "array",
+  "simulation": {
+    "type": "algorithm",
+    "group": "structures",
+    "algorithm": "change",
+    "fields": [
+      "bills"
+    ],
+    "variants": [
+      [
+        [
+          5,
+          5,
+          5,
+          10,
+          20
+        ]
+      ],
+      [
+        [
+          5,
+          5,
+          10,
+          10,
+          20
+        ]
+      ]
+    ],
+    "question": "找 15 元时，应该优先保留哪种纸币？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "5",
+            "state": "current"
+          },
+          {
+            "value": "5",
+            "state": "current"
+          },
+          {
+            "value": "10"
+          },
+          {
+            "value": "20"
+          }
+        ]
+      ],
+      "caption": "收到两张 5 元。",
+      "watch": "5 元 × 2  ·  10 元 × 0"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "5",
+            "state": "kept"
+          },
+          {
+            "value": "5",
+            "state": "kept"
+          },
+          {
+            "value": "10",
+            "state": "current"
+          },
+          {
+            "value": "20"
+          }
+        ]
+      ],
+      "caption": "收 10 找 5，手里各有一张。",
+      "watch": "5 元 × 1  ·  10 元 × 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "5"
+          },
+          {
+            "value": "5"
+          },
+          {
+            "value": "10"
+          },
+          {
+            "value": "20",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "找出 10 和 5，所有顾客都能找零。",
+      "watch": "5 元 × 0  ·  10 元 × 0"
+    }
+  ]
+}

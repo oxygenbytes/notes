@@ -1,0 +1,148 @@
+{
+  "title": "层宽",
+  "example": "含空位",
+  "kind": "tree",
+  "simulation": {
+    "type": "algorithm",
+    "group": "trees",
+    "algorithm": "width",
+    "fields": [
+      "root"
+    ],
+    "variants": [
+      [
+        [
+          1,
+          3,
+          2,
+          5,
+          3,
+          null,
+          9
+        ]
+      ],
+      [
+        [
+          1,
+          3,
+          2,
+          5,
+          3
+        ]
+      ]
+    ],
+    "question": "计算宽度时，中间的空位置算不算？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          }
+        ],
+        [
+          {
+            "value": "4"
+          },
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "7"
+          }
+        ]
+      ],
+      "caption": "根所在层宽度为 1。",
+      "watch": "相对编号 [0]"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "4"
+          },
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "7"
+          }
+        ]
+      ],
+      "caption": "第二层宽度为 2。",
+      "watch": "相对编号 [0, 1]"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          }
+        ],
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          }
+        ],
+        [
+          {
+            "value": "4",
+            "state": "kept"
+          },
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "7",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "最后一层两端之间有两个空位，宽度为 7 − 4 + 1 = 4。",
+      "watch": "相对编号 [0, 3]"
+    }
+  ]
+}

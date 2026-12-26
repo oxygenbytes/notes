@@ -1,0 +1,78 @@
+{
+  "title": "全排列",
+  "example": "两个数字",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "backtrack",
+    "algorithm": "permutations",
+    "fields": [
+      "nums"
+    ],
+    "variants": [
+      [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      [
+        [
+          1,
+          2
+        ]
+      ]
+    ],
+    "question": "一层退出后，哪个下标可以重新使用？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "2"
+          }
+        ]
+      ],
+      "caption": "把 1 放在第一位。",
+      "watch": "已用下标 {0}"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "第二位只能放 2，记录 [1, 2]。",
+      "watch": "已用顺序 0 → 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "回退换起点，得到 [2, 1]，共两种。",
+      "watch": "已用顺序 1 → 0"
+    }
+  ]
+}

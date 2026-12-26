@@ -1,0 +1,96 @@
+{
+  "title": "根到叶",
+  "example": "路径数字",
+  "kind": "tree",
+  "simulation": {
+    "type": "algorithm",
+    "group": "trees",
+    "algorithm": "digitsTree",
+    "fields": [
+      "root"
+    ],
+    "variants": [
+      [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      [
+        [
+          1,
+          2,
+          3,
+          4
+        ]
+      ]
+    ],
+    "question": "多一层后，原来的个位变成了哪一位？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "caption": "已读前缀是 1。",
+      "watch": "前缀 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "caption": "到达左叶子，得到 1 × 10 + 2 = 12。",
+      "watch": "累计 12"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "回到根再向右，得到 13，合计 25。",
+      "watch": "累计 12 + 13 = 25"
+    }
+  ]
+}

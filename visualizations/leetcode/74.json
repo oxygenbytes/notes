@@ -1,0 +1,146 @@
+{
+  "title": "右上角查找",
+  "example": "目标 5",
+  "kind": "matrix",
+  "simulation": {
+    "type": "algorithm",
+    "group": "matrix",
+    "algorithm": "north",
+    "fields": [
+      "grid",
+      "target"
+    ],
+    "variants": [
+      [
+        [
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            7,
+            9,
+            11
+          ],
+          [
+            13,
+            15,
+            17
+          ]
+        ],
+        9
+      ],
+      [
+        [
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            7,
+            9,
+            11
+          ],
+          [
+            13,
+            15,
+            17
+          ]
+        ],
+        8
+      ]
+    ],
+    "question": "右上角太大，整行还是整列可以排除？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "4"
+          },
+          {
+            "value": "5"
+          },
+          {
+            "value": "6"
+          }
+        ]
+      ],
+      "caption": "3 太小，第一行都不可能。",
+      "watch": "(0, 2)  ·  3 < 5"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          }
+        ],
+        [
+          {
+            "value": "4"
+          },
+          {
+            "value": "5"
+          },
+          {
+            "value": "6",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "6 太大，往左走。",
+      "watch": "(1, 2)  ·  6 > 5"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          }
+        ],
+        [
+          {
+            "value": "4"
+          },
+          {
+            "value": "5",
+            "state": "kept"
+          },
+          {
+            "value": "6"
+          }
+        ]
+      ],
+      "caption": "找到 5，返回真。",
+      "watch": "(1, 1)  ·  5 = 5"
+    }
+  ]
+}

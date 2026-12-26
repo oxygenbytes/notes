@@ -7,47 +7,38 @@ tags:
   - SwordOffer
   - LeetCode
 draft: false
+visualization: swordoffer/32-iii
 ---
 
 ## 题目
 
-```text
+[原题 · LCR 151 彩灯装饰记录 III ↗](https://leetcode.cn/problems/cong-shang-dao-xia-da-yin-er-cha-shu-iii-lcof/)
+
 请实现一个函数按照之字形顺序打印二叉树，即第一行按照从左到右的顺序打印，第二层按照从右到左的顺序打印，第三行再按照从左到右的顺序打印，其他行以此类推。
 
-例如:
-给定二叉树: [3,9,20,null,null,15,7],
+> 输入　`root = [1, 2, 3, 4, 5, 6]`
+>
+> 输出　`[[1], [3, 2], [4, 5, 6]]`
+>
+> 根单独一层，第二层反过来读 3、2，第三层又从 4 开始正着读。
 
-    3
-  / \
- 9  20
-   /  \
-  15   7
+**范围**　节点总数 ≤ 1000。
 
-返回其层次遍历结果：
+## 解题思路
 
-[
- [3],
- [20,9],
- [15,7]
-]
+先按队列长度划分层次，孩子始终从左往右入队。偶数层把收集到的值倒过来，下一层的入队顺序不受影响。
 
-提示：
+## 交互图解
 
-节点总数 <= 1000
+[分步示例](https://github.com/oxygenbytes/notes/blob/main/visualizations/swordoffer/32-iii.json)
 
-Related Topics 树 广度优先搜索
-```
+## 代码实现
 
-## 参考实现
+### 参考实现
+
+[GitHub ↗](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-32-III.cpp)
 
 ```cpp
-/*
-* 剑指 Offer 32 - III 从上到下打印二叉树 III
-* 2021-02-18 11:37:40
-* @author oxygenbytes
-*/ 
-#include "leetcode.h" 
-
 /**
  * Definition for a binary tree node.
  * struct TreeNode {
@@ -91,8 +82,14 @@ public:
         }
     }
 };
-
-     
 ```
 
-原始代码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-32-III.cpp) · [C++ (swordoffer)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-32-III.cpp)
+历史源码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-32-III.cpp)
+
+## 复杂度分析
+
+**时间**　`O(n)`。
+
+**额外空间**　`O(w)`。
+
+层序遍历和隔层反转合计只处理线性多个节点，w 为最大层宽。

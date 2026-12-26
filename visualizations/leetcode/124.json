@@ -1,0 +1,103 @@
+{
+  "title": "最大路径和",
+  "example": "跨过根",
+  "kind": "tree",
+  "simulation": {
+    "type": "algorithm",
+    "group": "trees",
+    "algorithm": "maxPath",
+    "fields": [
+      "root"
+    ],
+    "variants": [
+      [
+        [
+          -10,
+          9,
+          20,
+          null,
+          null,
+          15,
+          7
+        ]
+      ],
+      [
+        [
+          -10,
+          9,
+          20,
+          null,
+          null,
+          -15,
+          7
+        ]
+      ]
+    ],
+    "question": "负贡献可以舍弃，向父节点最多交出几条边？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "caption": "左侧向上贡献 2。",
+      "watch": "左贡献 max(0, 2)"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "右侧向上贡献 3。",
+      "watch": "右贡献 max(0, 3)"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "同时取两边，2 + 1 + 3 = 6。",
+      "watch": "经过根 6  ·  单边向上 4"
+    }
+  ]
+}

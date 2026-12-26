@@ -1,0 +1,130 @@
+{
+  "title": "路径和",
+  "example": "目标 7",
+  "kind": "tree",
+  "simulation": {
+    "type": "algorithm",
+    "group": "trees",
+    "algorithm": "hasPath",
+    "fields": [
+      "root",
+      "target"
+    ],
+    "variants": [
+      [
+        [
+          5,
+          4,
+          8,
+          11,
+          null,
+          13,
+          4
+        ],
+        20
+      ],
+      [
+        [
+          5,
+          4,
+          8,
+          11,
+          null,
+          13,
+          4
+        ],
+        9
+      ]
+    ],
+    "question": "内部节点刚好凑够目标，能提前返回吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          }
+        ],
+        [
+          {
+            "value": "4"
+          },
+          {
+            "value": "5"
+          }
+        ]
+      ],
+      "caption": "根节点用掉 1，还差 6。",
+      "watch": "7 − 1 = 6"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "3"
+          }
+        ],
+        [
+          {
+            "value": "4"
+          },
+          {
+            "value": "5"
+          }
+        ]
+      ],
+      "caption": "走左边，再减 2，还差 4。",
+      "watch": "6 − 2 = 4"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "3"
+          }
+        ],
+        [
+          {
+            "value": "4",
+            "state": "kept"
+          },
+          {
+            "value": "5"
+          }
+        ]
+      ],
+      "caption": "叶子恰好是 4，路径 1 → 2 → 4 满足条件。",
+      "watch": "4 − 4 = 0  ·  叶子"
+    }
+  ]
+}

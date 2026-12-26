@@ -1,0 +1,84 @@
+{
+  "title": "顺序匹配",
+  "example": "目标 ac",
+  "kind": "array",
+  "simulation": {
+    "type": "algorithm",
+    "group": "strings",
+    "algorithm": "isSub",
+    "fields": [
+      "s",
+      "t"
+    ],
+    "variants": [
+      [
+        "abc",
+        "ahbgdc"
+      ],
+      [
+        "acb",
+        "ahbgdc"
+      ]
+    ],
+    "question": "字符都存在，出现顺序也满足吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "a",
+            "state": "current"
+          },
+          {
+            "value": "b"
+          },
+          {
+            "value": "c"
+          }
+        ]
+      ],
+      "caption": "先匹配 a。",
+      "watch": "k = 1  ·  等待 c"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "a",
+            "state": "kept"
+          },
+          {
+            "value": "b",
+            "state": "unused"
+          },
+          {
+            "value": "c"
+          }
+        ]
+      ],
+      "caption": "b 不是下一个需要的 c，略过。",
+      "watch": "k = 1  ·  跳过 b"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "a",
+            "state": "kept"
+          },
+          {
+            "value": "b",
+            "state": "unused"
+          },
+          {
+            "value": "c",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "ac 已全部匹配，返回真。",
+      "watch": "k = 2  ·  匹配完成"
+    }
+  ]
+}

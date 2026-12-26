@@ -1,0 +1,81 @@
+{
+  "title": "逐字符替换",
+  "example": "␣ 表示空格",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "strings",
+    "algorithm": "space",
+    "fields": [
+      "s"
+    ],
+    "variants": [
+      [
+        "a b"
+      ],
+      [
+        "a  b"
+      ]
+    ],
+    "question": "两个连续空格要替换几次？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "A",
+            "state": "current"
+          },
+          {
+            "value": "␣"
+          },
+          {
+            "value": "B"
+          }
+        ]
+      ],
+      "caption": "先复制 A。",
+      "watch": "已写 A"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "A",
+            "state": "kept"
+          },
+          {
+            "value": "%20",
+            "state": "current"
+          },
+          {
+            "value": "B"
+          }
+        ]
+      ],
+      "caption": "读到空格，追加 %20。",
+      "watch": "已写 A%20"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "A",
+            "state": "kept"
+          },
+          {
+            "value": "%20",
+            "state": "kept"
+          },
+          {
+            "value": "B",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "再复制 B，得到 A%20B。",
+      "watch": "已写 A%20B"
+    }
+  ]
+}

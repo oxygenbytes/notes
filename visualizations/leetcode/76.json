@@ -1,0 +1,176 @@
+{
+  "title": "覆盖窗口",
+  "example": "覆盖 AB",
+  "kind": "array",
+  "simulation": {
+    "type": "algorithm",
+    "group": "search",
+    "algorithm": "cover",
+    "fields": [
+      "s",
+      "t"
+    ],
+    "variants": [
+      [
+        "ADOBECODEBANC",
+        "ABC"
+      ],
+      [
+        "ADOBECODEBANC",
+        "AABC"
+      ]
+    ],
+    "question": "多要一个 A，原来的窗口还够吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "A",
+            "state": "current",
+            "below": "左",
+            "above": "右"
+          },
+          {
+            "value": "C"
+          },
+          {
+            "value": "B"
+          },
+          {
+            "value": "A"
+          }
+        ]
+      ],
+      "watch": "已满足 A  ·  缺 B",
+      "caption": "先纳入 A。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "A",
+            "state": "kept",
+            "below": "左"
+          },
+          {
+            "value": "C",
+            "state": "current",
+            "above": "右"
+          },
+          {
+            "value": "B"
+          },
+          {
+            "value": "A"
+          }
+        ]
+      ],
+      "watch": "已满足 A  ·  缺 B",
+      "caption": "C 不在目标中。还不能缩，因为 A 可能是答案的开头。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "A",
+            "state": "kept",
+            "below": "左"
+          },
+          {
+            "value": "C",
+            "state": "kept"
+          },
+          {
+            "value": "B",
+            "state": "current",
+            "above": "右"
+          },
+          {
+            "value": "A"
+          }
+        ]
+      ],
+      "watch": "最短 ACB  ·  长 3",
+      "caption": "B 补齐了需求。记录 ACB，再试着移出 A。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "A",
+            "state": "unused"
+          },
+          {
+            "value": "C",
+            "state": "kept",
+            "below": "左"
+          },
+          {
+            "value": "B",
+            "state": "current",
+            "above": "右"
+          },
+          {
+            "value": "A"
+          }
+        ]
+      ],
+      "watch": "已满足 B  ·  缺 A",
+      "caption": "CB 不再覆盖目标，停止收缩，向右找 A。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "A",
+            "state": "unused"
+          },
+          {
+            "value": "C",
+            "state": "kept",
+            "below": "左"
+          },
+          {
+            "value": "B",
+            "state": "kept"
+          },
+          {
+            "value": "A",
+            "state": "current",
+            "above": "右"
+          }
+        ]
+      ],
+      "watch": "最短 ACB  ·  长 3",
+      "caption": "CBA 也能覆盖。左端 C 没有贡献，移走它。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "A",
+            "state": "unused"
+          },
+          {
+            "value": "C",
+            "state": "unused"
+          },
+          {
+            "value": "B",
+            "state": "kept",
+            "below": "左"
+          },
+          {
+            "value": "A",
+            "state": "current",
+            "above": "右"
+          }
+        ]
+      ],
+      "watch": "最短 BA  ·  长 2",
+      "caption": "再去掉 B 就会失去覆盖。目标有两个字符，长度不可能小于 2，返回 BA。"
+    }
+  ]
+}

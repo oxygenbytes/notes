@@ -1,0 +1,85 @@
+{
+  "title": "行星相撞",
+  "example": "正向右，负向左",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "structures",
+    "algorithm": "asteroid",
+    "fields": [
+      "nums"
+    ],
+    "variants": [
+      [
+        [
+          5,
+          10,
+          -5
+        ]
+      ],
+      [
+        [
+          5,
+          10,
+          -11
+        ]
+      ]
+    ],
+    "question": "新行星撞赢后，会继续向左碰撞吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "5",
+            "state": "current"
+          },
+          {
+            "value": "10"
+          },
+          {
+            "value": "−6"
+          }
+        ]
+      ],
+      "caption": "5 和 10 同向移动。",
+      "watch": "栈 [5, 10]"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "5"
+          },
+          {
+            "value": "10",
+            "state": "current"
+          },
+          {
+            "value": "−6",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "10 和 −6 相遇，后者更小。",
+      "watch": "10 > 6  ·  −6 消失"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "5",
+            "state": "kept"
+          },
+          {
+            "value": "10",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "剩下两颗同向的行星。",
+      "watch": "栈 [5, 10]"
+    }
+  ]
+}

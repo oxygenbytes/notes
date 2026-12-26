@@ -1,0 +1,154 @@
+{
+  "title": "岛屿面积",
+  "example": "四方向",
+  "kind": "matrix",
+  "simulation": {
+    "type": "algorithm",
+    "group": "matrix",
+    "algorithm": "area",
+    "fields": [
+      "grid"
+    ],
+    "variants": [
+      [
+        [
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            1
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            1
+          ]
+        ]
+      ]
+    ],
+    "question": "补上一座桥，最大面积只增加一吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "0"
+          }
+        ],
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1"
+          }
+        ]
+      ],
+      "caption": "从左上角的一块陆地出发。",
+      "watch": "当前面积 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "0"
+          }
+        ],
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1"
+          }
+        ]
+      ],
+      "caption": "相邻的右格和下格都属于同一岛屿，面积为 3。",
+      "watch": "当前面积 3  ·  最大 3"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "0"
+          }
+        ],
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "右下角孤立，面积只有 1，最大值仍是 3。",
+      "watch": "当前面积 1  ·  最大 3"
+    }
+  ]
+}

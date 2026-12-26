@@ -1,0 +1,97 @@
+{
+  "title": "负号标记",
+  "example": "2、1、2",
+  "kind": "array",
+  "simulation": {
+    "type": "algorithm",
+    "group": "structures",
+    "algorithm": "repeats",
+    "fields": [
+      "nums"
+    ],
+    "variants": [
+      [
+        [
+          4,
+          3,
+          2,
+          7,
+          8,
+          2,
+          3,
+          1
+        ]
+      ],
+      [
+        [
+          4,
+          3,
+          2,
+          7,
+          8,
+          5,
+          3,
+          1
+        ]
+      ]
+    ],
+    "question": "再次访问已变负的格子，说明哪个值出现了两次？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          }
+        ]
+      ],
+      "caption": "读 2，标记下标 1。",
+      "watch": "x = 2  ·  查下标 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "−1",
+            "state": "current"
+          },
+          {
+            "value": "2"
+          }
+        ]
+      ],
+      "caption": "取绝对值得 1，标记下标 0。",
+      "watch": "x = 1  ·  查下标 0"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "−2"
+          },
+          {
+            "value": "−1",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "下标 1 已为负数，重复的是 2。",
+      "watch": "x = 2  ·  下标 1 已标记"
+    }
+  ]
+}

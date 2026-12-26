@@ -1,0 +1,85 @@
+{
+  "title": "枚举上界",
+  "example": "n = 2",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "numbers",
+    "algorithm": "enumerate",
+    "fields": [
+      "n"
+    ],
+    "variants": [
+      [
+        1
+      ],
+      [
+        2
+      ]
+    ],
+    "question": "最大 n 位数离 10 的 n 次方差多少？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "10"
+          },
+          {
+            "value": "100"
+          }
+        ]
+      ],
+      "caption": "乘两次 10，确定上界 100。",
+      "watch": "10² = 100"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "…"
+          }
+        ]
+      ],
+      "caption": "从 1 开始加入。",
+      "watch": "1 ≤ i < 100"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "…"
+          },
+          {
+            "value": "98"
+          },
+          {
+            "value": "99",
+            "state": "kept"
+          },
+          {
+            "value": "100",
+            "state": "unused"
+          }
+        ]
+      ],
+      "caption": "最后加入 99，排除 100，共 99 个数。",
+      "watch": "最后一项 99"
+    }
+  ]
+}

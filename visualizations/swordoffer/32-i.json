@@ -1,0 +1,114 @@
+{
+  "title": "层序遍历",
+  "example": "一维结果",
+  "kind": "tree",
+  "simulation": {
+    "type": "algorithm",
+    "group": "trees",
+    "algorithm": "flatLevels",
+    "fields": [
+      "root"
+    ],
+    "variants": [
+      [
+        [
+          1,
+          2,
+          3,
+          null,
+          4
+        ]
+      ],
+      [
+        [
+          1,
+          2,
+          3,
+          4
+        ]
+      ]
+    ],
+    "question": "同一个节点换了父亲，出队次序一定会变吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          }
+        ],
+        [
+          {
+            "value": "4"
+          }
+        ]
+      ],
+      "caption": "取出 1，队列变为 [2, 3]。",
+      "watch": "队列 [2, 3]"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "3"
+          }
+        ],
+        [
+          {
+            "value": "4"
+          }
+        ]
+      ],
+      "caption": "取出 2，队列变为 [3, 4]。",
+      "watch": "队列 [3, 4]"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "4",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "依次取 3、4，得到 [1, 2, 3, 4]。",
+      "watch": "队列清空"
+    }
+  ]
+}

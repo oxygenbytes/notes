@@ -1,0 +1,108 @@
+{
+  "title": "数字判断",
+  "example": "−1.2e3",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "strings",
+    "algorithm": "numeric",
+    "fields": [
+      "s"
+    ],
+    "variants": [
+      [
+        "-1.2e+3"
+      ],
+      [
+        "-1.2e+"
+      ]
+    ],
+    "question": "有指数符号但没有指数数字，能通过吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "−",
+            "state": "current"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "."
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "e"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "caption": "开头允许一个符号。",
+      "watch": "可选符号 −"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "−"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": ".",
+            "state": "current"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "e"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "caption": "小数点两侧都是数字，尾数成立。",
+      "watch": "尾数 −1.2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "−"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "."
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "e",
+            "state": "current"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "指数部分是整数 3，整个字符串有效。",
+      "watch": "指数 3"
+    }
+  ]
+}

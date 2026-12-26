@@ -1,0 +1,256 @@
+{
+  "title": "拓扑排序",
+  "example": "先修课 → 后续课程",
+  "kind": "graph",
+  "simulation": {
+    "type": "algorithm",
+    "group": "matrix",
+    "algorithm": "finish",
+    "fields": [
+      "n",
+      "edges"
+    ],
+    "variants": [
+      [
+        4,
+        [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ]
+        ]
+      ],
+      [
+        4,
+        [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ]
+      ]
+    ],
+    "question": "加一条回边，入度为零的课程还剩几门？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "0",
+            "state": "current",
+            "below": "入度 0"
+          }
+        ],
+        [
+          {
+            "value": "1",
+            "below": "入度 1"
+          },
+          {
+            "value": "2",
+            "below": "入度 1"
+          }
+        ],
+        [
+          {
+            "value": "3",
+            "below": "入度 2"
+          }
+        ]
+      ],
+      "watch": "队列 [0]  ·  已修 []",
+      "caption": "圆圈里是课程编号，下面是还没修完的先修课数量。只有 0 可以直接修。",
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "0",
+            "state": "kept",
+            "below": "已修"
+          }
+        ],
+        [
+          {
+            "value": "1",
+            "state": "current",
+            "below": "入度 0"
+          },
+          {
+            "value": "2",
+            "state": "current",
+            "below": "入度 0"
+          }
+        ],
+        [
+          {
+            "value": "3",
+            "below": "入度 2"
+          }
+        ]
+      ],
+      "watch": "队列 [1, 2]  ·  已修 [0]",
+      "caption": "取出课程 0，删掉从它出发的两条边。课程 1、2 的入度同时降到 0，按顺序入队。",
+      "edges": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "0",
+            "state": "kept",
+            "below": "已修"
+          }
+        ],
+        [
+          {
+            "value": "1",
+            "state": "kept",
+            "below": "已修"
+          },
+          {
+            "value": "2",
+            "state": "current",
+            "below": "入度 0"
+          }
+        ],
+        [
+          {
+            "value": "3",
+            "below": "入度 1"
+          }
+        ]
+      ],
+      "watch": "队列 [2]  ·  已修 [0, 1]",
+      "caption": "修完 1，课程 3 还差一门先修课，不能急着把它放进队列。",
+      "edges": [
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "0",
+            "state": "kept",
+            "below": "已修"
+          }
+        ],
+        [
+          {
+            "value": "1",
+            "state": "kept",
+            "below": "已修"
+          },
+          {
+            "value": "2",
+            "state": "kept",
+            "below": "已修"
+          }
+        ],
+        [
+          {
+            "value": "3",
+            "state": "current",
+            "below": "入度 0"
+          }
+        ]
+      ],
+      "watch": "队列 [3]  ·  已修 [0, 1, 2]",
+      "caption": "修完 2，最后一条边消失，课程 3 才能入队。",
+      "edges": []
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "0",
+            "state": "kept",
+            "below": "已修"
+          }
+        ],
+        [
+          {
+            "value": "1",
+            "state": "kept",
+            "below": "已修"
+          },
+          {
+            "value": "2",
+            "state": "kept",
+            "below": "已修"
+          }
+        ],
+        [
+          {
+            "value": "3",
+            "state": "kept",
+            "below": "已修"
+          }
+        ]
+      ],
+      "watch": "队列 []  ·  已修 [0, 1, 2, 3]",
+      "caption": "一共处理了 4 门课，和课程总数相同，返回 true。若队列空了还有课程没处理，就说明存在环。",
+      "edges": []
+    }
+  ]
+}

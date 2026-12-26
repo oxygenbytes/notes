@@ -7,41 +7,45 @@ tags:
   - SwordOffer
   - LeetCode
 draft: false
+visualization: swordoffer/40
 ---
 
 ## 题目
 
-```text
-输入整数数组 arr ，找出其中最小的 k 个数。例如，输入4、5、1、6、2、7、3、8这8个数字，则最小的4个数字是1、2、3、4。
+[原题 · LCR 159 库存管理 III ↗](https://leetcode.cn/problems/zui-xiao-de-kge-shu-lcof/)
 
-示例 1：
+输入整数数组 arr，找出其中最小的 k 个数。例如，输入4、5、1、6、2、7、3、8这8个数字，则最小的4个数字是1、2、3、4。
 
-输入：arr = [3,2,1], k = 2
-输出：[1,2] 或者 [2,1]
+> 输入　`nums = [3, 2, 1, 5, 6, 4]，k = 3`
+>
+> 输出　`[1, 2, 3]（顺序不限）`
+>
+> 堆里有 3、2、1 后，再遇到的 5、6、4 都比堆顶大，三个候选不变。C++ 从大根堆中弹出的顺序是 3、2、1，也符合题意。
 
-示例 2：
+**范围**　0 ≤ k ≤ 数组长度 ≤ 10000，元素的取值为 0 到 10000。
 
-输入：arr = [0,1,2,1], k = 1
-输出：[0]
+<details>
+<summary>其他示例</summary>
 
-限制：
+- `arr = [0,1,2,1], k = 1` → `[0]`
 
-0 <= k <= arr.length <= 10000
-0 <= arr[i] <= 10000
+</details>
 
-Related Topics 堆 分治算法
-```
+## 解题思路
 
-## 参考实现
+只保留 k 个候选，用大根堆把候选中最大的放在堆顶。新数更小时替换堆顶，否则直接跳过。
+
+## 交互图解
+
+[分步示例](https://github.com/oxygenbytes/notes/blob/main/visualizations/swordoffer/40.json)
+
+## 代码实现
+
+### 参考实现
+
+[GitHub ↗](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-40.cpp)
 
 ```cpp
-/*
-* 剑指 Offer 40 最小的k个数
-* 2021-02-18 11:40:47
-* @author oxygenbytes
-*/ 
-#include "leetcode.h" 
-
 class Solution {
 public:
     vector<int> getLeastNumbers(vector<int>& arr, int k) {
@@ -61,8 +65,14 @@ public:
         return ans;
     }
 };
-
-     
 ```
 
-原始代码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-40.cpp) · [C++ (swordoffer)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-40.cpp)
+历史源码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-40.cpp)
+
+## 复杂度分析
+
+**时间**　`O(n log (k+1))`。
+
+**额外空间**　`O(k)`。
+
+扫描 n 个数，插入或弹出至多调整 log k 层。堆里最多保留 k 个数，k 为 0 时可直接返回空数组。

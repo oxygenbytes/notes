@@ -1,0 +1,98 @@
+{
+  "title": "整组删除",
+  "example": "已排序",
+  "kind": "list",
+  "simulation": {
+    "type": "algorithm",
+    "group": "lists",
+    "algorithm": "delRuns",
+    "fields": [
+      "head"
+    ],
+    "variants": [
+      [
+        [
+          1,
+          2,
+          2,
+          3,
+          4,
+          4
+        ]
+      ],
+      [
+        [
+          1,
+          1,
+          2,
+          2,
+          3,
+          4
+        ]
+      ]
+    ],
+    "question": "第一个值重复时，整组都要跳过吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "caption": "1 后面没有相同值，保留。",
+      "watch": "1 出现一次"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "caption": "两个 2 相邻，整组跳过。",
+      "watch": "2 出现两次  ·  全部跳过"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "将 1 接到 3，保留出现一次的数。",
+      "watch": "1.next → 3"
+    }
+  ]
+}

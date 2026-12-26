@@ -1,0 +1,112 @@
+{
+  "title": "埃氏筛",
+  "example": "n = 8",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "numbers",
+    "algorithm": "primes",
+    "fields": [
+      "n"
+    ],
+    "variants": [
+      [
+        12
+      ],
+      [
+        13
+      ]
+    ],
+    "question": "只统计小于 n 的质数，上界本身算吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "4"
+          },
+          {
+            "value": "5"
+          },
+          {
+            "value": "6"
+          },
+          {
+            "value": "7"
+          }
+        ]
+      ],
+      "caption": "从 2 开始，0 和 1 不参与。",
+      "watch": "候选 2 到 7"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "4",
+            "state": "unused"
+          },
+          {
+            "value": "5"
+          },
+          {
+            "value": "6",
+            "state": "unused"
+          },
+          {
+            "value": "7"
+          }
+        ]
+      ],
+      "caption": "划掉 2 的倍数 4 和 6。",
+      "watch": "2 × 2 = 4  ·  2 × 3 = 6"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          },
+          {
+            "value": "4",
+            "state": "unused"
+          },
+          {
+            "value": "5",
+            "state": "kept"
+          },
+          {
+            "value": "6",
+            "state": "unused"
+          },
+          {
+            "value": "7",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "3 的平方已经超过 8，剩下 4 个质数。",
+      "watch": "3² > 8"
+    }
+  ]
+}

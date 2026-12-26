@@ -1,0 +1,107 @@
+{
+  "title": "原地归位",
+  "example": "值作为下标",
+  "kind": "array",
+  "simulation": {
+    "type": "algorithm",
+    "group": "arrays",
+    "algorithm": "duplicate",
+    "fields": [
+      "nums"
+    ],
+    "variants": [
+      [
+        [
+          2,
+          3,
+          1,
+          0,
+          2,
+          5,
+          3
+        ]
+      ],
+      [
+        [
+          2,
+          3,
+          1,
+          0,
+          4,
+          5,
+          3
+        ]
+      ]
+    ],
+    "question": "两个数都要回到同一格时会发生什么？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "0",
+            "state": "target"
+          },
+          {
+            "value": "2"
+          }
+        ]
+      ],
+      "caption": "先把 2 换到下标 2。",
+      "watch": "i = 0  ·  nums[i] = 2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "0",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "2"
+          }
+        ]
+      ],
+      "caption": "前三项的值都和下标相同。",
+      "watch": "下标 0、1、2 已归位"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "0"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "又遇到 2，它该去的位置已有 2，返回 2。",
+      "watch": "i = 3  ·  nums[2] = 2"
+    }
+  ]
+}

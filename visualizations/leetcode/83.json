@@ -1,0 +1,102 @@
+{
+  "title": "保留一个",
+  "example": "已排序",
+  "kind": "list",
+  "simulation": {
+    "type": "algorithm",
+    "group": "lists",
+    "algorithm": "uniqueList",
+    "fields": [
+      "head"
+    ],
+    "variants": [
+      [
+        [
+          1,
+          2,
+          2,
+          3,
+          4,
+          4
+        ]
+      ],
+      [
+        [
+          1,
+          1,
+          2,
+          2,
+          3,
+          4
+        ]
+      ]
+    ],
+    "question": "每一组留一个，哪些节点要断开？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "caption": "保留 1。",
+      "watch": "尾节点 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "unused"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "caption": "2 已有代表，跳过第二个。",
+      "watch": "尾节点 2  ·  跳过重复值"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "接上 3，每组只剩一个。",
+      "watch": "尾节点 3"
+    }
+  ]
+}

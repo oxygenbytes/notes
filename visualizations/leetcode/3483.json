@@ -1,0 +1,86 @@
+{
+  "title": "枚举数位",
+  "example": "输入 1、2、2",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "backtrack",
+    "algorithm": "evens",
+    "fields": [
+      "digits"
+    ],
+    "variants": [
+      [
+        [
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      [
+        [
+          0,
+          2,
+          2,
+          4
+        ]
+      ]
+    ],
+    "question": "0 不能在百位，相同的数还要去重。"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "2"
+          }
+        ]
+      ],
+      "caption": "选 1 作百位，两种 2 的排列都得到 122。",
+      "watch": "122  ·  两个下标排列"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          }
+        ]
+      ],
+      "caption": "选 2 作百位，个位必须留给另一个 2，得到 212。",
+      "watch": "212  ·  两个下标排列"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "122",
+            "state": "kept"
+          },
+          {
+            "value": "212",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "集合去掉重复，最终有 2 个数。",
+      "watch": "集合 {122, 212}"
+    }
+  ]
+}

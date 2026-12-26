@@ -1,0 +1,96 @@
+{
+  "title": "异或",
+  "example": "1 和 4",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "numbers",
+    "algorithm": "hamming",
+    "fields": [
+      "x",
+      "y"
+    ],
+    "variants": [
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        5
+      ]
+    ],
+    "question": "哪些位置上的位恰好不同？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          }
+        ]
+      ],
+      "caption": "把 001 和 100 按位对齐。",
+      "watch": "x = 001  ·  y = 100"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "异或得到 101。",
+      "watch": "x ⊕ y = 101"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "0",
+            "state": "unused"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "逐位右移统计 1，有两位不同。",
+      "watch": "1 + 0 + 1 = 2"
+    }
+  ]
+}

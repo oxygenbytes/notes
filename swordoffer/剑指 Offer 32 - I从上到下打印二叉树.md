@@ -7,43 +7,38 @@ tags:
   - SwordOffer
   - LeetCode
 draft: false
+visualization: swordoffer/32-i
 ---
 
 ## 题目
 
-```text
+[原题 · LCR 149 彩灯装饰记录 I ↗](https://leetcode.cn/problems/cong-shang-dao-xia-da-yin-er-cha-shu-lcof/)
+
 从上到下打印出二叉树的每个节点，同一层的节点按照从左到右的顺序打印。
 
-例如:
-给定二叉树: [3,9,20,null,null,15,7],
+> 输入　`root = [1, 2, 3, null, 4]`
+>
+> 输出　`[1, 2, 3, 4]`
+>
+> 从上往下先读 1，再读 2、3，最后读 4，直接把三层接在一起。
 
-    3
-  / \
- 9  20
-   /  \
-  15   7
+**范围**　节点总数 ≤ 1000。
 
-返回：
+## 解题思路
 
-[3,9,20,15,7]
+根节点先入队。每次取出队头，记下节点值，再依次把左孩子和右孩子放到队尾。
 
-提示：
+## 交互图解
 
-节点总数 <= 1000
+[分步示例](https://github.com/oxygenbytes/notes/blob/main/visualizations/swordoffer/32-i.json)
 
-Related Topics 树 广度优先搜索
-```
+## 代码实现
 
-## 参考实现
+### 参考实现
+
+[GitHub ↗](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-32-I.cpp)
 
 ```cpp
-/*
-* 剑指 Offer 32 - I 从上到下打印二叉树
-* 2021-02-18 11:37:09
-* @author oxygenbytes
-*/ 
-#include "leetcode.h" 
-
 /**
  * Definition for a binary tree node.
  * struct TreeNode {
@@ -75,8 +70,14 @@ public:
         }
     }
 };
-
-     
 ```
 
-原始代码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-32-I.cpp) · [C++ (swordoffer)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-32-I.cpp)
+历史源码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-32-I.cpp)
+
+## 复杂度分析
+
+**时间**　`O(n)`。
+
+**额外空间**　`O(w)`。
+
+节点各进出队一次，队列中最多是相邻两层的部分节点，w 为最大层宽。

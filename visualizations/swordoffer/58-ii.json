@@ -1,0 +1,109 @@
+{
+  "title": "左旋转",
+  "example": "左移 2 位",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "strings",
+    "algorithm": "rotateText",
+    "fields": [
+      "s",
+      "n"
+    ],
+    "variants": [
+      [
+        "abcdefg",
+        2
+      ],
+      [
+        "abcdefg",
+        5
+      ]
+    ],
+    "question": "把字符串拼两次，窗口从哪里开始？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "a",
+            "state": "current"
+          },
+          {
+            "value": "b",
+            "state": "current"
+          },
+          {
+            "value": "c"
+          },
+          {
+            "value": "d"
+          }
+        ]
+      ],
+      "caption": "前两位要移到末尾。",
+      "watch": "位移 2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "a"
+          },
+          {
+            "value": "b"
+          },
+          {
+            "value": "c",
+            "state": "current"
+          },
+          {
+            "value": "d",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "a"
+          },
+          {
+            "value": "b"
+          },
+          {
+            "value": "c"
+          },
+          {
+            "value": "d"
+          }
+        ]
+      ],
+      "caption": "再接一份 abcd，从第一份的 c 开始。",
+      "watch": "拼接 abcdabcd"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "c",
+            "state": "kept"
+          },
+          {
+            "value": "d",
+            "state": "kept"
+          },
+          {
+            "value": "a",
+            "state": "kept"
+          },
+          {
+            "value": "b",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "取满四位，得到 cdab。",
+      "watch": "截取区间 [2, 6)"
+    }
+  ]
+}

@@ -7,63 +7,38 @@ tags:
   - SwordOffer
   - LeetCode
 draft: false
+visualization: swordoffer/52
 ---
 
 ## 题目
 
-```text
-输入两个链表，找出它们的第一个公共节点。
+[原题 · LCR 171 训练计划 V ↗](https://leetcode.cn/problems/liang-ge-lian-biao-de-di-yi-ge-gong-gong-jie-dian-lcof/)
 
-如下面的两个链表：
+输入两个单链表的头节点，找出它们的第一个公共节点。若两条链表不相交，返回空指针。示例中 a、b 分别表示相交前的两段，shared 是共用的尾部。
 
-在节点 c1 开始相交。
+> 输入　`a = [4, 1]，b = [5, 6, 1]，shared = [8, 4, 5]`
+>
+> 输出　`值为 8 的公共节点`
+>
+> 两条链表先对齐长度。两个值为 1 的节点地址不同，共用的第一个节点是 8。
 
-示例 1：
+**范围**　0 ≤ 两条链表各自的长度 ≤ 2 × 10⁴，链表无环，要求保留原结构。
 
-输入：intersectVal = 8, listA = [4,1,8,4,5], listB = [5,0,1,8,4,5], skipA = 2, s
-kipB = 3
-输出：Reference of the node with value = 8
-输入解释：相交节点的值为 8 （注意，如果两个列表相交则不能为 0）。从各自的表头开始算起，链表 A 为 [4,1,8,4,5]，链表 B 为 [5,0,1
-,8,4,5]。在 A 中，相交节点前有 2 个节点；在 B 中，相交节点前有 3 个节点。
+## 解题思路
 
-示例 2：
+分别计算两条链的长度，让长链先走长度差。此后同步前进，第一个地址相同的节点就是交点。
 
-输入：intersectVal = 2, listA = [0,9,1,2,4], listB = [3,2,4], skipA = 3, skipB =
-1
-输出：Reference of the node with value = 2
-输入解释：相交节点的值为 2 （注意，如果两个列表相交则不能为 0）。从各自的表头开始算起，链表 A 为 [0,9,1,2,4]，链表 B 为 [3,2,4
-]。在 A 中，相交节点前有 3 个节点；在 B 中，相交节点前有 1 个节点。
+## 交互图解
 
-示例 3：
+[分步示例](https://github.com/oxygenbytes/notes/blob/main/visualizations/swordoffer/52.json)
 
-输入：intersectVal = 0, listA = [2,6,4], listB = [1,5], skipA = 3, skipB = 2
-输出：null
-输入解释：从各自的表头开始算起，链表 A 为 [2,6,4]，链表 B 为 [1,5]。由于这两个链表不相交，所以 intersectVal 必须为 0，而
-skipA 和 skipB 可以是任意值。
-解释：这两个链表不相交，因此返回 null。
+## 代码实现
 
-注意：
+### 参考实现
 
-如果两个链表没有交点，返回 null.
-在返回结果后，两个链表仍须保持原有的结构。
-可假定整个链表结构中没有循环。
-程序尽量满足 O(n) 时间复杂度，且仅用 O(1) 内存。
-本题与主站 160 题相同：https://leetcode-cn.com/problems/intersection-of-two-linked-lis
-ts/
-
-Related Topics 链表
-```
-
-## 参考实现
+[GitHub ↗](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-52.cpp)
 
 ```cpp
-/*
-* 剑指 Offer 52 两个链表的第一个公共节点
-* 2021-02-18 11:43:49
-* @author oxygenbytes
-*/ 
-#include "leetcode.h" 
-
 /**
  * Definition for singly-linked list.
  * struct ListNode {
@@ -108,8 +83,14 @@ public:
 
     }
 };
-
-     
 ```
 
-原始代码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-52.cpp) · [C++ (swordoffer)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-52.cpp)
+历史源码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-52.cpp)
+
+## 复杂度分析
+
+**时间**　`O(m+n)`。
+
+**额外空间**　`O(1)`。
+
+先分别走完长度为 m、n 的链表，较长者多走几步后同步比较，无需存节点地址。

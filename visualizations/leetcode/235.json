@@ -1,0 +1,134 @@
+{
+  "title": "最近公共祖先",
+  "example": "查找 1 和 3",
+  "kind": "tree",
+  "simulation": {
+    "type": "algorithm",
+    "group": "trees",
+    "algorithm": "bstLca",
+    "fields": [
+      "root",
+      "p",
+      "q"
+    ],
+    "variants": [
+      [
+        [
+          6,
+          2,
+          8,
+          0,
+          4,
+          7,
+          9
+        ],
+        2,
+        8
+      ],
+      [
+        [
+          6,
+          2,
+          8,
+          0,
+          4,
+          7,
+          9
+        ],
+        2,
+        4
+      ]
+    ],
+    "question": "两个目标落在同一边，分叉点还会是根吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "4",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "6"
+          }
+        ],
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "caption": "两个目标都小于 4，只看左子树。",
+      "watch": "1 < 4  ·  3 < 4"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "4"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "6",
+            "state": "unused"
+          }
+        ],
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "1 和 3 分别在 2 的左右。",
+      "watch": "1 < 2 < 3"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "4"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "6",
+            "state": "unused"
+          }
+        ],
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "caption": "从这里开始分叉，最近公共祖先是 2。",
+      "watch": "祖先 2"
+    }
+  ]
+}

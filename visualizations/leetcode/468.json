@@ -1,0 +1,92 @@
+{
+  "title": "正则校验",
+  "example": "IPv4",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "strings",
+    "algorithm": "ip",
+    "fields": [
+      "s"
+    ],
+    "variants": [
+      [
+        "172.16.254.1"
+      ],
+      [
+        "172.16.254.01"
+      ]
+    ],
+    "question": "某段有前导零时，整串还能通过吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "192",
+            "state": "current"
+          },
+          {
+            "value": "168"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1"
+          }
+        ]
+      ],
+      "caption": "按点分为四段。",
+      "watch": "4 个十进制字段"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "192",
+            "state": "kept"
+          },
+          {
+            "value": "168",
+            "state": "kept"
+          },
+          {
+            "value": "0",
+            "state": "current"
+          },
+          {
+            "value": "1"
+          }
+        ]
+      ],
+      "caption": "每段在 0 到 255 之间，单独一个 0 合法。",
+      "watch": "0 ≤ 每段 ≤ 255"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "192",
+            "state": "kept"
+          },
+          {
+            "value": "168",
+            "state": "kept"
+          },
+          {
+            "value": "0",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "没有多余前导零，192.168.0.1 属于 IPv4。",
+      "watch": "IPv4 匹配成功"
+    }
+  ]
+}

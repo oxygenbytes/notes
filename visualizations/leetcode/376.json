@@ -1,0 +1,106 @@
+{
+  "title": "摆动序列",
+  "example": "保留转折",
+  "kind": "array",
+  "simulation": {
+    "type": "algorithm",
+    "group": "structures",
+    "algorithm": "wiggle",
+    "fields": [
+      "nums"
+    ],
+    "variants": [
+      [
+        [
+          1,
+          7,
+          4,
+          9,
+          2,
+          5
+        ]
+      ],
+      [
+        [
+          1,
+          7,
+          7,
+          9,
+          2,
+          5
+        ]
+      ]
+    ],
+    "question": "连续相同的数会形成新的转折点吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "1"
+          }
+        ]
+      ],
+      "caption": "连续两个上升段可以合并。",
+      "watch": "相邻差 +1, +1, −2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "unused"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          },
+          {
+            "value": "1"
+          }
+        ]
+      ],
+      "caption": "3 是局部峰，保留。",
+      "watch": "斜率由正转负"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "unused"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "首尾加一个转折点，最长长度为 3。",
+      "watch": "首尾 2 + 转折 1"
+    }
+  ]
+}

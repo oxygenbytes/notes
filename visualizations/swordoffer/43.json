@@ -1,0 +1,70 @@
+{
+  "title": "分位计数",
+  "example": "n = 13",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "numbers",
+    "algorithm": "digitOne",
+    "fields": [
+      "n"
+    ],
+    "variants": [
+      [
+        13
+      ],
+      [
+        20
+      ]
+    ],
+    "question": "当前位是 1 时，低位会多贡献几次？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "caption": "十位为 1 的是 10 到 13，共 4 次。",
+      "watch": "十位 3 + 1 = 4"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "个位每十个数出现一次 1。完整一轮有 1，余下的 10 到 13 里还有 11。",
+      "watch": "个位 1 + 1 = 2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "4",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "11 的两位分别计入，合计 6 次。",
+      "watch": "总计 6"
+    }
+  ]
+}

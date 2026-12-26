@@ -1,0 +1,182 @@
+{
+  "title": "正方形",
+  "example": "输入 110 / 111  ·  每格记边长",
+  "kind": "matrix",
+  "simulation": {
+    "type": "algorithm",
+    "group": "matrix",
+    "algorithm": "square",
+    "fields": [
+      "grid"
+    ],
+    "variants": [
+      [
+        [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ]
+      ]
+    ],
+    "question": "左上角的缺口会限制哪些正方形？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ]
+      ],
+      "watch": "第一列  ·  最大边长 1",
+      "caption": "把每格当作正方形的右下角。第一列不可能向左扩展，所以直接记原值。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "0",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ]
+      ],
+      "watch": "第一行  ·  最大边长 1",
+      "caption": "第一行同样只能取 0 或 1。右上角的 0 会限制后面的扩展。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "0"
+          }
+        ],
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "·"
+          }
+        ]
+      ],
+      "watch": "min(上 1, 左 1, 左上 1) + 1 = 2",
+      "caption": "当前格为 1，三侧都能支持边长 1，所以可以扩成一个 2 × 2 的正方形。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "0",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "min(上 0, 左 2, 左上 1) + 1 = 1",
+      "caption": "右上方是 0，即使左侧的正方形再大也补不上它。最大边长 2，返回面积 4。"
+    }
+  ]
+}

@@ -7,33 +7,38 @@ tags:
   - SwordOffer
   - LeetCode
 draft: false
+visualization: swordoffer/51
 ---
 
 ## 题目
 
-```text
+[原题 · LCR 170 交易逆序对的总数 ↗](https://leetcode.cn/problems/shu-zu-zhong-de-ni-xu-dui-lcof/)
+
 在数组中的两个数字，如果前面一个数字大于后面的数字，则这两个数字组成一个逆序对。输入一个数组，求出这个数组中的逆序对的总数。
 
-示例 1:
+> 输入　`nums = [7, 5, 6, 4]`
+>
+> 输出　`5`
+>
+> 7 比后面三个数都大，5 和 6 又各自比 4 大，共有 5 对。
 
-输入: [7,5,6,4]
-输出: 5
+**范围**　0 ≤ 数组长度 ≤ 50000。
 
-限制：
+## 解题思路
 
-0 <= 数组长度 <= 50000
-```
+合并两个有序区间时，若右边当前数比左边当前数小，它也比左边剩余的每个数小。这些逆序对可以一次计入。
 
-## 参考实现
+## 交互图解
+
+[分步示例](https://github.com/oxygenbytes/notes/blob/main/visualizations/swordoffer/51.json)
+
+## 代码实现
+
+### 参考实现
+
+[GitHub ↗](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-51.cpp)
 
 ```cpp
-/*
-* 剑指 Offer 51 数组中的逆序对
-* 2021-02-18 11:43:30
-* @author oxygenbytes
-*/ 
-#include "leetcode.h" 
-
 class Solution {
 public:
     int reversePairs(vector<int>& nums) {
@@ -65,8 +70,14 @@ public:
         return res;
     }
 };
-
-     
 ```
 
-原始代码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-51.cpp) · [C++ (swordoffer)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-51.cpp)
+历史源码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-51.cpp)
+
+## 复杂度分析
+
+**时间**　`O(n log n)`。
+
+**额外空间**　`O(n)`。
+
+每层合并时顺便统计跨区间的逆序对，合计扫描 n 项，共约 log n 层，暂存合并结果需要线性空间。

@@ -1,0 +1,93 @@
+{
+  "title": "双栈队列",
+  "example": "右侧为栈顶",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "structures",
+    "algorithm": "stackQueue",
+    "fields": [
+      "ops"
+    ],
+    "variants": [
+      [
+        [
+          "push:1",
+          "push:2",
+          "pop",
+          "push:3",
+          "pop"
+        ]
+      ],
+      [
+        [
+          "push:1",
+          "push:2",
+          "push:3",
+          "pop",
+          "pop"
+        ]
+      ]
+    ],
+    "question": "输出栈没空时，新来的元素应该留在哪边？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "2"
+          }
+        ],
+        [
+          {
+            "value": "∅"
+          }
+        ]
+      ],
+      "caption": "依次放入 1、2，下面的出栈为空。",
+      "watch": "输入栈顶 2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "∅"
+          }
+        ],
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "需要取队头时，把上面的数逐个倒到下面。",
+      "watch": "输出栈顶 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "∅"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "弹出 1，下一次可以直接取 2。",
+      "watch": "队头 2"
+    }
+  ]
+}

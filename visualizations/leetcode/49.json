@@ -1,0 +1,97 @@
+{
+  "title": "字母分组",
+  "example": "排序键",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "strings",
+    "algorithm": "group",
+    "fields": [
+      "words"
+    ],
+    "variants": [
+      [
+        [
+          "eat",
+          "tea",
+          "tan",
+          "ate",
+          "nat",
+          "bat"
+        ]
+      ],
+      [
+        [
+          "eat",
+          "tea",
+          "tan",
+          "ate",
+          "nat",
+          "tab"
+        ]
+      ]
+    ],
+    "question": "换个字母顺序，分组键会变吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "eat",
+            "state": "current"
+          },
+          {
+            "value": "tea"
+          },
+          {
+            "value": "bat"
+          }
+        ]
+      ],
+      "caption": "eat 的键是 aet。",
+      "watch": "aet → [eat]"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "eat",
+            "state": "kept"
+          },
+          {
+            "value": "tea",
+            "state": "current"
+          },
+          {
+            "value": "bat"
+          }
+        ]
+      ],
+      "caption": "tea 排序后也是 aet，放进同一组。",
+      "watch": "aet → [eat, tea]"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "eat",
+            "state": "kept"
+          },
+          {
+            "value": "tea",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "bat",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "bat 的键是 abt，单独一组。",
+      "watch": "abt → [bat]"
+    }
+  ]
+}

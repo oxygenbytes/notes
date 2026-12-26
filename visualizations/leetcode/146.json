@@ -1,0 +1,113 @@
+{
+  "title": "LRU 缓存",
+  "example": "容量 2  ·  左侧最近使用",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "structures",
+    "algorithm": "cache",
+    "fields": [
+      "capacity",
+      "ops"
+    ],
+    "variants": [
+      [
+        2,
+        [
+          "put:1:1",
+          "put:2:2",
+          "get:1",
+          "put:3:3",
+          "get:2"
+        ]
+      ],
+      [
+        2,
+        [
+          "put:1:1",
+          "put:2:2",
+          "get:2",
+          "put:3:3",
+          "get:2"
+        ]
+      ]
+    ],
+    "question": "只改一次访问，下一次插入会淘汰哪个键？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "B",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "put(B)  ·  剩 1 个位置",
+      "caption": "把 B 放到链表头部，表里保存指向它的迭代器。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "A",
+            "state": "current"
+          },
+          {
+            "value": "B"
+          }
+        ]
+      ],
+      "watch": "put(A)  ·  缓存已满",
+      "caption": "A 在前，B 在尾部。现在若插入新键，会淘汰 B。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "B",
+            "state": "current"
+          },
+          {
+            "value": "A"
+          }
+        ]
+      ],
+      "watch": "get(B)  ·  命中",
+      "caption": "查表直接找到 B。把 B 移到最前面，原来较新的 A 反而变成最久未用的键。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "B",
+            "state": "kept"
+          },
+          {
+            "value": "A",
+            "state": "unused"
+          }
+        ]
+      ],
+      "watch": "put(C)  ·  先淘汰 A",
+      "caption": "从表里删掉 A 的索引，再移除尾节点。只删链表节点会留下失效的迭代器。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "C",
+            "state": "current"
+          },
+          {
+            "value": "B",
+            "state": "kept"
+          }
+        ]
+      ],
+      "watch": "get(A) = −1",
+      "caption": "C 加在头部。访问过的 B 留了下来，A 已经查不到。"
+    }
+  ]
+}

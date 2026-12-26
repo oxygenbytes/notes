@@ -1,0 +1,93 @@
+{
+  "title": "前缀和",
+  "example": "k = 2",
+  "kind": "array",
+  "simulation": {
+    "type": "algorithm",
+    "group": "search",
+    "algorithm": "prefix",
+    "fields": [
+      "nums",
+      "k"
+    ],
+    "variants": [
+      [
+        [
+          1,
+          -1,
+          1,
+          0
+        ],
+        1
+      ],
+      [
+        [
+          1,
+          -1,
+          1,
+          0
+        ],
+        0
+      ]
+    ],
+    "question": "相同前缀和出现两次，会多算几个区间？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "1"
+          }
+        ]
+      ],
+      "caption": "前缀和为 1，先记下空前缀的和 0。",
+      "watch": "1 − 2 = −1  ·  未命中"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "1"
+          }
+        ]
+      ],
+      "caption": "和为 2，查到 2 − 2 = 0，找到第一段。",
+      "watch": "2 − 2 = 0  ·  命中 1 次"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "和为 3，查到 3 − 2 = 1，又找到一段，共 2 段。",
+      "watch": "3 − 2 = 1  ·  命中 1 次"
+    }
+  ]
+}

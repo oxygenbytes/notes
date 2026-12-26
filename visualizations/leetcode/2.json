@@ -1,0 +1,101 @@
+{
+  "title": "逆序相加",
+  "example": "47 + 35",
+  "kind": "list",
+  "simulation": {
+    "type": "algorithm",
+    "group": "lists",
+    "algorithm": "listSum",
+    "fields": [
+      "l1",
+      "l2"
+    ],
+    "variants": [
+      [
+        [
+          9,
+          9
+        ],
+        [
+          1
+        ]
+      ],
+      [
+        [
+          9,
+          9
+        ],
+        [
+          0
+        ]
+      ]
+    ],
+    "question": "两条链都结束，进位还要再建节点吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "7",
+            "state": "current"
+          },
+          {
+            "value": "4"
+          }
+        ],
+        [
+          {
+            "value": "5",
+            "state": "current"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "caption": "个位相加得 12，写 2 进 1。",
+      "watch": "7 + 5 = 12  ·  进位 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "7"
+          },
+          {
+            "value": "4",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "5"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "十位 4 + 3 + 1 = 8。",
+      "watch": "4 + 3 + 1 = 8  ·  进位 0"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "8",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "低位在前，结果链代表 82。",
+      "watch": "2 × 1 + 8 × 10 = 82"
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "title": "最小栈",
+  "example": "上排为主栈",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "structures",
+    "algorithm": "minSparse",
+    "fields": [
+      "ops"
+    ],
+    "variants": [
+      [
+        [
+          "push:3",
+          "push:1",
+          "push:2",
+          "pop",
+          "min"
+        ]
+      ],
+      [
+        [
+          "push:3",
+          "push:1",
+          "push:1",
+          "pop",
+          "min"
+        ]
+      ]
+    ],
+    "question": "辅助栈何时必须把相等的最小值也压进去？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "4",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "4",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "压入 4，同时记下最小值 4。",
+      "watch": "min = 4"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "4"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "4"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "压入更小的 2，最小值更新为 2。",
+      "watch": "min = 2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "4"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "4"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "两个栈的栈顶都变成 1。",
+      "watch": "min = 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "4"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "4"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "弹出 1 后，辅助栈顶恢复成 2。查最小值只需要读这个栈顶。",
+      "watch": "min = 2"
+    }
+  ]
+}

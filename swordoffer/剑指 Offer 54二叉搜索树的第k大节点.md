@@ -7,51 +7,38 @@ tags:
   - SwordOffer
   - LeetCode
 draft: false
+visualization: swordoffer/54
 ---
 
 ## 题目
 
-```text
-给定一棵二叉搜索树，请找出其中第k大的节点。
+[原题 · LCR 174 寻找二叉搜索树中的目标节点 ↗](https://leetcode.cn/problems/er-cha-sou-suo-shu-de-di-kda-jie-dian-lcof/)
 
-示例 1:
+给定一棵二叉搜索树，找出其中第 k 大的节点，返回节点值。最大的节点排在第 1 位。
 
-输入: root = [3,1,4,null,2], k = 1
-  3
- / \
-1   4
- \
-   2
-输出: 4
+> 输入　`root = [5, 3, 6, 2, 4]，k = 2`
+>
+> 输出　`5`
+>
+> 中序得到 2、3、4、5、6。倒着数第二个是 5。
 
-示例 2:
+**范围**　1 ≤ k ≤ 二叉搜索树元素个数。
 
-输入: root = [5,3,6,2,4,null,null,1], k = 3
-      5
-     / \
-    3   6
-   / \
-  2   4
- /
-1
-输出: 4
+## 解题思路
 
-限制：
+中序遍历搜索树得到升序数组，反转后，第 k 大就落在下标 k−1。
 
-1 ≤ k ≤ 二叉搜索树元素个数
-Related Topics 树
-```
+## 交互图解
 
-## 参考实现
+[分步示例](https://github.com/oxygenbytes/notes/blob/main/visualizations/swordoffer/54.json)
+
+## 代码实现
+
+### 参考实现
+
+[GitHub ↗](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-54.cpp)
 
 ```cpp
-/*
-* 剑指 Offer 54 二叉搜索树的第k大节点
-* 2021-02-18 11:44:28
-* @author oxygenbytes
-*/ 
-#include "leetcode.h" 
-
 /**
  * Definition for a binary tree node.
  * struct TreeNode {
@@ -76,8 +63,14 @@ public:
         dfs(root->right);
     }
 };
-
-     
 ```
 
-原始代码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-54.cpp) · [C++ (swordoffer)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-54.cpp)
+历史源码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-54.cpp)
+
+## 复杂度分析
+
+**时间**　`O(n)`。
+
+**额外空间**　`O(n)`。
+
+遍历和反转各走一遍，数组保存全部节点的值。

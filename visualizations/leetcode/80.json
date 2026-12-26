@@ -1,0 +1,108 @@
+{
+  "title": "原地保留",
+  "example": "每个数至多两次",
+  "kind": "array",
+  "simulation": {
+    "type": "algorithm",
+    "group": "arrays",
+    "algorithm": "twice",
+    "fields": [
+      "nums"
+    ],
+    "variants": [
+      [
+        [
+          1,
+          1,
+          1,
+          2,
+          2,
+          3
+        ]
+      ],
+      [
+        [
+          1,
+          1,
+          2,
+          2,
+          2,
+          3
+        ]
+      ]
+    ],
+    "question": "为什么要比较写指针前两格？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          }
+        ]
+      ],
+      "caption": "前两个 1 直接保留。",
+      "watch": "i = 2  ·  j = 2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "unused"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "第三个 1 跳过，2 可以写。",
+      "watch": "nums[2] = nums[0]"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "unused"
+          }
+        ]
+      ],
+      "caption": "有效长度为 3。",
+      "watch": "有效区间 [0, 3)"
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "title": "三角形",
+  "example": "最短路径",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "dp",
+    "algorithm": "triangle",
+    "fields": [
+      "triangle"
+    ],
+    "variants": [
+      [
+        [
+          [
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            6,
+            5,
+            7
+          ],
+          [
+            4,
+            1,
+            8,
+            3
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            6,
+            5,
+            7
+          ],
+          [
+            4,
+            9,
+            8,
+            3
+          ]
+        ]
+      ]
+    ],
+    "question": "最后一行的最小花费出现在最小数字上吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "3"
+          },
+          {
+            "value": "4"
+          }
+        ],
+        [
+          {
+            "value": "6"
+          },
+          {
+            "value": "5"
+          },
+          {
+            "value": "7"
+          }
+        ]
+      ],
+      "caption": "起点代价为 2。",
+      "watch": "顶点 2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2"
+          }
+        ],
+        [
+          {
+            "value": "5",
+            "state": "kept"
+          },
+          {
+            "value": "6",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "6"
+          },
+          {
+            "value": "5"
+          },
+          {
+            "value": "7"
+          }
+        ]
+      ],
+      "caption": "第二行分别加上起点，得到 5、6。",
+      "watch": "2 + 3 = 5  ·  2 + 4 = 6"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2"
+          }
+        ],
+        [
+          {
+            "value": "5"
+          },
+          {
+            "value": "6"
+          }
+        ],
+        [
+          {
+            "value": "11"
+          },
+          {
+            "value": "10",
+            "state": "current"
+          },
+          {
+            "value": "13"
+          }
+        ]
+      ],
+      "caption": "中间的 5 接较小的父节点，底行最小值为 10。",
+      "watch": "min(5, 6) + 5 = 10"
+    }
+  ]
+}

@@ -7,45 +7,38 @@ tags:
   - SwordOffer
   - LeetCode
 draft: false
+visualization: swordoffer/07
 ---
 
 ## 题目
 
-```text
-输入某二叉树的前序遍历和中序遍历的结果，请重建该二叉树。假设输入的前序遍历和中序遍历的结果中都不含重复的数字。
+[原题 · LCR 124 推理二叉树 ↗](https://leetcode.cn/problems/zhong-jian-er-cha-shu-lcof/)
 
-例如，给出
+输入某二叉树的前序遍历和中序遍历结果，请重建该二叉树。假设两个遍历序列都不含重复的数字。
 
-前序遍历 preorder = [3,9,20,15,7]
-中序遍历 inorder = [9,3,15,20,7]
+> 输入　`preorder = [3, 9, 20, 15, 7]，inorder = [9, 3, 15, 20, 7]`
+>
+> 输出　`[3, 9, 20, null, null, 15, 7]`
+>
+> 先序的 3 是根。中序里它的左边只有 9，剩下的 15、20、7 都在右子树。
 
-返回如下的二叉树：
+**范围**　0 ≤ 节点个数 ≤ 5000。
 
-    3
-  / \
- 9  20
-   /  \
-  15   7
+## 解题思路
 
-限制：
+前序的第一个节点是根。在中序里找到它的位置，左边的长度决定前序中接下来多少项属于左子树，剩下的归右子树，递归构建即可。
 
-0 <= 节点个数 <= 5000
+## 交互图解
 
-注意：本题与主站 105 题重复：https://leetcode-cn.com/problems/construct-binary-tree-from-
-preorder-and-inorder-traversal/
-Related Topics 树 递归
-```
+[分步示例](https://github.com/oxygenbytes/notes/blob/main/visualizations/swordoffer/07.json)
 
-## 参考实现
+## 代码实现
+
+### 参考实现
+
+[GitHub ↗](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-07.cpp)
 
 ```cpp
-/*
-* 剑指 Offer 07 重建二叉树
-* 2021-02-18 11:29:29
-* @author oxygenbytes
-*/ 
-#include "leetcode.h" 
-
 /**
  * Definition for a binary tree node.
  * struct TreeNode {
@@ -81,8 +74,14 @@ public:
         return root;
     }
 };
-
-     
 ```
 
-原始代码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-07.cpp) · [C++ (swordoffer)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-07.cpp)
+历史源码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-07.cpp)
+
+## 复杂度分析
+
+**时间**　平均 `O(n)`。
+
+**额外空间**　`O(n)`。
+
+先建中序下标表，每个节点只定位一次。表有 n 项，递归最深 n 层。

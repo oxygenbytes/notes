@@ -1,0 +1,89 @@
+{
+  "title": "下一个排列",
+  "example": "输入 132",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "arrays",
+    "algorithm": "nextOrder",
+    "fields": [
+      "nums"
+    ],
+    "variants": [
+      [
+        [
+          1,
+          3,
+          2
+        ]
+      ],
+      [
+        [
+          3,
+          2,
+          1
+        ]
+      ]
+    ],
+    "question": "整段都在降序时，下一个排列是什么？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "2"
+          }
+        ]
+      ],
+      "caption": "从右侧找到下降后缀 3、2，前一位是 1。",
+      "watch": "拐点 i = 0"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "交换 1 和刚好比它大的 2。",
+      "watch": "最右侧大于 1 的数是 2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "后缀反转为最小顺序，得到 213。",
+      "watch": "后缀 31 → 13"
+    }
+  ]
+}

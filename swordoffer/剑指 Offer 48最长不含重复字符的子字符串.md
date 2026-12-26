@@ -7,51 +7,47 @@ tags:
   - SwordOffer
   - LeetCode
 draft: false
+visualization: swordoffer/48
 ---
 
 ## 题目
 
-```text
+[原题 · LCR 167 招式拆解 I ↗](https://leetcode.cn/problems/zui-chang-bu-han-zhong-fu-zi-fu-de-zi-zi-fu-chuan-lcof/)
+
 请从字符串中找出一个最长的不包含重复字符的子字符串，计算该最长子字符串的长度。
 
-示例 1:
+> 输入　`s = "abba"`
+>
+> 输出　`2`
+>
+> 第二个 b 进来后，只移走 a 还不够，还得移走第一个 b。最长的 ab 和 ba 都有两个字符。
 
-输入: "abcabcbb"
-输出: 3
-解释: 因为无重复字符的最长子串是 "abc"，所以其长度为 3。
+**范围**　s.length ≤ 40000。
 
-示例 2:
+<details>
+<summary>其他示例</summary>
 
-输入: "bbbbb"
-输出: 1
-解释: 因为无重复字符的最长子串是 "b"，所以其长度为 1。
+- `"abcabcbb"` → `3`
+- `"bbbbb"` → `1`
+- `"pwwkew"` → `3`
 
-示例 3:
+</details>
 
-输入: "pwwkew"
-输出: 3
-解释: 因为无重复字符的最长子串是 "wke"，所以其长度为 3。
-     请注意，你的答案必须是 子串 的长度，"pwke" 是一个子序列，不是子串。
+## 解题思路
 
-提示：
+右端读入一个字符并增加计数。如果它在窗口中出现两次，就持续移动左端，直到只剩一个。每次恢复合法后更新最大长度。
 
-s.length <= 40000
+## 交互图解
 
-注意：本题与主站 3 题相同：https://leetcode-cn.com/problems/longest-substring-without-rep
-eating-characters/
-Related Topics 哈希表 双指针 Sliding Window
-```
+[分步示例](https://github.com/oxygenbytes/notes/blob/main/visualizations/swordoffer/48.json)
 
-## 参考实现
+## 代码实现
+
+### 参考实现
+
+[GitHub ↗](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-48.cpp)
 
 ```cpp
-/*
-* 剑指 Offer 48 最长不含重复字符的子字符串
-* 2021-02-18 11:42:47
-* @author oxygenbytes
-*/ 
-#include "leetcode.h" 
-
 class Solution {
 public:
     int lengthOfLongestSubstring(string s) {
@@ -71,8 +67,14 @@ public:
         return res;
     }
 };
-
-     
 ```
 
-原始代码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-48.cpp) · [C++ (swordoffer)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-48.cpp)
+历史源码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-48.cpp)
+
+## 复杂度分析
+
+**时间**　平均 `O(n)`。
+
+**额外空间**　`O(min(n,Σ))`。
+
+窗口两端只前进，每个字符最多进出各一次，计数表的键数不超过字符集大小 Σ。

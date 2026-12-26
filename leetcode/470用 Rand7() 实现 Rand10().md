@@ -7,55 +7,38 @@ topic: 数学与概率
 tags:
   - LeetCode
 draft: false
+visualization: leetcode/470
 ---
-
-[查看新版解法](/leetcode/470-ii用-rand7-实现-rand10-/)
 
 ## 题目
 
-```text
-已有方法 rand7 可生成 1 到 7 范围内的均匀随机整数，试写一个方法 rand10 生成 1 到 10 范围内的均匀随机整数。
+[原题 ↗](https://leetcode.cn/problems/implement-rand10-using-rand7/)
 
-不要使用系统的 Math.random() 方法。
+已有 rand7() 可以等概率产生 1 到 7 的整数。只用它实现 rand10()，让 1 到 10 出现的概率相同。示例中的 rolls 是为复现一次抽样而给出的 rand7() 返回序列。
 
-示例 1:
+> 输入　`rolls = [6, 6, 2, 4]`
+>
+> 输出　`2`
+>
+> 两次 6 得到 41，丢掉重来。接下来的 2 和 4 得到 11，按代码取余再加一，结果为 2。
 
-输入: 1
-输出: [7]
+**范围**　rand7 已定义。传入参数: n 表示 rand10 的调用次数。
 
-示例 2:
+## 解题思路
 
-输入: 2
-输出: [8,4]
+两次独立抽样映射到 1 到 49。只取前 40 种等概率结果，按模 10 分组再加 1，剩下九种重新抽。
 
-示例 3:
+## 交互图解
 
-输入: 3
-输出: [8,1,10]
+[分步示例](https://github.com/oxygenbytes/notes/blob/main/visualizations/leetcode/470.json)
 
-提示:
+## 代码实现
 
-rand7 已定义。
-传入参数: n 表示 rand10 的调用次数。
+### 参考实现
 
-进阶:
-
-rand7()调用次数的 期望值 是多少 ?
-你能否尽量少调用 rand7() ?
-
-Related Topics Random Rejection Sampling
-```
-
-## 参考实现
+[GitHub ↗](https://github.com/oxygenbytes/notes/blob/main/solutions/articles/leetcode/470.cpp)
 
 ```cpp
-/*
-* 470 用 Rand7() 实现 Rand10()
-* 2021-03-01 14:00:36
-* @author oxygenbytes
-*/ 
-#include "leetcode.h" 
-
 // The rand7() API is already defined for you.
 // int rand7();
 // @return a random integer in the range 1 to 7
@@ -71,6 +54,14 @@ public:
         }
     }
 };
-
-     
 ```
+
+其他版本　[查看新版解法](/leetcode/470-ii用-rand7-实现-rand10-/)
+
+## 复杂度分析
+
+**时间**　期望 `O(1)`。
+
+**额外空间**　`O(1)`。
+
+每轮接受的概率是 40/49，平均调用 rand7 共 2 × 49/40 次。重抽次数没有固定上界，每轮只存一个编号。

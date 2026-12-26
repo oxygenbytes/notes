@@ -1,0 +1,110 @@
+{
+  "title": "分层跳跃",
+  "example": "最少步数",
+  "kind": "array",
+  "simulation": {
+    "type": "algorithm",
+    "group": "arrays",
+    "algorithm": "jumps",
+    "fields": [
+      "nums"
+    ],
+    "variants": [
+      [
+        [
+          2,
+          3,
+          1,
+          1,
+          4
+        ]
+      ],
+      [
+        [
+          2,
+          1,
+          1,
+          1,
+          4
+        ]
+      ]
+    ],
+    "question": "扫到这一层的右端，下一跳的范围才确定。"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "4"
+          }
+        ]
+      ],
+      "caption": "起点最远跳到下标 2。",
+      "watch": "第 0 层 [0, 0]"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "4"
+          }
+        ]
+      ],
+      "caption": "一步可达下标 1 和 2，从 1 最远到 4。",
+      "watch": "第 1 层 [1, 2]"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "4",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "从下标 1 起跳能到 4，起点却不能直接跳到 4，所以恰好需要两步。",
+      "watch": "第 2 层 [3, 4]"
+    }
+  ]
+}

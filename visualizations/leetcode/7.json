@@ -1,0 +1,81 @@
+{
+  "title": "末位出栈",
+  "example": "输入 123",
+  "kind": "array",
+  "simulation": {
+    "type": "algorithm",
+    "group": "numbers",
+    "algorithm": "reverseInt",
+    "fields": [
+      "x"
+    ],
+    "variants": [
+      [
+        123
+      ],
+      [
+        1534236469
+      ]
+    ],
+    "question": "哪一位放进去会超过 32 位有符号上界？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "取末位 3，结果为 3。",
+      "watch": "x = 12  ·  rev = 3"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "再取 2，结果变成 3 × 10 + 2。",
+      "watch": "x = 1  ·  rev = 32"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "最后加上 1，返回 321。",
+      "watch": "x = 0  ·  rev = 321"
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "title": "子集和",
+  "example": "输入 [1, 2, 3]  ·  下标为目标和",
+  "kind": "array",
+  "simulation": {
+    "type": "algorithm",
+    "group": "dp",
+    "algorithm": "partition",
+    "fields": [
+      "nums"
+    ],
+    "variants": [
+      [
+        [
+          1,
+          5,
+          11,
+          5
+        ]
+      ],
+      [
+        [
+          2,
+          4,
+          10,
+          6
+        ]
+      ]
+    ],
+    "question": "总和一样，一半还能用这些数凑出来吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          }
+        ]
+      ],
+      "watch": "总和 6  ·  背包容量 3",
+      "caption": "1 表示能凑出，0 表示不能。尚未选数时，只有和 0 可达。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          }
+        ]
+      ],
+      "watch": "处理 1  ·  容量从 3 倒扫到 1",
+      "caption": "如果从小到大更新，刚用 1 得到的和 1 又会拿来凑 2，相当于重复取同一项。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "处理 2  ·  dp[3] ← dp[1]",
+      "caption": "先检查容量 3。已有的 1 加上 2，正好是一半，另一组便是剩下的 3。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "1"
+          }
+        ]
+      ],
+      "watch": "处理 2  ·  dp[2] ← dp[0]",
+      "caption": "2 还可以单独选。最后一个数 3 也能凑出 3，两组分别为 [1, 2] 和 [3]。"
+    }
+  ]
+}

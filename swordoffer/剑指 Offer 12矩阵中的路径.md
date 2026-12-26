@@ -7,50 +7,45 @@ tags:
   - SwordOffer
   - LeetCode
 draft: false
+visualization: swordoffer/12
 ---
 
 ## 题目
 
-```text
-请设计一个函数，用来判断在一个矩阵中是否存在一条包含某字符串所有字符的路径。路径可以从矩阵中的任意一格开始，每一步可以在矩阵中向左、右、上、下移动一格。如果
-一条路径经过了矩阵的某一格，那么该路径不能再次进入该格子。例如，在下面的3×4的矩阵中包含一条字符串“bfce”的路径（路径中的字母用加粗标出）。
+[原题 · LCR 129 字母迷宫 ↗](https://leetcode.cn/problems/ju-zhen-zhong-de-lu-jing-lcof/)
 
-[["a","b","c","e"],
-["s","f","c","s"],
-["a","d","e","e"]]
+判断矩阵里是否有一条路径，能按顺序读出给定单词。路径可以从任意一格开始，每次向上下左右移动一格。一条路径不能重复经过同一个格子。
 
-但矩阵中不包含字符串“abfb”的路径，因为字符串的第一个字符b占据了矩阵中的第一行第二个格子之后，路径不能再次进入这个格子。
+> 输入　`grid = [["A", "B", "C", "E"], ["S", "F", "C", "S"], ["A", "D", "E", "E"]]，word = "ABCCED"`
+>
+> 输出　`true`
+>
+> 从左上角向右走出 ABC，往下两格是 CE，再往左一步是 D。
 
-示例 1：
+**范围**　1 ≤ board.length ≤ 200，1 ≤ board[i].length ≤ 200。
 
-输入：board = [["A","B","C","E"],["S","F","C","S"],["A","D","E","E"]], word = "AB
-CCED"
-输出：true
+<details>
+<summary>其他示例</summary>
 
-示例 2：
+- `board = [["a","b"],["c","d"]], word = "abcd"` → `false`
 
-输入：board = [["a","b"],["c","d"]], word = "abcd"
-输出：false
+</details>
 
-提示：
+## 解题思路
 
-1 <= board.length <= 200
-1 <= board[i].length <= 200
+从与首字母相同的格子出发，沿上下左右找下一个字符。同一路径不能重用格子，某条路走不通就撤销标记再换方向。
 
-注意：本题与主站 79 题相同：https://leetcode-cn.com/problems/word-search/
-Related Topics 深度优先搜索
-```
+## 交互图解
 
-## 参考实现
+[分步示例](https://github.com/oxygenbytes/notes/blob/main/visualizations/swordoffer/12.json)
+
+## 代码实现
+
+### 参考实现
+
+[GitHub ↗](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-12.cpp)
 
 ```cpp
-/*
-* 剑指 Offer 12 矩阵中的路径
-* 2021-02-18 11:30:56
-* @author oxygenbytes
-*/ 
-#include "leetcode.h" 
-
 class Solution {
 public:
     bool exist(vector<vector<char>>& board, string& word) {
@@ -83,8 +78,14 @@ public:
         return false;
     }
 };
-
-     
 ```
 
-原始代码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-12.cpp) · [C++ (swordoffer)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-12.cpp)
+历史源码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-12.cpp)
+
+## 复杂度分析
+
+**时间**　`O(mn·3ᴸ)`。
+
+**额外空间**　`O(L)`。
+
+每格都能作为起点，第一步至多四种选法，接下来不能原路返回。原地标记后恢复，栈深最多是单词长度 L。

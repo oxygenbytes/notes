@@ -1,0 +1,123 @@
+{
+  "title": "删除倒数节点",
+  "example": "n = 2",
+  "kind": "list",
+  "simulation": {
+    "type": "algorithm",
+    "group": "lists",
+    "algorithm": "delNth",
+    "fields": [
+      "head",
+      "n"
+    ],
+    "variants": [
+      [
+        [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        2
+      ],
+      [
+        [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        5
+      ]
+    ],
+    "question": "如果删除头节点，前驱是谁？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          },
+          {
+            "value": "4"
+          }
+        ]
+      ],
+      "caption": "前面先走两步到 3。",
+      "watch": "slow = 1  ·  fast = 3"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "4",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "同时向后移动。",
+      "watch": "slow = 2  ·  fast = 4"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          },
+          {
+            "value": "4"
+          }
+        ]
+      ],
+      "caption": "前面走到空，倒数第二个是 3。",
+      "watch": "slow = 3  ·  fast = ∅"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "4",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "让 2 直接指向 4。",
+      "watch": "2.next → 4"
+    }
+  ]
+}

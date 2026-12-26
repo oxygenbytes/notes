@@ -1,0 +1,160 @@
+{
+  "title": "子树匹配",
+  "example": "B = [2, 1]",
+  "kind": "tree",
+  "simulation": {
+    "type": "algorithm",
+    "group": "trees",
+    "algorithm": "substructure",
+    "fields": [
+      "root",
+      "other"
+    ],
+    "variants": [
+      [
+        [
+          3,
+          4,
+          5,
+          1,
+          2
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      [
+        [
+          3,
+          4,
+          5,
+          1,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ]
+    ],
+    "question": "模式树走完以后还要检查主树多出来的分支吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "3",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "4"
+          }
+        ],
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "5"
+          }
+        ]
+      ],
+      "watch": "A 的根 3 ≠ B 的根 2",
+      "caption": "3 不能作为匹配起点，再去检查左子树。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "3"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "4"
+          }
+        ],
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "5"
+          }
+        ]
+      ],
+      "watch": "根匹配 2 = 2",
+      "caption": "找到同值节点，从这里开始逐个对照 B 的孩子。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "3"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "4"
+          }
+        ],
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "5"
+          }
+        ]
+      ],
+      "watch": "左边匹配 1 = 1",
+      "caption": "B 的左分支匹配完了，继续看右边。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "3"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "4"
+          }
+        ],
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "5",
+            "state": "unused"
+          }
+        ]
+      ],
+      "watch": "B.right = ∅  ·  返回 true",
+      "caption": "B 的右分支已经走完，A 多出来的 5 可以忽略。若换成第 572 题的完整子树比较，就会失败。"
+    }
+  ]
+}

@@ -7,39 +7,38 @@ tags:
   - SwordOffer
   - LeetCode
 draft: false
+visualization: swordoffer/36
 ---
 
 ## 题目
 
-```text
-输入一棵二叉搜索树，将该二叉搜索树转换成一个排序的循环双向链表。要求不能创建任何新的节点，只能调整树中节点指针的指向。
+[原题 · LCR 155 将二叉搜索树转化为排序的双向链表 ↗](https://leetcode.cn/problems/er-cha-sou-suo-shu-yu-shuang-xiang-lian-biao-lcof/)
 
-为了让您更好地理解问题，以下面的二叉搜索树为例：
+输入一棵二叉搜索树，将它原地转换成有序的循环双向链表。左指针指向前驱，右指针指向后继。返回最小节点，首尾也要互相连接。
 
-我们希望将这个二叉搜索树转化为双向循环链表。链表中的每个节点都有一个前驱和后继指针。对于双向循环链表，第一个节点的前驱是最后一个节点，最后一个节点的后继是
-第一个节点。
+> 输入　`root = [4, 2, 5, 1, 3]`
+>
+> 输出　`1 ⇄ 2 ⇄ 3 ⇄ 4 ⇄ 5 ⇄ 1`
+>
+> 中序得到 1 到 5。最后还要让 5 的后继指回 1，1 的前驱指回 5。
 
-下图展示了上面的二叉搜索树转化成的链表。“head” 表示指向链表中有最小元素的节点。
+**范围**　节点值互不相同，要求原地修改，不另建节点。空树返回空指针。
 
-特别地，我们希望可以就地完成转换操作。当转化完成以后，树中节点的左指针需要指向前驱，树中节点的右指针需要指向后继。还需要返回链表中的第一个节点的指针。
+## 解题思路
 
-注意：本题与主站 426 题相同：https://leetcode-cn.com/problems/convert-binary-search-tree-
-to-sorted-doubly-linked-list/
+中序访问时记住前一个节点，让它的右指针和当前节点的左指针互相指向对方。最后把首尾再连起来。
 
-注意：此题对比原题有改动。
-Related Topics 分治算法
-```
+## 交互图解
 
-## 参考实现
+[分步示例](https://github.com/oxygenbytes/notes/blob/main/visualizations/swordoffer/36.json)
+
+## 代码实现
+
+### 参考实现
+
+[GitHub ↗](https://github.com/oxygenbytes/notes/blob/main/solutions/articles/swordoffer/36.cpp)
 
 ```cpp
-/*
-* 剑指 Offer 36 二叉搜索树与双向链表
-* 2021-02-18 11:39:03
-* @author oxygenbytes
-*/ 
-#include "leetcode.h" 
-
 /*
 // Definition for a Node.
 class Node {
@@ -65,9 +64,10 @@ public:
 */
 class Solution {
 public:
-    Node *pre, *head;
+    Node *pre = nullptr, *head = nullptr;
     Node* treeToDoublyList(Node* root) {
         if(!root) return nullptr;
+        pre = head = nullptr;
         dfs(root);
         head->left = pre;
         pre->right = head;
@@ -86,8 +86,14 @@ public:
         dfs(root->right);
     }
 };
-
-     
 ```
 
-原始代码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-36.cpp) · [C++ (swordoffer)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-36.cpp)
+历史源码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-36.cpp) · [C++ (swordoffer)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-36.cpp)
+
+## 复杂度分析
+
+**时间**　`O(n)`。
+
+**额外空间**　`O(h)`。
+
+每个节点访问一次，原地改写左右指针。递归栈深度为树高 h。

@@ -1,0 +1,94 @@
+{
+  "title": "拼接排序",
+  "example": "3、30、34",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "strings",
+    "algorithm": "largest",
+    "fields": [
+      "nums"
+    ],
+    "variants": [
+      [
+        [
+          3,
+          30,
+          34,
+          5,
+          9
+        ]
+      ],
+      [
+        [
+          3,
+          32,
+          34,
+          5,
+          9
+        ]
+      ]
+    ],
+    "question": "3 应放在 30 前还是后？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "3",
+            "state": "current"
+          },
+          {
+            "value": "30",
+            "state": "current"
+          },
+          {
+            "value": "34"
+          }
+        ]
+      ],
+      "caption": "比较 330 和 303，3 应在 30 前。",
+      "watch": "330 > 303"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "3",
+            "state": "current"
+          },
+          {
+            "value": "30"
+          },
+          {
+            "value": "34",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "343 大于 334，34 应在 3 前。",
+      "watch": "343 > 334"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "34",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          },
+          {
+            "value": "30",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "依次连接，得到 34330。",
+      "watch": "34 · 3 · 30"
+    }
+  ]
+}

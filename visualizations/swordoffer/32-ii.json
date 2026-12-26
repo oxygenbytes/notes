@@ -1,0 +1,130 @@
+{
+  "title": "层序遍历",
+  "example": "逐层分组",
+  "kind": "tree",
+  "simulation": {
+    "type": "algorithm",
+    "group": "trees",
+    "algorithm": "levels",
+    "fields": [
+      "root"
+    ],
+    "variants": [
+      [
+        [
+          3,
+          9,
+          20,
+          null,
+          null,
+          15,
+          7
+        ]
+      ],
+      [
+        [
+          3,
+          9,
+          20,
+          1,
+          2,
+          15,
+          7
+        ]
+      ]
+    ],
+    "question": "新入队的孩子算在哪一层？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          }
+        ],
+        [
+          {
+            "value": "4"
+          },
+          {
+            "value": "5"
+          }
+        ]
+      ],
+      "caption": "第一组只有根 [1]。",
+      "watch": "队列 [1] → [2, 3]"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "4"
+          },
+          {
+            "value": "5"
+          }
+        ]
+      ],
+      "caption": "本轮开始时只有 2 个节点。即使处理 2 时把 4、5 放进队列，本轮也只输出 [2, 3]。",
+      "watch": "队列 [2, 3] → [4, 5]"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "4",
+            "state": "current"
+          },
+          {
+            "value": "5",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "最后一组是 [4, 5]。",
+      "watch": "队列 [4, 5] → 空"
+    }
+  ]
+}

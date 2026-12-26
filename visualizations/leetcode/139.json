@@ -1,0 +1,94 @@
+{
+  "title": "记忆化搜索",
+  "example": "字典 go、to",
+  "kind": "array",
+  "simulation": {
+    "type": "algorithm",
+    "group": "dp",
+    "algorithm": "splitMemo",
+    "fields": [
+      "s",
+      "dict"
+    ],
+    "variants": [
+      [
+        "leetcode",
+        [
+          "leet",
+          "code"
+        ]
+      ],
+      [
+        "leetcod",
+        [
+          "leet",
+          "code"
+        ]
+      ]
+    ],
+    "question": "前缀匹配之后，剩下的后缀能分完吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "g",
+            "state": "current"
+          },
+          {
+            "value": "o"
+          },
+          {
+            "value": "t"
+          },
+          {
+            "value": "o"
+          }
+        ]
+      ],
+      "caption": "goto 不在字典里，单个 g 也不行。",
+      "watch": "dfs(goto)"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "g",
+            "state": "kept"
+          },
+          {
+            "value": "o",
+            "state": "kept"
+          },
+          {
+            "value": "t",
+            "state": "current"
+          },
+          {
+            "value": "o",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "找到前缀 go，递归检查剩下的 to。",
+      "watch": "go + dfs(to)"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "go",
+            "state": "kept"
+          },
+          {
+            "value": "to",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "后缀直接命中字典，返回成功。",
+      "watch": "dfs(to) = true"
+    }
+  ]
+}

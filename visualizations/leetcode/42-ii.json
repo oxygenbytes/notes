@@ -1,0 +1,135 @@
+{
+  "title": "单调栈",
+  "example": "按水平层结算",
+  "kind": "bars",
+  "simulation": {
+    "type": "algorithm",
+    "group": "arrays",
+    "algorithm": "rainStack",
+    "fields": [
+      "height"
+    ],
+    "variants": [
+      [
+        [
+          3,
+          0,
+          2,
+          0,
+          4
+        ]
+      ],
+      [
+        [
+          3,
+          0,
+          2,
+          0,
+          1
+        ]
+      ]
+    ],
+    "question": "同一根柱子能触发几次出栈？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "0",
+            "state": "current"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "watch": "下标栈 [0, 1]",
+      "caption": "高度从 2 降到 0，先把两个下标都压进栈。右岸还没出现。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "water": 0
+          },
+          {
+            "value": "0",
+            "water": 1
+          },
+          {
+            "value": "1",
+            "state": "current",
+            "water": 0
+          },
+          {
+            "value": "3",
+            "water": 0
+          }
+        ]
+      ],
+      "watch": "弹出 1  ·  宽 2 − 0 − 1 = 1",
+      "caption": "1 比谷底 0 高。左墙在下标 0，右墙在下标 2，低的一边高 1，先接一格水。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "current",
+            "water": 0
+          },
+          {
+            "value": "0",
+            "water": 2
+          },
+          {
+            "value": "1",
+            "state": "current",
+            "water": 1
+          },
+          {
+            "value": "3",
+            "state": "current",
+            "water": 0
+          }
+        ]
+      ],
+      "watch": "弹出 2  ·  宽 3 − 0 − 1 = 2",
+      "caption": "3 比 1 高。下层已经算过，只补高度 1 到 2 之间这一层，宽两格，增加 2。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "water": 0
+          },
+          {
+            "value": "0",
+            "water": 2
+          },
+          {
+            "value": "1",
+            "water": 1
+          },
+          {
+            "value": "3",
+            "state": "current",
+            "water": 0
+          }
+        ]
+      ],
+      "watch": "弹出 0  ·  总量 1 + 2 = 3",
+      "caption": "再弹出 高度为 2的左墙后栈空，找不到更左的墙，不能再加水。两层合计 3 格。"
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "title": "拼接排序",
+  "example": "3、30、34",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "strings",
+    "algorithm": "smallest",
+    "fields": [
+      "nums"
+    ],
+    "variants": [
+      [
+        [
+          3,
+          30,
+          34,
+          5,
+          9
+        ]
+      ],
+      [
+        [
+          3,
+          32,
+          34,
+          5,
+          9
+        ]
+      ]
+    ],
+    "question": "两个数字的大小能决定拼接顺序吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "3",
+            "state": "current"
+          },
+          {
+            "value": "30",
+            "state": "current"
+          },
+          {
+            "value": "34"
+          }
+        ]
+      ],
+      "caption": "303 小于 330，30 在 3 之前。",
+      "watch": "303 < 330"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "30"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          },
+          {
+            "value": "34",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "334 小于 343，3 在 34 之前。",
+      "watch": "334 < 343"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "30",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          },
+          {
+            "value": "34",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "连起来得到 30334。",
+      "watch": "30 · 3 · 34"
+    }
+  ]
+}

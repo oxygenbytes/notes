@@ -1,0 +1,127 @@
+{
+  "title": "快速排序",
+  "example": "选 3 为基准",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "structures",
+    "algorithm": "quick",
+    "fields": [
+      "nums",
+      "seed"
+    ],
+    "variants": [
+      [
+        [
+          5,
+          2,
+          3,
+          1,
+          4
+        ],
+        1
+      ],
+      [
+        [
+          5,
+          2,
+          3,
+          1,
+          4
+        ],
+        3
+      ]
+    ],
+    "question": "换一个随机种子，分区顺序和排序结果分别怎样变化？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "3",
+            "state": "current"
+          },
+          {
+            "value": "4"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "5"
+          }
+        ]
+      ],
+      "caption": "假设随机选到 3，把它放到最左侧。",
+      "watch": "pivot = 3"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "3"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "4",
+            "state": "current"
+          },
+          {
+            "value": "5"
+          }
+        ]
+      ],
+      "caption": "从两端找到放错的 4 和 1，交换。",
+      "watch": "i = 1  ·  j = 2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          },
+          {
+            "value": "4"
+          },
+          {
+            "value": "5"
+          }
+        ]
+      ],
+      "caption": "指针相遇，把基准 3 放回下标 1。",
+      "watch": "基准下标 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          },
+          {
+            "value": "4",
+            "state": "kept"
+          },
+          {
+            "value": "5",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "两侧各自递归，得到升序。",
+      "watch": "[1]  ·  3  ·  [4, 5]"
+    }
+  ]
+}

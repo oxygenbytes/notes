@@ -1,0 +1,112 @@
+{
+  "title": "递归",
+  "example": "最小深度",
+  "kind": "tree",
+  "simulation": {
+    "type": "algorithm",
+    "group": "trees",
+    "algorithm": "minDepth",
+    "fields": [
+      "root"
+    ],
+    "variants": [
+      [
+        [
+          1,
+          2,
+          null,
+          3
+        ]
+      ],
+      [
+        [
+          1,
+          2,
+          4,
+          3
+        ]
+      ]
+    ],
+    "question": "只有一个孩子时能直接取两边的最小值吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          }
+        ],
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          }
+        ],
+        [
+          {
+            "value": "4",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "叶子 4 的深度为 1。",
+      "watch": "叶子 4  ·  深度 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "3"
+          }
+        ],
+        [
+          {
+            "value": "4",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "2 只有左孩子，不能选空分支，深度为 2。",
+      "watch": "左深度 1  ·  右子树为空"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "4"
+          }
+        ]
+      ],
+      "caption": "右子树深度为 1，加根得到 2。",
+      "watch": "1 + min(2, 1) = 2"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "title": "逐位相乘",
+  "example": "12 × 13",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "strings",
+    "algorithm": "multiply",
+    "fields": [
+      "num1",
+      "num2"
+    ],
+    "variants": [
+      [
+        "123",
+        "45"
+      ],
+      [
+        "129",
+        "45"
+      ]
+    ],
+    "question": "一位乘积超过 9，进位送到哪一格？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "6",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "个位相乘，2 × 3 = 6。",
+      "watch": "个位 2 × 3"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "5",
+            "state": "current"
+          },
+          {
+            "value": "6"
+          }
+        ]
+      ],
+      "caption": "两个交叉乘积都落在十位，2 × 1 + 1 × 3 = 5。",
+      "watch": "十位 2 × 1 + 1 × 3"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "0",
+            "state": "unused"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "5",
+            "state": "kept"
+          },
+          {
+            "value": "6",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "百位是 1 × 1，忽略开头的 0，得到 156。",
+      "watch": "百位 1 × 1"
+    }
+  ]
+}

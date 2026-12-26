@@ -1,0 +1,82 @@
+{
+  "title": "拒绝采样",
+  "example": "两次 rand7",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "numbers",
+    "algorithm": "random",
+    "fields": [
+      "rolls"
+    ],
+    "variants": [
+      [
+        [
+          6,
+          6,
+          2,
+          4
+        ]
+      ],
+      [
+        [
+          6,
+          5,
+          2,
+          4
+        ]
+      ]
+    ],
+    "question": "两次抽样分别落到 41 和 40，哪一个必须重抽？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "7",
+            "state": "current"
+          },
+          {
+            "value": "6",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "第一次组合得到 6 × 7 + 6 = 48。",
+      "watch": "(7 − 1) × 7 + 6 = 48"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "48",
+            "state": "unused"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "48 超过 40，重抽得到 2 和 3。",
+      "watch": "48 > 40  ·  重新抽样"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "10",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "组合编号为 10，取余后加 1，返回 1。",
+      "watch": "10 % 10 + 1 = 1"
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "title": "回溯",
+  "example": "输入 23",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "backtrack",
+    "algorithm": "keypad",
+    "fields": [
+      "digits"
+    ],
+    "variants": [
+      [
+        "23"
+      ],
+      [
+        "27"
+      ]
+    ],
+    "question": "7 比 3 多一个字母，第二层多出几个分支？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "a",
+            "state": "current"
+          },
+          {
+            "value": "b"
+          },
+          {
+            "value": "c"
+          }
+        ],
+        [
+          {
+            "value": "d"
+          },
+          {
+            "value": "e"
+          },
+          {
+            "value": "f"
+          }
+        ]
+      ],
+      "caption": "2 可选 a、b、c，先选 a。",
+      "watch": "路径 a  ·  还剩 1 位"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "a",
+            "state": "kept"
+          },
+          {
+            "value": "b"
+          },
+          {
+            "value": "c"
+          }
+        ],
+        [
+          {
+            "value": "d",
+            "state": "current"
+          },
+          {
+            "value": "e",
+            "state": "current"
+          },
+          {
+            "value": "f",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "3 依次选 d、e、f，得到 ad、ae、af。",
+      "watch": "ad  ae  af"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "a"
+          },
+          {
+            "value": "b",
+            "state": "kept"
+          },
+          {
+            "value": "c",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "d"
+          },
+          {
+            "value": "e"
+          },
+          {
+            "value": "f"
+          }
+        ]
+      ],
+      "caption": "换成 b 和 c，各有三种后缀，共 9 种。",
+      "watch": "bd  be  bf  ·  cd  ce  cf"
+    }
+  ]
+}

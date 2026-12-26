@@ -1,0 +1,84 @@
+{
+  "title": "括号回溯",
+  "example": "n = 2",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "backtrack",
+    "algorithm": "brackets",
+    "fields": [
+      "n"
+    ],
+    "variants": [
+      [
+        3
+      ],
+      [
+        2
+      ]
+    ],
+    "question": "左右括号个数相等时，可以继续放右括号吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "(",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "开头只能放左括号。",
+      "watch": "左 1  ·  右 0"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "(",
+            "state": "kept"
+          },
+          {
+            "value": "(",
+            "state": "current"
+          },
+          {
+            "value": ")",
+            "state": "current"
+          },
+          {
+            "value": ")",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "再放一个左括号，只能连续补两个右括号。",
+      "watch": "左 2  ·  右 0 → 1 → 2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "(",
+            "state": "kept"
+          },
+          {
+            "value": ")",
+            "state": "kept"
+          },
+          {
+            "value": "(",
+            "state": "kept"
+          },
+          {
+            "value": ")",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "回退后先闭合第一对，另一种结果是 ()()，共两种。",
+      "watch": "左 1 右 1  →  左 2 右 2"
+    }
+  ]
+}

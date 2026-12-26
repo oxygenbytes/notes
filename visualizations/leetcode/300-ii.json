@@ -1,0 +1,107 @@
+{
+  "title": "递增子序列",
+  "example": "逐项结尾",
+  "kind": "array",
+  "simulation": {
+    "type": "algorithm",
+    "group": "dp",
+    "algorithm": "lis",
+    "fields": [
+      "nums"
+    ],
+    "variants": [
+      [
+        [
+          10,
+          9,
+          2,
+          5,
+          3,
+          7,
+          18
+        ]
+      ],
+      [
+        [
+          10,
+          9,
+          2,
+          5,
+          3,
+          3,
+          18
+        ]
+      ]
+    ],
+    "question": "相等的两个数可以接在一起吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "3",
+            "state": "current"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "4"
+          }
+        ]
+      ],
+      "caption": "每项单独成序列，初始长度 1。",
+      "watch": "dp = [1, 1, 1, 1]"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "3"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "4"
+          }
+        ]
+      ],
+      "caption": "2 可以接在 1 后面，长度 2。",
+      "watch": "dp = [1, 1, 2, 1]"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "3",
+            "state": "unused"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "4",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "4 接在 2 后面，最长为 3。",
+      "watch": "dp = [1, 1, 2, 3]"
+    }
+  ]
+}

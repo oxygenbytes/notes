@@ -7,38 +7,38 @@ tags:
   - SwordOffer
   - LeetCode
 draft: false
+visualization: swordoffer/56-i
 ---
 
 ## 题目
 
-```text
+[原题 · LCR 177 撞色搭配 ↗](https://leetcode.cn/problems/shu-zu-zhong-shu-zi-chu-xian-de-ci-shu-lcof/)
+
 一个整型数组 nums 里除两个数字之外，其他数字都出现了两次。请写程序找出这两个只出现一次的数字。要求时间复杂度是O(n)，空间复杂度是O(1)。
 
-示例 1：
+> 输入　`nums = [1, 2, 1, 3, 2, 5]`
+>
+> 输出　`[3, 5]`
+>
+> 两个 1 和两个 2 分别抵消，剩下的 3 和 5 可以用一个不同的二进制位分开。
 
-输入：nums = [4,1,4,6]
-输出：[1,6] 或 [6,1]
+**范围**　2 ≤ nums.length ≤ 10000。
 
-示例 2：
+## 解题思路
 
-输入：nums = [1,2,10,4,1,4,3,3]
-输出：[2,10] 或 [10,2]
+全部异或后只剩两个单独出现的数的异或值。挑其中一个为 1 的位分组，两数一定分开，组内再异或即可。
 
-限制：
+## 交互图解
 
-2 <= nums.length <= 10000
-```
+[分步示例](https://github.com/oxygenbytes/notes/blob/main/visualizations/swordoffer/56-i.json)
 
-## 参考实现
+## 代码实现
+
+### 参考实现
+
+[GitHub ↗](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-56-I.cpp)
 
 ```cpp
-/*
-* 剑指 Offer 56 - I 数组中数字出现的次数
-* 2021-02-18 11:45:07
-* @author oxygenbytes
-*/ 
-#include "leetcode.h" 
-
 /*
     异或得到 x^y
     取 x与y中第k位为1的数
@@ -63,8 +63,14 @@ public:
         return vector<int>{first, first^sum};
     }
 };
-
-     
 ```
 
-原始代码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-56-I.cpp) · [C++ (swordoffer)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-56-I.cpp)
+历史源码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-56-I.cpp)
+
+## 复杂度分析
+
+**时间**　`O(n)`。
+
+**额外空间**　`O(1)`。
+
+求异或值和分组各扫一遍，固定字长下找分组位只需常数时间。

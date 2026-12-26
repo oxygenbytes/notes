@@ -7,45 +7,45 @@ tags:
   - SwordOffer
   - LeetCode
 draft: false
+visualization: swordoffer/63
 ---
 
 ## 题目
 
-```text
+[原题 · LCR 188 买卖芯片的最佳时机 ↗](https://leetcode.cn/problems/gu-piao-de-zui-da-li-run-lcof/)
+
 假设把某股票的价格按照时间先后顺序存储在数组中，请问买卖该股票一次可能获得的最大利润是多少？
 
-示例 1:
+> 输入　`prices = [7, 1, 5, 3, 6, 4]`
+>
+> 输出　`5`
+>
+> 在价格为 1 时买入，之后价格最高为 6，所以最多赚 5。
 
-输入: [7,1,5,3,6,4]
-输出: 5
-解释: 在第 2 天（股票价格 = 1）的时候买入，在第 5 天（股票价格 = 6）的时候卖出，最大利润 = 6-1 = 5 。
-    注意利润不能是 7-1 = 6, 因为卖出价格需要大于买入价格。
+**范围**　0 ≤ 数组长度 ≤ 10⁵。
 
-示例 2:
+<details>
+<summary>其他示例</summary>
 
-输入: [7,6,4,3,1]
-输出: 0
-解释: 在这种情况下, 没有交易完成, 所以最大利润为 0。
+- `[7,6,4,3,1]` → `0`
 
-限制：
+</details>
 
-0 <= 数组长度 <= 10^5
+## 解题思路
 
-注意：本题与主站 121 题相同：https://leetcode-cn.com/problems/best-time-to-buy-and-sell-s
-tock/
-Related Topics 动态规划
-```
+每天先记下到目前为止的最低价，算出今天卖出能赚多少，再更新最大利润。不赚钱时就不交易。
 
-## 参考实现
+## 交互图解
+
+[分步示例](https://github.com/oxygenbytes/notes/blob/main/visualizations/swordoffer/63.json)
+
+## 代码实现
+
+### 参考实现
+
+[GitHub ↗](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-63.cpp)
 
 ```cpp
-/*
-* 剑指 Offer 63 股票的最大利润
-* 2021-02-18 11:48:08
-* @author oxygenbytes
-*/ 
-#include "leetcode.h" 
-
 class Solution {
 public:
     int maxProfit(vector<int>& prices) {
@@ -60,8 +60,14 @@ public:
         return res;
     }
 };
-
-     
 ```
 
-原始代码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-63.cpp) · [C++ (swordoffer)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-63.cpp)
+历史源码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-63.cpp)
+
+## 复杂度分析
+
+**时间**　`O(n)`。
+
+**额外空间**　`O(1)`。
+
+一遍扫描同时维护最低买价和最大利润。

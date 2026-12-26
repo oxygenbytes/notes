@@ -1,0 +1,90 @@
+{
+  "title": "去重排列",
+  "example": "相同元素",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "backtrack",
+    "algorithm": "permUnique",
+    "fields": [
+      "nums"
+    ],
+    "variants": [
+      [
+        [
+          1,
+          1,
+          2
+        ]
+      ],
+      [
+        [
+          1,
+          2,
+          3
+        ]
+      ]
+    ],
+    "question": "相同数字先用靠左的，能少走哪些分支？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          }
+        ]
+      ],
+      "caption": "先选第一个 1，同层跳过第二个 1。",
+      "watch": "候选首位 1、2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "后两位互换，得到 112 和 121。",
+      "watch": "112  ·  121"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "改选 2 开头，只多出 211，共三种。",
+      "watch": "211  ·  共 3 种"
+    }
+  ]
+}

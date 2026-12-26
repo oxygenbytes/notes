@@ -1,0 +1,1104 @@
+{
+  "title": "编辑距离",
+  "example": "cat  ×  cut",
+  "kind": "matrix",
+  "simulation": {
+    "type": "algorithm",
+    "group": "dp",
+    "algorithm": "edit",
+    "fields": [
+      "word1",
+      "word2"
+    ],
+    "variants": [
+      [
+        "horse",
+        "ros"
+      ],
+      [
+        "horse",
+        "rose"
+      ]
+    ],
+    "question": "哪一步需要替换，哪一步可以直接沿用左上角？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "c",
+            "state": "axis"
+          },
+          {
+            "value": "u",
+            "state": "axis"
+          },
+          {
+            "value": "t",
+            "state": "axis"
+          }
+        ],
+        [
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          }
+        ],
+        [
+          {
+            "value": "c",
+            "state": "axis"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ],
+        [
+          {
+            "value": "a",
+            "state": "axis"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ],
+        [
+          {
+            "value": "t",
+            "state": "axis"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ]
+      ],
+      "watch": "行  cat    列  cut",
+      "caption": "∅ 表示空串。第一列只能删除，第一行只能插入，每多一个字符多一步。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "c",
+            "state": "target"
+          },
+          {
+            "value": "u",
+            "state": "axis"
+          },
+          {
+            "value": "t",
+            "state": "axis"
+          }
+        ],
+        [
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "0",
+            "state": "kept"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          }
+        ],
+        [
+          {
+            "value": "c",
+            "state": "target"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "0",
+            "state": "current"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ],
+        [
+          {
+            "value": "a",
+            "state": "axis"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ],
+        [
+          {
+            "value": "t",
+            "state": "axis"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ]
+      ],
+      "watch": "dp[1][1] = 0",
+      "caption": "末尾都是 c，不需要操作，沿用左上格。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "c",
+            "state": "axis"
+          },
+          {
+            "value": "u",
+            "state": "target"
+          },
+          {
+            "value": "t",
+            "state": "axis"
+          }
+        ],
+        [
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "3"
+          }
+        ],
+        [
+          {
+            "value": "c",
+            "state": "target"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "0",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ],
+        [
+          {
+            "value": "a",
+            "state": "axis"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ],
+        [
+          {
+            "value": "t",
+            "state": "axis"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ]
+      ],
+      "watch": "dp[1][2] = 1 + min(2, 0, 1) = 1",
+      "caption": "c 和 u 不同。依次比较删除、插入、替换的前一步，再加 1。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "c",
+            "state": "axis"
+          },
+          {
+            "value": "u",
+            "state": "axis"
+          },
+          {
+            "value": "t",
+            "state": "target"
+          }
+        ],
+        [
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "c",
+            "state": "target"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "a",
+            "state": "axis"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ],
+        [
+          {
+            "value": "t",
+            "state": "axis"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ]
+      ],
+      "watch": "dp[1][3] = 1 + min(3, 1, 2) = 2",
+      "caption": "c 和 t 不同。依次比较删除、插入、替换的前一步，再加 1。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "c",
+            "state": "target"
+          },
+          {
+            "value": "u",
+            "state": "axis"
+          },
+          {
+            "value": "t",
+            "state": "axis"
+          }
+        ],
+        [
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          }
+        ],
+        [
+          {
+            "value": "c",
+            "state": "axis"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "0",
+            "state": "kept"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          }
+        ],
+        [
+          {
+            "value": "a",
+            "state": "target"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ],
+        [
+          {
+            "value": "t",
+            "state": "axis"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ]
+      ],
+      "watch": "dp[2][1] = 1 + min(0, 2, 1) = 1",
+      "caption": "a 和 c 不同。依次比较删除、插入、替换的前一步，再加 1。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "c",
+            "state": "axis"
+          },
+          {
+            "value": "u",
+            "state": "target"
+          },
+          {
+            "value": "t",
+            "state": "axis"
+          }
+        ],
+        [
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          }
+        ],
+        [
+          {
+            "value": "c",
+            "state": "axis"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "0",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "2"
+          }
+        ],
+        [
+          {
+            "value": "a",
+            "state": "target"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ],
+        [
+          {
+            "value": "t",
+            "state": "axis"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ]
+      ],
+      "watch": "dp[2][2] = 1 + min(1, 1, 0) = 1",
+      "caption": "a 和 u 不同。依次比较删除、插入、替换的前一步，再加 1。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "c",
+            "state": "axis"
+          },
+          {
+            "value": "u",
+            "state": "axis"
+          },
+          {
+            "value": "t",
+            "state": "target"
+          }
+        ],
+        [
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          }
+        ],
+        [
+          {
+            "value": "c",
+            "state": "axis"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "a",
+            "state": "target"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "t",
+            "state": "axis"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ]
+      ],
+      "watch": "dp[2][3] = 1 + min(2, 1, 1) = 2",
+      "caption": "a 和 t 不同。依次比较删除、插入、替换的前一步，再加 1。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "c",
+            "state": "target"
+          },
+          {
+            "value": "u",
+            "state": "axis"
+          },
+          {
+            "value": "t",
+            "state": "axis"
+          }
+        ],
+        [
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          }
+        ],
+        [
+          {
+            "value": "c",
+            "state": "axis"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          }
+        ],
+        [
+          {
+            "value": "a",
+            "state": "axis"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          }
+        ],
+        [
+          {
+            "value": "t",
+            "state": "target"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ]
+      ],
+      "watch": "dp[3][1] = 1 + min(1, 3, 2) = 2",
+      "caption": "t 和 c 不同。依次比较删除、插入、替换的前一步，再加 1。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "c",
+            "state": "axis"
+          },
+          {
+            "value": "u",
+            "state": "target"
+          },
+          {
+            "value": "t",
+            "state": "axis"
+          }
+        ],
+        [
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          }
+        ],
+        [
+          {
+            "value": "c",
+            "state": "axis"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          }
+        ],
+        [
+          {
+            "value": "a",
+            "state": "axis"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "2"
+          }
+        ],
+        [
+          {
+            "value": "t",
+            "state": "target"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ]
+      ],
+      "watch": "dp[3][2] = 1 + min(1, 2, 1) = 2",
+      "caption": "t 和 u 不同。依次比较删除、插入、替换的前一步，再加 1。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "c",
+            "state": "axis"
+          },
+          {
+            "value": "u",
+            "state": "axis"
+          },
+          {
+            "value": "t",
+            "state": "target"
+          }
+        ],
+        [
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          }
+        ],
+        [
+          {
+            "value": "c",
+            "state": "axis"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          }
+        ],
+        [
+          {
+            "value": "a",
+            "state": "axis"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "2"
+          }
+        ],
+        [
+          {
+            "value": "t",
+            "state": "target"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "dp[3][3] = 1",
+      "caption": "末尾都是 t，不需要操作，沿用左上格。只需把 a 换成 u。"
+    }
+  ]
+}

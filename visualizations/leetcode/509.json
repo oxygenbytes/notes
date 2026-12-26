@@ -1,0 +1,137 @@
+{
+  "title": "斐波那契",
+  "example": "n = 5",
+  "kind": "array",
+  "simulation": {
+    "type": "algorithm",
+    "group": "dp",
+    "algorithm": "fibonacci",
+    "fields": [
+      "n"
+    ],
+    "variants": [
+      [
+        6
+      ],
+      [
+        7
+      ]
+    ],
+    "question": "只保存前两项，下一项怎么算？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "0",
+            "state": "current"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ]
+      ],
+      "caption": "从 0 和 1 起步。",
+      "watch": "F(0) = 0  ·  F(1) = 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "0"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ]
+      ],
+      "caption": "前两项相加得到 1。",
+      "watch": "F(2) = 0 + 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "0"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          },
+          {
+            "value": "·"
+          }
+        ]
+      ],
+      "caption": "滚动到第 4 项，得到 1 + 2 = 3。",
+      "watch": "F(4) = 1 + 2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "0"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          },
+          {
+            "value": "5",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "第 5 项是 2 + 3 = 5。",
+      "watch": "F(5) = 2 + 3"
+    }
+  ]
+}

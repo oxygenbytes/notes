@@ -1,0 +1,130 @@
+{
+  "title": "双指针",
+  "example": "␣ 表示空格",
+  "kind": "array",
+  "simulation": {
+    "type": "algorithm",
+    "group": "strings",
+    "algorithm": "validPal",
+    "fields": [
+      "s"
+    ],
+    "variants": [
+      [
+        "A,b:a"
+      ],
+      [
+        "A,b:c"
+      ]
+    ],
+    "question": "略过标点并忽略大小写后，两端还相同吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "A",
+            "state": "current"
+          },
+          {
+            "value": "."
+          },
+          {
+            "value": "b"
+          },
+          {
+            "value": "a"
+          },
+          {
+            "value": "␣",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "右端是空格，先跳过。",
+      "watch": "left = 0  ·  right = 4"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "A",
+            "state": "current"
+          },
+          {
+            "value": "."
+          },
+          {
+            "value": "b"
+          },
+          {
+            "value": "a",
+            "state": "current"
+          },
+          {
+            "value": "␣",
+            "state": "unused"
+          }
+        ]
+      ],
+      "caption": "A 和 a 转成小写后相同。",
+      "watch": "left = 0  ·  right = 3"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "A",
+            "state": "kept"
+          },
+          {
+            "value": ".",
+            "state": "current"
+          },
+          {
+            "value": "b"
+          },
+          {
+            "value": "a",
+            "state": "kept"
+          },
+          {
+            "value": "␣",
+            "state": "unused"
+          }
+        ]
+      ],
+      "caption": "句点既不是字母也不是数字，继续跳过。",
+      "watch": "left = 1  ·  right = 2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "A",
+            "state": "kept"
+          },
+          {
+            "value": ".",
+            "state": "unused"
+          },
+          {
+            "value": "b",
+            "state": "current"
+          },
+          {
+            "value": "a",
+            "state": "kept"
+          },
+          {
+            "value": "␣",
+            "state": "unused"
+          }
+        ]
+      ],
+      "caption": "两端在 b 相遇，是回文。",
+      "watch": "left = right = 2"
+    }
+  ]
+}

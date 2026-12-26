@@ -1,0 +1,91 @@
+{
+  "title": "队列模拟栈",
+  "example": "左侧出队",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "structures",
+    "algorithm": "queueStack",
+    "fields": [
+      "ops"
+    ],
+    "variants": [
+      [
+        [
+          "push:1",
+          "push:2",
+          "pop",
+          "top"
+        ]
+      ],
+      [
+        [
+          "push:2",
+          "push:1",
+          "pop",
+          "top"
+        ]
+      ]
+    ],
+    "question": "新元素怎样移动到队首？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "先压入 1。",
+      "watch": "q1 = [1]"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "把新元素 2 放进辅助队列。",
+      "watch": "q2 = [2]"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "把旧队列依次搬到 2 后面，交换队列。",
+      "watch": "q1 = [2, 1]"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "弹出队头 2，栈顶重新变为 1。",
+      "watch": "pop() = 2"
+    }
+  ]
+}

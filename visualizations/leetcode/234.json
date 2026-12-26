@@ -1,0 +1,105 @@
+{
+  "title": "回文链表",
+  "example": "比较两半",
+  "kind": "list",
+  "simulation": {
+    "type": "algorithm",
+    "group": "lists",
+    "algorithm": "palList",
+    "fields": [
+      "head"
+    ],
+    "variants": [
+      [
+        [
+          1,
+          2,
+          2,
+          1
+        ]
+      ],
+      [
+        [
+          1,
+          2,
+          3,
+          1
+        ]
+      ]
+    ],
+    "question": "忽略中间节点后，两半能逐项对上吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "1"
+          }
+        ]
+      ],
+      "caption": "先找中点。",
+      "watch": "中间两项 2、2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          }
+        ],
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "把后半段反转。",
+      "watch": "左 [1, 2]  ·  右 [1, 2]"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "两段逐个相等，原链表是回文。",
+      "watch": "1 = 1  ·  2 = 2"
+    }
+  ]
+}

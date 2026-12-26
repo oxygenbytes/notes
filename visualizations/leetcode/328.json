@@ -1,0 +1,106 @@
+{
+  "title": "奇偶链表",
+  "example": "按位置分组",
+  "kind": "list",
+  "simulation": {
+    "type": "algorithm",
+    "group": "lists",
+    "algorithm": "oddEven",
+    "fields": [
+      "head"
+    ],
+    "variants": [
+      [
+        [
+          2,
+          1,
+          3,
+          5,
+          6,
+          4
+        ]
+      ],
+      [
+        [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      ]
+    ],
+    "question": "按位置分组时，节点的值有影响吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "4"
+          }
+        ]
+      ],
+      "caption": "记住偶链表的头 2。",
+      "watch": "odd = 1  ·  even = 2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "4"
+          }
+        ]
+      ],
+      "caption": "1 接 3，2 接 4，奇偶两条链分开。",
+      "watch": "odd = 3  ·  even = 4"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "4",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "奇链尾接上偶链头，得到 1 → 3 → 2 → 4。",
+      "watch": "3.next → 2"
+    }
+  ]
+}

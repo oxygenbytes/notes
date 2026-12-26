@@ -1,0 +1,134 @@
+{
+  "title": "前缀和",
+  "example": "目标和 3",
+  "kind": "tree",
+  "simulation": {
+    "type": "algorithm",
+    "group": "trees",
+    "algorithm": "prefixPath",
+    "fields": [
+      "root",
+      "target"
+    ],
+    "variants": [
+      [
+        [
+          10,
+          5,
+          -3,
+          3,
+          2,
+          null,
+          11,
+          3,
+          -2,
+          null,
+          1
+        ],
+        8
+      ],
+      [
+        [
+          10,
+          5,
+          -3,
+          3,
+          2,
+          null,
+          11,
+          3,
+          -2,
+          null,
+          1
+        ],
+        10
+      ]
+    ],
+    "question": "离开一条分支时，为什么要撤销前缀和？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "watch": "前缀计数 {0: 1}",
+      "caption": "先给空前缀记一次。这样从根开始的整条路径也能被计入。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "watch": "前缀和 3  ·  查 3 − 3 = 0",
+      "caption": "左分支 1 → 2 的和为 3，空前缀命中，答案加 1。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "unused"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "watch": "撤销 3  ·  保留 {0: 1, 1: 1}",
+      "caption": "从左边退回根，撤销这条分支的前缀。兄弟节点不能互相拼成一条向下的路径。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "前缀和 4  ·  查 4 − 3 = 1",
+      "caption": "扣掉根的前缀 1，剩下单独的节点 3。又命中一次，共 2 条。"
+    }
+  ]
+}

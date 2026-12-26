@@ -1,0 +1,102 @@
+{
+  "title": "二分补数",
+  "example": "目标 9",
+  "kind": "array",
+  "simulation": {
+    "type": "algorithm",
+    "group": "arrays",
+    "algorithm": "complement",
+    "fields": [
+      "nums",
+      "target"
+    ],
+    "variants": [
+      [
+        [
+          2,
+          7,
+          11,
+          15
+        ],
+        17
+      ],
+      [
+        [
+          2,
+          7,
+          11,
+          15
+        ],
+        18
+      ]
+    ],
+    "question": "只在右侧找补数，最后一项能找到吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "5"
+          },
+          {
+            "value": "7"
+          },
+          {
+            "value": "11"
+          }
+        ]
+      ],
+      "caption": "固定 2，目标是 9，还差 7。",
+      "watch": "9 − 2 = 7"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "5"
+          },
+          {
+            "value": "7",
+            "state": "current"
+          },
+          {
+            "value": "11"
+          }
+        ]
+      ],
+      "caption": "在右侧的 [5, 7, 11] 里二分，中点是 7。只看右侧可以排除重复使用下标 0。",
+      "watch": "候选 [5, 7, 11]"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "5"
+          },
+          {
+            "value": "7",
+            "state": "kept"
+          },
+          {
+            "value": "11"
+          }
+        ]
+      ],
+      "caption": "命中补数，返回 [2, 7]。",
+      "watch": "2 + 7 = 9"
+    }
+  ]
+}

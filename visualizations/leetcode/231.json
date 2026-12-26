@@ -1,0 +1,66 @@
+{
+  "title": "整除判断",
+  "example": "n = 8",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "numbers",
+    "algorithm": "powTwo",
+    "fields": [
+      "n"
+    ],
+    "variants": [
+      [
+        16
+      ],
+      [
+        12
+      ]
+    ],
+    "question": "哪些整数能整除最大的 32 位正二次幂？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "2³⁰",
+            "state": "current"
+          },
+          {
+            "value": "8"
+          }
+        ]
+      ],
+      "caption": "32 位有符号正整数里，最大的 2 的幂是 2³⁰。",
+      "watch": "n > 0"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2³⁰"
+          },
+          {
+            "value": "2³",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "把 8 写成 2³，相除得到 2²⁷。",
+      "watch": "2³⁰ ÷ 2³ = 2²⁷"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "0",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "余数为 0，8 是 2 的幂。",
+      "watch": "2³⁰ % 8 = 0"
+    }
+  ]
+}

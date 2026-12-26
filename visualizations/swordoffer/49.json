@@ -1,0 +1,143 @@
+{
+  "title": "三路归并",
+  "example": "第 6 个丑数",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "dp",
+    "algorithm": "ugly",
+    "fields": [
+      "n"
+    ],
+    "variants": [
+      [
+        10
+      ],
+      [
+        11
+      ]
+    ],
+    "question": "6 能从两条路得到，哪个指针要往前走？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "候选 2、3、5",
+      "caption": "第一个丑数约定为 1。三个指针都从 1 开始，分别乘 2、3、5。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "取 2  ·  新候选 4、3、5",
+      "caption": "只有乘 2 这一路命中，指针移到 2。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "取 3  ·  新候选 4、6、5",
+      "caption": "最小的是 3，乘 3 这一路改用 2。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "4",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "取 4  ·  新候选 6、6、5",
+      "caption": "乘 2 这一路移到 3。前两路将会撞在同一个值上。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "4"
+          },
+          {
+            "value": "5",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "取 5  ·  新候选 6、6、10",
+      "caption": "先取更小的 5，乘 5 的指针移到 2。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          },
+          {
+            "value": "4"
+          },
+          {
+            "value": "5"
+          },
+          {
+            "value": "6",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "2 × 3 = 3 × 2 = 6",
+      "caption": "两路同时命中，只写入一个 6，两个指针都要前进。若用 else if，下一轮就会重复生成 6。"
+    }
+  ]
+}

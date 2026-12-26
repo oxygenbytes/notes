@@ -1,0 +1,152 @@
+{
+  "title": "连通块",
+  "example": "四方向",
+  "kind": "matrix",
+  "simulation": {
+    "type": "algorithm",
+    "group": "matrix",
+    "algorithm": "islands",
+    "fields": [
+      "grid"
+    ],
+    "variants": [
+      [
+        [
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            1
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            1
+          ]
+        ]
+      ]
+    ],
+    "question": "对角线接触算连通吗？补一格陆地试试。"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "0"
+          }
+        ],
+        [
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1"
+          }
+        ]
+      ],
+      "caption": "从左上角开始，岛屿数加一。",
+      "watch": "起点 (0, 0)  ·  岛屿 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "0"
+          }
+        ],
+        [
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1"
+          }
+        ]
+      ],
+      "caption": "标记右侧相连的格子。",
+      "watch": "访问 (0, 1)  ·  岛屿 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "0"
+          }
+        ],
+        [
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "右下角只在对角线上相邻，另算一个岛，共 2 个。",
+      "watch": "起点 (1, 2)  ·  岛屿 2"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "title": "有序去重",
+  "example": "相邻比较",
+  "kind": "array",
+  "simulation": {
+    "type": "algorithm",
+    "group": "arrays",
+    "algorithm": "compact",
+    "fields": [
+      "nums"
+    ],
+    "variants": [
+      [
+        [
+          1,
+          1,
+          2,
+          2,
+          3
+        ]
+      ],
+      [
+        [
+          1,
+          1,
+          1,
+          2,
+          3
+        ]
+      ]
+    ],
+    "question": "重复项不写回，读写指针何时分开？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          }
+        ]
+      ],
+      "caption": "先保留第一个 1。",
+      "watch": "已保留 1 项"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "target",
+            "below": "写"
+          },
+          {
+            "value": "2",
+            "state": "current",
+            "above": "读"
+          }
+        ]
+      ],
+      "caption": "跳过重复的 1，下一项 2 写入下标 1。",
+      "arrow": [
+        2,
+        1
+      ],
+      "watch": "2 ≠ 1  ·  写下标 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "unused"
+          }
+        ]
+      ],
+      "caption": "有效前缀为 [1, 2]，长度是 2。",
+      "watch": "有效区间 [0, 2)"
+    }
+  ]
+}

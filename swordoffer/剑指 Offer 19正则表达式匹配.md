@@ -7,71 +7,40 @@ tags:
   - SwordOffer
   - LeetCode
 draft: false
+visualization: swordoffer/19
 ---
 
 ## 题目
 
-```text
-请实现一个函数用来匹配包含'. '和'*'的正则表达式。模式中的字符'.'表示任意一个字符，而'*'表示它前面的字符可以出现任意次（含0次）。在本题中，匹配
-是指字符串的所有字符匹配整个模式。例如，字符串"aaa"与模式"a.a"和"ab*ac*a"匹配，但与"aa.a"和"ab*a"均不匹配。
+[原题 · LCR 137 模糊搜索验证 ↗](https://leetcode.cn/problems/zheng-ze-biao-da-shi-pi-pei-lcof/)
 
-示例 1:
+给定字符串 s 和模式 p，判断能否匹配整个字符串。点号匹配任意单个字符，星号表示紧挨着它的前一个元素可以出现零次或多次。
 
-输入:
-s = "aa"
-p = "a"
-输出: false
-解释: "a" 无法匹配 "aa" 整个字符串。
+> 输入　`s = "aab"，p = "c*a*b"`
+>
+> 输出　`true`
+>
+> c* 可以不取，a* 连续取两个 a，剩下的 b 恰好相同。
 
-示例 2:
+**范围**　模式只含小写字母、点号和星号。星号前必须有可匹配的字符，要求匹配整个串。
 
-输入:
-s = "aa"
-p = "a*"
-输出: true
-解释: 因为 '*' 代表可以匹配零个或多个前面的那一个元素, 在这里前面的元素就是 'a'。因此，字符串 "aa" 可被视为 'a' 重复了一次。
+## 解题思路
 
-示例 3:
+用两个前缀的长度作状态。星号可以连同前一个字符一起略过，也可以在字符匹配时消费一个输入字符，保留当前模式。
 
-输入:
-s = "ab"
-p = ".*"
-输出: true
-解释: ".*" 表示可匹配零个或多个（'*'）任意字符（'.'）。
+为什么能把星号那一组直接跳过去？比如 `c*aab` 对 `aab`，第一个字符已经不同了，但 c 可以一次也不取。这里要往前退两个位置，把 c 和星号一起略过。
 
-示例 4:
+## 交互图解
 
-输入:
-s = "aab"
-p = "c*a*b"
-输出: true
-解释: 因为 '*' 表示零个或多个，这里 'c' 为 0 个, 'a' 被重复一次。因此可以匹配字符串 "aab"。
+[分步示例](https://github.com/oxygenbytes/notes/blob/main/visualizations/swordoffer/19.json)
 
-示例 5:
+## 代码实现
 
-输入:
-s = "mississippi"
-p = "mis*is*p*."
-输出: false
+### 参考实现
 
-s 可能为空，且只包含从 a-z 的小写字母。
-p 可能为空，且只包含从 a-z 的小写字母以及字符 . 和 *，无连续的 '*'。
-
-注意：本题与主站 10 题相同：https://leetcode-cn.com/problems/regular-expression-matching/
-
-Related Topics 动态规划
-```
-
-## 参考实现
+[GitHub ↗](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-19.cpp)
 
 ```cpp
-/*
-* 剑指 Offer 19 正则表达式匹配
-* 2021-02-18 11:32:54
-* @author oxygenbytes
-*/
-#include "leetcode.h"
-
 class Solution {
 public:
     bool isMatch(string s, string p) {
@@ -99,8 +68,14 @@ public:
         return dp[m][n];
     }
 };
-
-     
 ```
 
-原始代码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-19.cpp) · [C++ (swordoffer)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-19.cpp)
+历史源码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-19.cpp)
+
+## 复杂度分析
+
+**时间**　`O(mn)`。
+
+**额外空间**　`O(mn)`。
+
+两个串长 m 和 n。每对前缀都对应一个表格位置，只需检查相邻的几个状态。

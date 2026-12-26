@@ -1,0 +1,128 @@
+{
+  "title": "子树匹配",
+  "example": "目标树为 [2, 1]",
+  "kind": "tree",
+  "simulation": {
+    "type": "algorithm",
+    "group": "trees",
+    "algorithm": "subtree",
+    "fields": [
+      "root",
+      "other"
+    ],
+    "variants": [
+      [
+        [
+          3,
+          4,
+          5,
+          1,
+          2
+        ],
+        [
+          4,
+          1,
+          2
+        ]
+      ],
+      [
+        [
+          3,
+          4,
+          5,
+          1,
+          2,
+          null,
+          null,
+          null,
+          null,
+          0
+        ],
+        [
+          4,
+          1,
+          2
+        ]
+      ]
+    ],
+    "question": "主树多一个孩子，完整子树还相同吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "3",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "4"
+          }
+        ],
+        [
+          {
+            "value": "1"
+          }
+        ]
+      ],
+      "caption": "从根 3 开始，与目标的根 2 不同。",
+      "watch": "3 ≠ 2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "3"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "4"
+          }
+        ],
+        [
+          {
+            "value": "1"
+          }
+        ]
+      ],
+      "caption": "左孩子的值是 2，开始逐个比较。",
+      "watch": "2 = 2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "3"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "4"
+          }
+        ],
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "左孩子 1 相同，两边都没有右孩子，匹配成功。",
+      "watch": "1 = 1"
+    }
+  ]
+}

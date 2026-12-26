@@ -1,0 +1,220 @@
+{
+  "title": "最近公共祖先",
+  "example": "目标 1 和 3",
+  "kind": "tree",
+  "simulation": {
+    "type": "algorithm",
+    "group": "trees",
+    "algorithm": "bstLca",
+    "fields": [
+      "root",
+      "p",
+      "q"
+    ],
+    "variants": [
+      [
+        [
+          6,
+          2,
+          8,
+          0,
+          4,
+          7,
+          9
+        ],
+        2,
+        8
+      ],
+      [
+        [
+          6,
+          2,
+          8,
+          0,
+          4,
+          7,
+          9
+        ],
+        2,
+        4
+      ]
+    ],
+    "question": "两个目标落在同一边，分叉点还会是根吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "4",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "6"
+          }
+        ],
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "watch": "从节点 4 开始",
+      "caption": "这版代码没有比较值的大小。先向左递归，分别收集左右子树返回的节点。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "4"
+          }
+        ],
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "6"
+          }
+        ],
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "watch": "节点 2 的左侧返回 1",
+      "caption": "节点 1 就是要找的第一个节点，直接返回。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "4"
+          }
+        ],
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "6"
+          }
+        ],
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "节点 2 的右侧返回 3",
+      "caption": "节点 3 是另一个目标，也直接返回。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "4"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "6"
+          }
+        ],
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          }
+        ]
+      ],
+      "watch": "左、右非空  ·  返回 2",
+      "caption": "目标分居两侧。2 是第一个能同时接到两边返回值的节点。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "4"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "6",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "watch": "节点 6 返回空",
+      "caption": "根的右侧也会被检查。6 的两棵空子树都找不到目标。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "4",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "6",
+            "state": "unused"
+          }
+        ],
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "watch": "根的左侧 2  ·  右侧 ∅",
+      "caption": "根只有左侧返回了节点，因此继续返回 2，不会用 4 覆盖它。"
+    }
+  ]
+}

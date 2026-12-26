@@ -7,58 +7,38 @@ tags:
   - SwordOffer
   - LeetCode
 draft: false
+visualization: swordoffer/55-ii
 ---
 
 ## 题目
 
-```text
+[原题 · LCR 176 判断是否为平衡二叉树 ↗](https://leetcode.cn/problems/ping-heng-er-cha-shu-lcof/)
+
 输入一棵二叉树的根节点，判断该树是不是平衡二叉树。如果某二叉树中任意节点的左右子树的深度相差不超过1，那么它就是一棵平衡二叉树。
 
-示例 1:
+> 输入　`root = [1, 2, 3, 4]`
+>
+> 输出　`true`
+>
+> 节点 2 只有一个孩子，高度差为 1。根的左右两边也只差 1。
 
-给定二叉树 [3,9,20,null,null,15,7]
+**范围**　0 ≤ 树的结点个数 ≤ 10000。
 
-   3
-  / \
- 9  20
-   /  \
-  15   7
+## 解题思路
 
-返回 true 。
+每个节点都要满足左右子树高度差不超过 1。先分别检查两个子树，再比较当前节点两侧的高度。
 
-示例 2:
+## 交互图解
 
-给定二叉树 [1,2,2,3,3,null,null,4,4]
+[分步示例](https://github.com/oxygenbytes/notes/blob/main/visualizations/swordoffer/55-ii.json)
 
-      1
-     / \
-    2   2
-   / \
-  3   3
- / \
-4   4
+## 代码实现
 
-返回 false 。
+### 参考实现
 
-限制：
-
-0 <= 树的结点个数 <= 10000
-
-注意：本题与主站 110 题相同：https://leetcode-cn.com/problems/balanced-binary-tree/
-
-Related Topics 树 深度优先搜索
-```
-
-## 参考实现
+[GitHub ↗](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-55-II.cpp)
 
 ```cpp
-/*
-* 剑指 Offer 55 - II 平衡二叉树
-* 2021-02-18 11:44:55
-* @author oxygenbytes
-*/ 
-#include "leetcode.h" 
-
 /**
  * Definition for a binary tree node.
  * struct TreeNode {
@@ -79,8 +59,14 @@ public:
         return max(bfs(root->left), bfs(root->right)) + 1;
     }
 };
-
-     
 ```
 
-原始代码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-55-II.cpp) · [C++ (swordoffer)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-55-II.cpp)
+历史源码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-55-II.cpp)
+
+## 复杂度分析
+
+**时间**　`O(n log n)`。
+
+**额外空间**　`O(h)`。
+
+先检查两个子树，通过后再求高度。平衡子树内每个节点至多被对数层祖先重复计入。调用栈最深为树高 h。

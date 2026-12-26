@@ -7,41 +7,40 @@ tags:
   - SwordOffer
   - LeetCode
 draft: false
+visualization: swordoffer/42
 ---
 
 ## 题目
 
-```text
+[原题 · LCR 161 连续天数的最高销售额 ↗](https://leetcode.cn/problems/lian-xu-zi-shu-zu-de-zui-da-he-lcof/)
+
 输入一个整型数组，数组中的一个或连续多个整数组成一个子数组。求所有子数组的和的最大值。
 
 要求时间复杂度为O(n)。
 
-示例1:
+> 输入　`nums = [-2, 1, -3, 4, -1, 2, 1, -5, 4]`
+>
+> 输出　`6`
+>
+> 从 4 开始取，接上 −1、2、1，得到 6。之前的负和可以直接丢掉。
 
-输入: nums = [-2,1,-3,4,-1,2,1,-5,4]
-输出: 6
-解释: 连续子数组 [4,-1,2,1] 的和最大，为 6。
+**范围**　1 ≤ arr.length ≤ 10⁵，-100 ≤ arr[i] ≤ 100。
 
-提示：
+## 解题思路
 
-1 <= arr.length <= 10^5
--100 <= arr[i] <= 100
+只关心以上一个数结尾的最大和。它为负时接上反而更小，从当前数重开，否则继续累加。每步同时更新全局最大值。
 
-注意：本题与主站 53 题相同：https://leetcode-cn.com/problems/maximum-subarray/
+## 交互图解
 
-Related Topics 分治算法 动态规划
-```
+[分步示例](https://github.com/oxygenbytes/notes/blob/main/visualizations/swordoffer/42.json)
 
-## 参考实现
+## 代码实现
+
+### 参考实现
+
+[GitHub ↗](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-42.cpp)
 
 ```cpp
-/*
-* 剑指 Offer 42 连续子数组的最大和
-* 2021-02-18 11:41:19
-* @author oxygenbytes
-*/ 
-#include "leetcode.h" 
-
 class Solution {
 public:
     // sum is the result of [1...k](1 <= k <= n,sum must end with nums[k])
@@ -59,8 +58,14 @@ public:
 
     }
 };
-
-     
 ```
 
-原始代码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-42.cpp) · [C++ (swordoffer)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-42.cpp)
+历史源码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-42.cpp)
+
+## 复杂度分析
+
+**时间**　`O(n)`。
+
+**额外空间**　`O(1)`。
+
+每个数只更新一次以它结尾的最大和与全局最大和。

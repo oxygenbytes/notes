@@ -7,27 +7,38 @@ tags:
   - SwordOffer
   - LeetCode
 draft: false
+visualization: swordoffer/20
 ---
 
 ## 题目
 
-```text
-请实现一个函数用来判断字符串是否表示数值（包括整数和小数）。例如，字符串"+100"、"5e2"、"-123"、"3.1416"、"-1E-16"、"012
-3"都表示数值，但"12e"、"1a3.14"、"1.2.3"、"+-5"及"12e+5.4"都不是。
+[原题 · LCR 138 有效数字 ↗](https://leetcode.cn/problems/biao-shi-shu-zhi-de-zi-fu-chuan-lcof/)
 
-Related Topics 数学
-```
+请实现一个函数，判断字符串是否表示数值，包括整数和小数。小数点两侧至少有一侧要有数字。可以带前导符号，也可以用 e 或 E 接一个带可选符号的整数表示指数。
 
-## 参考实现
+> 输入　`s = "-1.2e+3"`
+>
+> 输出　`true`
+>
+> −1.2 是小数，e 后面的 +3 是带符号的整数，两段都符合要求。
+
+**范围**　有效数字可带正负号和小数点，指数部分必须是整数。首尾允许空格。
+
+## 解题思路
+
+去掉两端的空格，分开检查符号、数字、小数点与指数。小数点只能在指数前出现一次，指数前要有数字，后面必须是带可选符号的整数。
+
+## 交互图解
+
+[分步示例](https://github.com/oxygenbytes/notes/blob/main/visualizations/swordoffer/20.json)
+
+## 代码实现
+
+### 参考实现
+
+[GitHub ↗](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-20.cpp)
 
 ```cpp
-/*
-* 剑指 Offer 20 表示数值的字符串
-* 2021-02-18 11:33:50
-* @author oxygenbytes
-*/ 
-#include "leetcode.h" 
-
 /*
     先去除行首和行尾空格；
     行首如果有一个正负号，直接忽略；
@@ -76,8 +87,14 @@ public:
         return true;
     }
 };
-
-     
 ```
 
-原始代码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-20.cpp) · [C++ (swordoffer)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-20.cpp)
+历史源码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-20.cpp)
+
+## 复杂度分析
+
+**时间**　`O(n)`。
+
+**额外空间**　`O(n)`。
+
+去空格、处理符号和扫描数字都是线性操作。这里 substr 会另存一份字符串。

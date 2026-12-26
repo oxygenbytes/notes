@@ -1,0 +1,101 @@
+{
+  "title": "中序遍历",
+  "example": "第 2 大",
+  "kind": "tree",
+  "simulation": {
+    "type": "algorithm",
+    "group": "trees",
+    "algorithm": "kthTree",
+    "fields": [
+      "root",
+      "k"
+    ],
+    "variants": [
+      [
+        [
+          5,
+          3,
+          6,
+          2,
+          4
+        ],
+        2
+      ],
+      [
+        [
+          5,
+          3,
+          6,
+          2,
+          4
+        ],
+        4
+      ]
+    ],
+    "question": "中序结果里倒数第 k 项是哪一个？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "2"
+          }
+        ],
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "caption": "从左侧最小值 1 开始。",
+      "watch": "中序 [1]"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "依次收集 2、3，得到 [1, 2, 3]。",
+      "watch": "中序 [1, 2, 3]"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "caption": "反转成 [3, 2, 1]，第二大是 2。",
+      "watch": "倒序 [3, 2, 1]"
+    }
+  ]
+}

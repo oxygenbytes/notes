@@ -1,0 +1,103 @@
+{
+  "title": "验证搜索树",
+  "example": "中序严格递增",
+  "kind": "tree",
+  "simulation": {
+    "type": "algorithm",
+    "group": "trees",
+    "algorithm": "isBST",
+    "fields": [
+      "root"
+    ],
+    "variants": [
+      [
+        [
+          5,
+          3,
+          7,
+          null,
+          null,
+          4,
+          8
+        ]
+      ],
+      [
+        [
+          5,
+          3,
+          7,
+          null,
+          null,
+          6,
+          8
+        ]
+      ]
+    ],
+    "question": "节点比父亲小，就满足所有祖先的约束吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "2"
+          }
+        ],
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "caption": "最先读到 1。",
+      "watch": "前值 ← 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "caption": "2 比前一个值 1 大。",
+      "watch": "1 < 2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "3 也更大，整段中序严格递增，验证通过。",
+      "watch": "2 < 3"
+    }
+  ]
+}

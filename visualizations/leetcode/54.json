@@ -1,0 +1,218 @@
+{
+  "title": "螺旋遍历",
+  "example": "顺时针",
+  "kind": "matrix",
+  "simulation": {
+    "type": "algorithm",
+    "group": "matrix",
+    "algorithm": "spiral",
+    "fields": [
+      "grid"
+    ],
+    "variants": [
+      [
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4,
+            5,
+            6
+          ],
+          [
+            7,
+            8,
+            9
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            1,
+            2,
+            3,
+            4
+          ],
+          [
+            5,
+            6,
+            7,
+            8
+          ]
+        ]
+      ]
+    ],
+    "question": "遇到已经走过的格子，下一步往哪拐？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "4"
+          },
+          {
+            "value": "5"
+          },
+          {
+            "value": "6"
+          }
+        ],
+        [
+          {
+            "value": "7"
+          },
+          {
+            "value": "8"
+          },
+          {
+            "value": "9"
+          }
+        ]
+      ],
+      "caption": "先读 1、2、3。",
+      "watch": "右  1 → 2 → 3"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          }
+        ],
+        [
+          {
+            "value": "4"
+          },
+          {
+            "value": "5"
+          },
+          {
+            "value": "6",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "7"
+          },
+          {
+            "value": "8"
+          },
+          {
+            "value": "9",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "转向下读 6、9。",
+      "watch": "下  6 → 9"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          }
+        ],
+        [
+          {
+            "value": "4",
+            "state": "current"
+          },
+          {
+            "value": "5"
+          },
+          {
+            "value": "6"
+          }
+        ],
+        [
+          {
+            "value": "7",
+            "state": "kept"
+          },
+          {
+            "value": "8",
+            "state": "kept"
+          },
+          {
+            "value": "9"
+          }
+        ]
+      ],
+      "caption": "沿底边读 8、7，再向上读 4。",
+      "watch": "左  8 → 7  ·  上  4"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          }
+        ],
+        [
+          {
+            "value": "4"
+          },
+          {
+            "value": "5",
+            "state": "current"
+          },
+          {
+            "value": "6"
+          }
+        ],
+        [
+          {
+            "value": "7"
+          },
+          {
+            "value": "8"
+          },
+          {
+            "value": "9"
+          }
+        ]
+      ],
+      "caption": "向右进入中心，最后读 5。",
+      "watch": "右  5  ·  已访问 9 格"
+    }
+  ]
+}

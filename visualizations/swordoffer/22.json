@@ -1,0 +1,107 @@
+{
+  "title": "固定间距",
+  "example": "k = 2",
+  "kind": "list",
+  "simulation": {
+    "type": "algorithm",
+    "group": "lists",
+    "algorithm": "kthLast",
+    "fields": [
+      "head",
+      "k"
+    ],
+    "variants": [
+      [
+        [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        2
+      ],
+      [
+        [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        5
+      ]
+    ],
+    "question": "快指针先走完 k 步，慢指针停在哪里？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          },
+          {
+            "value": "4"
+          }
+        ]
+      ],
+      "caption": "前指针先到 3。",
+      "watch": "pre = 3  ·  cur = 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "4",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "两根指针同时走一步。",
+      "watch": "pre = 4  ·  cur = 2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          },
+          {
+            "value": "4"
+          },
+          {
+            "value": "∅"
+          }
+        ]
+      ],
+      "caption": "前指针到空，后指针指向倒数第二个节点 3。",
+      "watch": "pre = ∅  ·  cur = 3"
+    }
+  ]
+}

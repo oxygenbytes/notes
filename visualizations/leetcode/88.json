@@ -1,0 +1,112 @@
+{
+  "title": "从后合并",
+  "example": "第二组为 2、4",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "arrays",
+    "algorithm": "mergeEnd",
+    "fields": [
+      "nums1",
+      "nums2"
+    ],
+    "variants": [
+      [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          2,
+          5,
+          6
+        ]
+      ],
+      [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          2,
+          4
+        ]
+      ]
+    ],
+    "question": "从尾部写，左边未读的数会被盖住吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·",
+            "state": "target"
+          }
+        ]
+      ],
+      "caption": "3 和 4 比较，先把 4 放在末尾。",
+      "watch": "i = 1  ·  j = 1  ·  k = 3"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          },
+          {
+            "value": "·",
+            "state": "target"
+          },
+          {
+            "value": "4",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "再把 3 移到下标 2。",
+      "watch": "i = 1  ·  j = 0  ·  k = 2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          },
+          {
+            "value": "4",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "剩下的 2 填到下标 1，合并完成。",
+      "watch": "i = 0  ·  j = 0  ·  k = 1"
+    }
+  ]
+}

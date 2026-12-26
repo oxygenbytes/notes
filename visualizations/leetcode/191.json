@@ -1,0 +1,92 @@
+{
+  "title": "从高位到低位",
+  "example": "11",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "numbers",
+    "algorithm": "ones",
+    "fields": [
+      "n"
+    ],
+    "variants": [
+      [
+        11
+      ],
+      [
+        8
+      ]
+    ],
+    "question": "改变低位后，哪些位还对计数有贡献？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "1"
+          }
+        ]
+      ],
+      "caption": "省略前导零，最高有效位贡献 1。",
+      "watch": "1011  ·  计数 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "0",
+            "state": "unused"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "1"
+          }
+        ]
+      ],
+      "caption": "跳过 0，遇到下一个 1，累计 2。",
+      "watch": "0011  ·  计数 2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "0",
+            "state": "unused"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "最低位也是 1，共 3 个。",
+      "watch": "0001  ·  计数 3"
+    }
+  ]
+}

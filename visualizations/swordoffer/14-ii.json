@@ -1,0 +1,83 @@
+{
+  "title": "贪心与快速幂",
+  "example": "长度 10",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "numbers",
+    "algorithm": "modRope",
+    "fields": [
+      "n"
+    ],
+    "variants": [
+      [
+        10
+      ],
+      [
+        11
+      ]
+    ],
+    "question": "余 1 时，怎么避免单独留一段 1？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "3",
+            "state": "current"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "1"
+          }
+        ]
+      ],
+      "caption": "全取 3 会剩一个 1。",
+      "watch": "10 = 3 × 3 + 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "3"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "最后一组换成 2 × 2，比 3 × 1 大。",
+      "watch": "3 + 1 → 2 + 2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "3²",
+            "state": "kept"
+          },
+          {
+            "value": "2²",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "乘积 9 × 4 = 36，取模后仍为 36。",
+      "watch": "3² × 2² = 36"
+    }
+  ]
+}

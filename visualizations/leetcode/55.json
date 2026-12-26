@@ -1,0 +1,55 @@
+{
+  "title": "最远可达下标",
+  "example": "终点在下标 4",
+  "kind": "array",
+  "simulation": {
+    "type": "track",
+    "algorithm": "jumps",
+    "field": "nums",
+    "preset": "临界情况",
+    "min": 0,
+    "max": 100000,
+    "capacity": 12,
+    "lines": ["i > maxReach", "maxReach = max(i + nums[i], maxReach)", "maxReach >= n - 1"],
+    "pivot": 2,
+    "alternate": 1,
+    "examples": [[2, 3, 1, 1, 4], [3, 2, 1, 0, 4]]
+  },
+  "steps": [
+    {
+      "rows": [[
+        {"value": "2", "state": "current"},
+        {"value": "0", "state": "kept"},
+        {"value": "2", "state": "kept"},
+        {"value": "0"},
+        {"value": "4"}
+      ]],
+      "arrow": [0, 2],
+      "caption": "从起点可以跳 1 格，也可以跳 2 格。下标 1 和 2 都能到。",
+      "watch": "i = 0    maxReach = max(0, 0 + 2) = 2"
+    },
+    {
+      "rows": [[
+        {"value": "2", "state": "kept"},
+        {"value": "0", "state": "current"},
+        {"value": "2", "state": "kept"},
+        {"value": "0"},
+        {"value": "4"}
+      ]],
+      "caption": "从这里跳不出去，但从起点就能到下标 2，边界不用退回来。",
+      "watch": "i = 1    maxReach = max(2, 1 + 0) = 2"
+    },
+    {
+      "rows": [[
+        {"value": "2", "state": "kept"},
+        {"value": "0", "state": "kept"},
+        {"value": "2", "state": "current"},
+        {"value": "0", "state": "kept"},
+        {"value": "4", "state": "kept"}
+      ]],
+      "arrow": [2, 4],
+      "caption": "下标 2 刚好在边界上。从这儿再跳 2 格就到终点了。",
+      "watch": "i = 2    maxReach = max(2, 2 + 2) = 4"
+    }
+  ]
+}

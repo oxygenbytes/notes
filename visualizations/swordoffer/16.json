@@ -1,0 +1,84 @@
+{
+  "title": "快速幂",
+  "example": "2⁵",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "numbers",
+    "algorithm": "iterPower",
+    "fields": [
+      "x",
+      "n"
+    ],
+    "variants": [
+      [
+        2,
+        10
+      ],
+      [
+        2,
+        -3
+      ]
+    ],
+    "question": "指数的哪一位决定当前底数要不要乘进去？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "5 的最低位为 1，乘入 2。",
+      "watch": "x = 2  ·  ans = 2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "0",
+            "state": "current"
+          },
+          {
+            "value": "1",
+            "state": "unused"
+          }
+        ]
+      ],
+      "caption": "当前底数为 4，对应位是 0，跳过。",
+      "watch": "x = 4  ·  ans = 2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "0",
+            "state": "unused"
+          },
+          {
+            "value": "1",
+            "state": "unused"
+          }
+        ]
+      ],
+      "caption": "底数平方到 16，乘入后为 32。",
+      "watch": "x = 16  ·  ans = 32"
+    }
+  ]
+}

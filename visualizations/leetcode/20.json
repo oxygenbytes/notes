@@ -1,0 +1,91 @@
+{
+  "title": "括号匹配",
+  "example": "嵌套",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "strings",
+    "algorithm": "valid",
+    "fields": [
+      "s"
+    ],
+    "variants": [
+      [
+        "([])"
+      ],
+      [
+        "([)]"
+      ]
+    ],
+    "question": "左右括号数量相等，栈顶就一定匹配吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "(",
+            "state": "current"
+          },
+          {
+            "value": "["
+          },
+          {
+            "value": "]"
+          },
+          {
+            "value": ")"
+          }
+        ]
+      ],
+      "caption": "左括号入栈。",
+      "watch": "栈底 → 栈顶  ("
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "("
+          },
+          {
+            "value": "[",
+            "state": "current"
+          },
+          {
+            "value": "]",
+            "state": "current"
+          },
+          {
+            "value": ")"
+          }
+        ]
+      ],
+      "caption": "方括号相配，弹出栈顶。",
+      "watch": "([  →  ("
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "(",
+            "state": "kept"
+          },
+          {
+            "value": "[",
+            "state": "kept"
+          },
+          {
+            "value": "]",
+            "state": "kept"
+          },
+          {
+            "value": ")",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "最后一对圆括号也匹配，栈为空。",
+      "watch": "栈空  ·  匹配成功"
+    }
+  ]
+}

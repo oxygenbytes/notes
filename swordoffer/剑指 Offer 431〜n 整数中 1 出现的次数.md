@@ -7,43 +7,45 @@ tags:
   - SwordOffer
   - LeetCode
 draft: false
+visualization: swordoffer/43
 ---
 
 ## 题目
 
-```text
-输入一个整数 n ，求1～n这n个整数的十进制表示中1出现的次数。
+[原题 · LCR 162 数字 1 的个数 ↗](https://leetcode.cn/problems/1nzheng-shu-zhong-1chu-xian-de-ci-shu-lcof/)
 
-例如，输入12，1～12这些整数中包含1 的数字有1、10、11和12，1一共出现了5次。
+输入一个整数 n，求1～n这n个整数的十进制表示中1出现的次数。
 
-示例 1：
+> 输入　`n = 13`
+>
+> 输出　`6`
+>
+> 1、10、11、12、13 中有数字 1，其中 11 贡献两次。
 
-输入：n = 12
-输出：5
+**范围**　1 ≤ n < 2³¹。
 
-示例 2：
+<details>
+<summary>其他示例</summary>
 
-输入：n = 13
-输出：6
+- `n = 12` → `5`
 
-限制：
+</details>
 
-1 <= n < 2^31
+## 解题思路
 
-注意：本题与主站 233 题相同：https://leetcode-cn.com/problems/number-of-digit-one/
-Related Topics 数学
-```
+固定一个十进制位，把数字拆成高位、当前位和低位。高位决定完整轮数，当前位为 1 时还要加上低位值加一，大于 1 时再加一整段。
 
-## 参考实现
+## 交互图解
+
+[分步示例](https://github.com/oxygenbytes/notes/blob/main/visualizations/swordoffer/43.json)
+
+## 代码实现
+
+### 参考实现
+
+[GitHub ↗](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-43.cpp)
 
 ```cpp
-/*
-* 剑指 Offer 43 1～n 整数中 1 出现的次数
-* 2021-02-18 11:41:34
-* @author oxygenbytes
-*/ 
-#include "leetcode.h" 
-
 class Solution {
 public:
     int countDigitOne(int n) {
@@ -66,8 +68,14 @@ public:
         return ans;
     }
 };
-
-     
 ```
 
-原始代码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-43.cpp) · [C++ (swordoffer)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-43.cpp)
+历史源码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-43.cpp)
+
+## 复杂度分析
+
+**时间**　`O(d²)`。
+
+**额外空间**　`O(d)`。
+
+d 是 n 的十进制位数。代码逐位枚举，每次重新拼出高位和低位。数组需要存 d 位数字。

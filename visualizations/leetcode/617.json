@@ -1,0 +1,112 @@
+{
+  "title": "合并二叉树",
+  "example": "对应节点相加",
+  "kind": "tree",
+  "simulation": {
+    "type": "algorithm",
+    "group": "trees",
+    "algorithm": "mergeTrees",
+    "fields": [
+      "root",
+      "other"
+    ],
+    "variants": [
+      [
+        [
+          1,
+          3,
+          2,
+          5
+        ],
+        [
+          2,
+          1,
+          3,
+          null,
+          4,
+          null,
+          7
+        ]
+      ],
+      [
+        [
+          1,
+          3,
+          2,
+          5
+        ],
+        [
+          2,
+          1,
+          3,
+          6,
+          4,
+          null,
+          7
+        ]
+      ]
+    ],
+    "question": "只有一边有节点时，另一边贡献多少？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "caption": "第一棵树的根是 1。",
+      "watch": "第一棵 [1, 2, 3]"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "4",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "5"
+          }
+        ]
+      ],
+      "caption": "第二棵的根是 4，只有左孩子 5。",
+      "watch": "第二棵 [4, 5, ∅]"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "5",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "7",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "根相加得 5，左侧得 7，右侧保留 3。",
+      "watch": "1 + 4  ·  2 + 5  ·  3"
+    }
+  ]
+}

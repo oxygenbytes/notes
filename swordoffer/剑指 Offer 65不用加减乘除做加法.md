@@ -7,34 +7,45 @@ tags:
   - SwordOffer
   - LeetCode
 draft: false
+visualization: swordoffer/65
 ---
 
 ## 题目
 
-```text
+[原题 · LCR 190 加密运算 ↗](https://leetcode.cn/problems/bu-yong-jia-jian-cheng-chu-zuo-jia-fa-lcof/)
+
 写一个函数，求两个整数之和，要求在函数体内不得使用 “+”、“-”、“*”、“/” 四则运算符号。
 
-示例:
+> 输入　`a = 7，b = 1`
+>
+> 输出　`8`
+>
+> 7 和 1 在最低位相加产生进位，进位一路左移，最后得到 8。
 
-输入: a = 1, b = 1
-输出: 2
+**范围**　a, b 均可能是负数或 0，结果不会溢出 32 位整数。
 
-提示：
+<details>
+<summary>其他示例</summary>
 
-a, b 均可能是负数或 0
-结果不会溢出 32 位整数
-```
+- `a = 1, b = 1` → `2`
 
-## 参考实现
+</details>
+
+## 解题思路
+
+异或得到不带进位的和，按位与再左移得到进位。把这两个数继续相加，直到进位为零。
+
+## 交互图解
+
+[分步示例](https://github.com/oxygenbytes/notes/blob/main/visualizations/swordoffer/65.json)
+
+## 代码实现
+
+### 参考实现
+
+[GitHub ↗](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-65.cpp)
 
 ```cpp
-/*
-* 剑指 Offer 65 不用加减乘除做加法
-* 2021-02-18 11:48:18
-* @author oxygenbytes
-*/ 
-#include "leetcode.h" 
-
 class Solution {
 public:
     int add(int a, int b) {
@@ -52,8 +63,14 @@ public:
         return a;
     }
 };
-
-     
 ```
 
-原始代码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-65.cpp) · [C++ (swordoffer)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-65.cpp)
+历史源码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-65.cpp)
+
+## 复杂度分析
+
+**时间**　`O(1)`。
+
+**额外空间**　`O(1)`。
+
+整数宽度固定，进位每轮至少左移一位，至多更新 32 轮。

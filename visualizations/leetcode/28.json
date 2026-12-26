@@ -1,0 +1,205 @@
+{
+  "title": "KMP",
+  "example": "aaab 中寻找 aab",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "strings",
+    "algorithm": "kmp",
+    "fields": [
+      "text",
+      "pattern"
+    ],
+    "variants": [
+      [
+        "abababca",
+        "ababca"
+      ],
+      [
+        "abababca",
+        "abaca"
+      ]
+    ],
+    "question": "失配时文本指针不回退，模式指针退到哪里？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "a",
+            "state": "current"
+          },
+          {
+            "value": "a"
+          },
+          {
+            "value": "b"
+          }
+        ]
+      ],
+      "watch": "next[0] = −1",
+      "caption": "先只看模式。这里存的是相等真前后缀最后一个字符的下标，−1 表示长度 0。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "a",
+            "state": "kept"
+          },
+          {
+            "value": "a",
+            "state": "current"
+          },
+          {
+            "value": "b"
+          }
+        ]
+      ],
+      "watch": "next[1] = 0",
+      "caption": "aa 的最长相等真前后缀是 a，长度 1，所以记下标 0。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "a"
+          },
+          {
+            "value": "a"
+          },
+          {
+            "value": "b",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "next = [−1, 0, −1]",
+      "caption": "aab 没有非空的相等真前后缀。现在开始扫描文本。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "a",
+            "state": "kept"
+          },
+          {
+            "value": "a",
+            "state": "kept"
+          },
+          {
+            "value": "a",
+            "state": "current"
+          },
+          {
+            "value": "b"
+          }
+        ],
+        [
+          {
+            "value": "a",
+            "state": "kept"
+          },
+          {
+            "value": "a",
+            "state": "kept"
+          },
+          {
+            "value": "b",
+            "state": "current"
+          },
+          {
+            "value": "",
+            "state": "blank"
+          }
+        ]
+      ],
+      "watch": "i = 2  ·  j = 1",
+      "caption": "下标从 0 开始。前两个 a 已匹配，第三个字符是 a，和模式的 b 不同。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "a",
+            "state": "unused"
+          },
+          {
+            "value": "a",
+            "state": "kept"
+          },
+          {
+            "value": "a",
+            "state": "current"
+          },
+          {
+            "value": "b"
+          }
+        ],
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "a",
+            "state": "kept"
+          },
+          {
+            "value": "a",
+            "state": "current"
+          },
+          {
+            "value": "b"
+          }
+        ]
+      ],
+      "watch": "j ← next[1] = 0",
+      "caption": "保留上一次匹配留下的最后一个 a。文本指针不动，只把模式向右移一格。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "a",
+            "state": "unused"
+          },
+          {
+            "value": "a",
+            "state": "kept"
+          },
+          {
+            "value": "a",
+            "state": "kept"
+          },
+          {
+            "value": "b",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "a",
+            "state": "kept"
+          },
+          {
+            "value": "a",
+            "state": "kept"
+          },
+          {
+            "value": "b",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "i = 3  ·  j = 2",
+      "caption": "同一个文本字符重新比较后匹配成功，再读 b，整个模式匹配完成。起点是 3 − 3 + 1 = 1。"
+    }
+  ]
+}

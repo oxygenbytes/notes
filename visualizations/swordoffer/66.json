@@ -1,0 +1,110 @@
+{
+  "title": "前后缀乘积",
+  "example": "输入 2、3、4",
+  "kind": "array",
+  "simulation": {
+    "type": "algorithm",
+    "group": "structures",
+    "algorithm": "except",
+    "fields": [
+      "nums"
+    ],
+    "variants": [
+      [
+        [
+          1,
+          2,
+          0,
+          4
+        ]
+      ],
+      [
+        [
+          1,
+          0,
+          0,
+          4
+        ]
+      ]
+    ],
+    "question": "一个零改成两个零，哪一项还能得到非零乘积？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "1"
+          }
+        ]
+      ],
+      "caption": "第一项左侧为空，乘积为 1。",
+      "watch": "左积 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "6",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "从左往右，写下每个位置左边的乘积。",
+      "watch": "左积 [1, 2, 6]"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "8",
+            "state": "current"
+          },
+          {
+            "value": "6",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "从右往左，第二项乘上右边的 4，变成 8。",
+      "watch": "右积 1 → 4"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "12",
+            "state": "kept"
+          },
+          {
+            "value": "8",
+            "state": "kept"
+          },
+          {
+            "value": "6",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "第一项再乘 3 × 4，结果为 [12, 8, 6]。",
+      "watch": "右积 4 → 12"
+    }
+  ]
+}

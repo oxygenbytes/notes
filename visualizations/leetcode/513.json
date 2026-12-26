@@ -1,0 +1,148 @@
+{
+  "title": "层序遍历",
+  "example": "每层第一个值",
+  "kind": "tree",
+  "simulation": {
+    "type": "algorithm",
+    "group": "trees",
+    "algorithm": "bottom",
+    "fields": [
+      "root"
+    ],
+    "variants": [
+      [
+        [
+          1,
+          2,
+          3,
+          4,
+          null,
+          5,
+          6
+        ]
+      ],
+      [
+        [
+          1,
+          2,
+          3,
+          null,
+          null,
+          5,
+          6
+        ]
+      ]
+    ],
+    "question": "最后一行第一个入队的是谁？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          }
+        ],
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "4"
+          },
+          {
+            "value": "5"
+          }
+        ]
+      ],
+      "caption": "第一层暂记 1。",
+      "watch": "本层 [1]"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "3"
+          }
+        ],
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "4"
+          },
+          {
+            "value": "5"
+          }
+        ]
+      ],
+      "caption": "第二层先出队的是 2。",
+      "watch": "本层 [2, 3]"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          }
+        ],
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          }
+        ],
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "4",
+            "state": "kept"
+          },
+          {
+            "value": "5"
+          }
+        ]
+      ],
+      "caption": "最后一层第一个节点是 4，即使它属于根的右子树。",
+      "watch": "本层 [4, 5]"
+    }
+  ]
+}

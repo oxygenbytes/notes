@@ -1,0 +1,96 @@
+{
+  "title": "回溯",
+  "example": "目标 3",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "backtrack",
+    "algorithm": "onceSum",
+    "fields": [
+      "candidates",
+      "target"
+    ],
+    "variants": [
+      [
+        [
+          1,
+          1,
+          2,
+          5,
+          6
+        ],
+        7
+      ],
+      [
+        [
+          1,
+          1,
+          2,
+          5,
+          6
+        ],
+        8
+      ]
+    ],
+    "question": "相同的两个 1 可以同时入选，为什么同层却要跳过？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          }
+        ]
+      ],
+      "caption": "排序后先选第一个 1，还差 2。",
+      "watch": "起点下标 0  ·  余 2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "2"
+          }
+        ]
+      ],
+      "caption": "两个 1 还差 1，后面的 2 太大，回退。",
+      "watch": "1 + 1 + 2 > 3"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "unused"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "选 2 刚好凑齐。同层跳过第二个 1，只有 [1, 2]。",
+      "watch": "1 + 2 = 3"
+    }
+  ]
+}

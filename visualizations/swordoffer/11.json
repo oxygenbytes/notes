@@ -1,0 +1,113 @@
+{
+  "title": "旋转数组",
+  "example": "与首项比较",
+  "kind": "array",
+  "simulation": {
+    "type": "algorithm",
+    "group": "search",
+    "algorithm": "minimumDup",
+    "fields": [
+      "nums"
+    ],
+    "variants": [
+      [
+        [
+          2,
+          2,
+          2,
+          0,
+          1
+        ]
+      ],
+      [
+        [
+          2,
+          0,
+          2,
+          2,
+          2
+        ]
+      ]
+    ],
+    "question": "中点等于右端，为什么不能排除整段？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "3",
+            "state": "current"
+          },
+          {
+            "value": "4"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3",
+            "state": "unused"
+          }
+        ]
+      ],
+      "caption": "去掉末尾重复的 3。",
+      "watch": "k = 4 → 3"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "3"
+          },
+          {
+            "value": "4",
+            "state": "current"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3",
+            "state": "unused"
+          }
+        ]
+      ],
+      "caption": "4 不小于首项，向右缩小范围。",
+      "watch": "[0, 3] → [2, 3]"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "3",
+            "state": "unused"
+          },
+          {
+            "value": "4",
+            "state": "unused"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3",
+            "state": "unused"
+          }
+        ]
+      ],
+      "caption": "第一个比 3 小的数是 1。",
+      "watch": "[2, 3] → [2, 2]"
+    }
+  ]
+}

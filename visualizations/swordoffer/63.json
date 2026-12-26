@@ -1,0 +1,125 @@
+{
+  "title": "一次交易",
+  "example": "股价",
+  "kind": "array",
+  "simulation": {
+    "type": "algorithm",
+    "group": "dp",
+    "algorithm": "stock",
+    "fields": [
+      "prices"
+    ],
+    "variants": [
+      [
+        [
+          7,
+          1,
+          5,
+          3,
+          6,
+          4
+        ]
+      ],
+      [
+        [
+          7,
+          5,
+          4,
+          3,
+          2,
+          1
+        ]
+      ]
+    ],
+    "question": "只能买卖一次，最低价出现在最后怎么办？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "7",
+            "state": "current"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "5"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "caption": "先记下最低价 7。",
+      "watch": "最低 7  ·  利润 0"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "7"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "5"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "caption": "今天更便宜，把买入价降到 1。",
+      "watch": "最低 1  ·  利润 0"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "7"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "5",
+            "state": "current"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "caption": "今天卖出能赚 5 − 1 = 4。",
+      "watch": "最低 1  ·  利润 4"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "7"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "5",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "只能赚 2，保留最大利润 4。",
+      "watch": "最低 1  ·  利润 4"
+    }
+  ]
+}

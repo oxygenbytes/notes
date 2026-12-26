@@ -1,0 +1,115 @@
+{
+  "title": "非零前移",
+  "example": "保持顺序",
+  "kind": "array",
+  "simulation": {
+    "type": "algorithm",
+    "group": "arrays",
+    "algorithm": "zeroes",
+    "fields": [
+      "nums"
+    ],
+    "variants": [
+      [
+        [
+          0,
+          1,
+          0,
+          3,
+          12
+        ]
+      ],
+      [
+        [
+          1,
+          0,
+          0,
+          3,
+          12
+        ]
+      ]
+    ],
+    "question": "非零元素之间的相对顺序会变吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "0",
+            "state": "target",
+            "below": "写"
+          },
+          {
+            "value": "1",
+            "state": "current",
+            "above": "读"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "2"
+          }
+        ]
+      ],
+      "caption": "第一个非零数是 1，放到开头。",
+      "arrow": [
+        1,
+        0
+      ],
+      "watch": "读 1  ·  写 0"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "0",
+            "state": "target",
+            "below": "写"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "2",
+            "state": "current",
+            "above": "读"
+          }
+        ]
+      ],
+      "caption": "下一个非零数是 2，放到下标 1。",
+      "arrow": [
+        3,
+        1
+      ],
+      "watch": "读 3  ·  写 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          }
+        ]
+      ],
+      "caption": "非零数保持顺序，零都留在后面。",
+      "watch": "有效前缀长度 2"
+    }
+  ]
+}

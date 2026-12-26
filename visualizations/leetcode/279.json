@@ -1,0 +1,118 @@
+{
+  "title": "广度优先",
+  "example": "n = 5  ·  从队头向右读",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "dp",
+    "algorithm": "squareBfs",
+    "fields": [
+      "n"
+    ],
+    "variants": [
+      [
+        12
+      ],
+      [
+        13
+      ]
+    ],
+    "question": "第一次到达目标时走了几层？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "0",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "dist[0] = 0",
+      "caption": "先把 0 放进队列。每次只能加一个平方数，边的代价都是 1。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "4",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "展开 0  ·  距离 1",
+      "caption": "从 0 可以加 1 或 4。9 已越过目标，停止枚举。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "4"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "5",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "展开 1  ·  dist[5] = 2",
+      "caption": "1 的两个后继是 2 和 5，都记为距离 2。队列里的 4 还要先处理。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "5",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "展开 4  ·  仍是 2 步",
+      "caption": "4 加 1 又得到 5，距离没有变小，不重复入队。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "5",
+            "state": "current"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          }
+        ]
+      ],
+      "watch": "展开 2  ·  dist[3] = 3",
+      "caption": "从 2 加 1 得到 3，放在 5 后面。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "5",
+            "state": "kept"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "watch": "取出 5  ·  返回 2",
+      "caption": "队头正是目标。代码在出队时返回距离，所有更短的走法都已检查完。"
+    }
+  ]
+}

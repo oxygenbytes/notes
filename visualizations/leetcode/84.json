@@ -1,0 +1,144 @@
+{
+  "title": "单调栈",
+  "example": "虚线框为本轮结算范围",
+  "kind": "bars",
+  "simulation": {
+    "type": "algorithm",
+    "group": "matrix",
+    "algorithm": "histogram",
+    "fields": [
+      "heights"
+    ],
+    "variants": [
+      [
+        [
+          2,
+          1,
+          5,
+          6,
+          2,
+          3
+        ]
+      ],
+      [
+        [
+          2,
+          1,
+          5,
+          6,
+          5,
+          3
+        ]
+      ]
+    ],
+    "question": "哪一根矮柱确定了矩形的右边界？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          }
+        ]
+      ],
+      "watch": "下标栈 [0]",
+      "caption": "先存第一根柱子的下标。还不知道右边能延伸多远。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "2"
+          }
+        ]
+      ],
+      "watch": "弹出 0  ·  2 × 1 = 2",
+      "caption": "第二根只有 1 高，挡住了高度 2 的延伸。弹栈后左边没有更低的柱子，宽 1。",
+      "region": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "下标栈 [1, 2]",
+      "caption": "1、2 可以按顺序入栈。末尾补一个虚拟高度 −1，强制把剩余的柱子都结算一次。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "弹出 2  ·  2 × (3 − 1 − 1) = 2",
+      "caption": "右边界是虚拟柱下标 3，左边界是下标 1。两端都不包含，只覆盖最后一列。",
+      "region": [
+        2,
+        3,
+        2
+      ]
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "2"
+          }
+        ]
+      ],
+      "watch": "弹出 1  ·  1 × 3 = 3",
+      "caption": "栈空，矩形能一直扩到最左侧。这一次高度只有 1，面积却达到最大值 3。",
+      "region": [
+        0,
+        3,
+        1
+      ]
+    }
+  ]
+}

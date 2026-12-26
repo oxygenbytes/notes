@@ -1,0 +1,179 @@
+{
+  "title": "左下角查找",
+  "example": "目标 5",
+  "kind": "matrix",
+  "simulation": {
+    "type": "algorithm",
+    "group": "matrix",
+    "algorithm": "south",
+    "fields": [
+      "grid",
+      "target"
+    ],
+    "variants": [
+      [
+        [
+          [
+            1,
+            4,
+            7
+          ],
+          [
+            2,
+            5,
+            8
+          ],
+          [
+            3,
+            6,
+            9
+          ]
+        ],
+        5
+      ],
+      [
+        [
+          [
+            1,
+            4,
+            7
+          ],
+          [
+            2,
+            5,
+            8
+          ],
+          [
+            3,
+            6,
+            9
+          ]
+        ],
+        10
+      ]
+    ],
+    "question": "左下角太小，哪个方向不必再看？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "4"
+          },
+          {
+            "value": "7"
+          }
+        ],
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "5"
+          },
+          {
+            "value": "8"
+          }
+        ],
+        [
+          {
+            "value": "3",
+            "state": "current"
+          },
+          {
+            "value": "6"
+          },
+          {
+            "value": "9"
+          }
+        ]
+      ],
+      "caption": "3 小于 5，第一列都太小。",
+      "watch": "(2, 0)  ·  排除第 1 列"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "4"
+          },
+          {
+            "value": "7"
+          }
+        ],
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "5"
+          },
+          {
+            "value": "8"
+          }
+        ],
+        [
+          {
+            "value": "3"
+          },
+          {
+            "value": "6",
+            "state": "current"
+          },
+          {
+            "value": "9"
+          }
+        ]
+      ],
+      "caption": "6 大于 5，排除最后一行。",
+      "watch": "(2, 1)  ·  排除第 3 行"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "4"
+          },
+          {
+            "value": "7"
+          }
+        ],
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "5",
+            "state": "kept"
+          },
+          {
+            "value": "8"
+          }
+        ],
+        [
+          {
+            "value": "3"
+          },
+          {
+            "value": "6"
+          },
+          {
+            "value": "9"
+          }
+        ]
+      ],
+      "caption": "上移后找到 5。",
+      "watch": "(1, 1)  ·  命中"
+    }
+  ]
+}

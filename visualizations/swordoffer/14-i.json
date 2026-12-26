@@ -1,0 +1,76 @@
+{
+  "title": "剪绳子",
+  "example": "长度 10",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "numbers",
+    "algorithm": "rope",
+    "fields": [
+      "n"
+    ],
+    "variants": [
+      [
+        10
+      ],
+      [
+        9
+      ]
+    ],
+    "question": "为什么最后剩下长度 4 时不再剪出 3？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "10",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "先剪下一段 3。",
+      "watch": "10 = 3 + 7"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "3",
+            "state": "kept"
+          },
+          {
+            "value": "7",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "还剩 7，再剪下一段 3。",
+      "watch": "7 = 3 + 4"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "3",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "剩下的 4 分成 2 和 2，乘积为 36。",
+      "watch": "3 × 3 × 2 × 2 = 36"
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "title": "递归反转",
+  "example": "1 → 2 → 3",
+  "kind": "list",
+  "simulation": {
+    "type": "algorithm",
+    "group": "lists",
+    "algorithm": "recursiveReverse",
+    "fields": [
+      "head"
+    ],
+    "variants": [
+      [
+        [
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      [
+        [
+          1,
+          2,
+          3
+        ]
+      ]
+    ],
+    "question": "到底后回溯，每次改写哪一条边？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "watch": "reverseList(1)",
+      "caption": "先不动 1 的指针，把后面整段交给递归。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "watch": "reverseList(2)",
+      "caption": "节点 2 也要等后面的链反转完成。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "newHead = 3",
+      "caption": "3 没有后继，直接返回。后续两次回到上层，都把这个新头继续传上去。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "3",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          }
+        ]
+      ],
+      "watch": "3.next = 2  ·  2.next = ∅",
+      "caption": "回到 2。先让 3 指回 2，再清空 2 的旧后继。上排的 1 还没处理，它仍指向 2。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "3",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "2.next = 1  ·  1.next = ∅",
+      "caption": "回到 1，让 2 指向 1，再断开原来的 1 → 2。少了最后一次断开就会成环。"
+    }
+  ]
+}

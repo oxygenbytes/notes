@@ -1,0 +1,128 @@
+{
+  "title": "按身高插入",
+  "example": "数对为身高和 k",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "structures",
+    "algorithm": "queueHeight",
+    "fields": [
+      "people"
+    ],
+    "variants": [
+      [
+        [
+          [
+            7,
+            0
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            5,
+            2
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            7,
+            0
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            5,
+            3
+          ]
+        ]
+      ]
+    ],
+    "question": "同样身高，要求前面多一个人，该插在哪？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "7·0",
+            "state": "current"
+          },
+          {
+            "value": "7·1"
+          },
+          {
+            "value": "5·1"
+          }
+        ]
+      ],
+      "caption": "先按身高降序，同高按 k 升序。",
+      "watch": "身高降序  ·  同高按 k 升序"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "7·0",
+            "state": "kept"
+          },
+          {
+            "value": "7·1",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "两个 7 分别插到下标 0、1。",
+      "watch": "位置 0 → 位置 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "7·0",
+            "state": "kept"
+          },
+          {
+            "value": "5·1",
+            "state": "current"
+          },
+          {
+            "value": "7·1",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "5 插到下标 1，不改变高个子前方的有效人数。",
+      "watch": "下标 1 插入身高 5"
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "title": "最大连续和",
+  "example": "结尾状态",
+  "kind": "array",
+  "simulation": {
+    "type": "algorithm",
+    "group": "dp",
+    "algorithm": "kadane",
+    "fields": [
+      "nums"
+    ],
+    "variants": [
+      [
+        [
+          -2,
+          1,
+          -3,
+          4,
+          -1,
+          2,
+          1,
+          -5,
+          4
+        ]
+      ],
+      [
+        [
+          -2,
+          1,
+          -3,
+          4,
+          -9,
+          2,
+          1,
+          -5,
+          4
+        ]
+      ]
+    ],
+    "question": "之前的和跌到多少，才值得从头开始？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "−2",
+            "state": "current"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "−1"
+          },
+          {
+            "value": "4"
+          }
+        ]
+      ],
+      "caption": "先记录 −2。",
+      "watch": "结尾 −2  ·  历史 −2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "−2",
+            "state": "unused"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          },
+          {
+            "value": "−1"
+          },
+          {
+            "value": "4"
+          }
+        ]
+      ],
+      "caption": "丢掉负前缀，从 3 开始。",
+      "watch": "结尾 3  ·  历史 3"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "−2",
+            "state": "unused"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          },
+          {
+            "value": "−1",
+            "state": "current"
+          },
+          {
+            "value": "4"
+          }
+        ]
+      ],
+      "caption": "当前和降到 2，仍值得保留。",
+      "watch": "结尾 2  ·  历史 3"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "−2",
+            "state": "unused"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          },
+          {
+            "value": "−1",
+            "state": "kept"
+          },
+          {
+            "value": "4",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "加上 4，最大和为 6。",
+      "watch": "结尾 6  ·  历史 6"
+    }
+  ]
+}

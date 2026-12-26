@@ -1,0 +1,84 @@
+{
+  "title": "递归快速幂",
+  "example": "2⁵",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "numbers",
+    "algorithm": "power",
+    "fields": [
+      "x",
+      "n"
+    ],
+    "variants": [
+      [
+        2,
+        10
+      ],
+      [
+        2,
+        -3
+      ]
+    ],
+    "question": "指数是奇数时，平方之后为什么还要乘一次底数？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "5",
+            "state": "current"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "1"
+          }
+        ]
+      ],
+      "caption": "指数每次整除 2，递归到 1，返回 2。",
+      "watch": "pow(2, 5) → pow(2, 2) → pow(2, 1)"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "5"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "指数为 2，平方得到 4。",
+      "watch": "2² = 4"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "5",
+            "state": "current"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "指数为奇数，4 × 4 再乘底数 2，得到 32。",
+      "watch": "4² × 2 = 32"
+    }
+  ]
+}

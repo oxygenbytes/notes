@@ -7,50 +7,40 @@ tags:
   - SwordOffer
   - LeetCode
 draft: false
+visualization: swordoffer/68-i
 ---
 
 ## 题目
 
-```text
-给定一个二叉搜索树, 找到该树中两个指定节点的最近公共祖先。
+[原题 · LCR 193 求二叉搜索树的最近公共祖先 ↗](https://leetcode.cn/problems/er-cha-sou-suo-shu-de-zui-jin-gong-gong-zu-xian-lcof/)
 
-百度百科中最近公共祖先的定义为：“对于有根树 T 的两个结点 p、q，最近公共祖先表示为一个结点 x，满足 x 是 p、q 的祖先且 x 的深度尽可能大（
-一个节点也可以是它自己的祖先）。”
+给定一棵二叉搜索树和其中的两个节点 p、q，找出它们最近的公共祖先。一个节点可以是它自己的祖先。
 
-例如，给定如下二叉搜索树: root = [6,2,8,0,4,7,9,null,null,3,5]
+> 输入　`root = [6, 2, 8, 0, 4, 7, 9]，p = 2，q = 8`
+>
+> 输出　`6`
+>
+> 2 和 8 分别在 6 的两边，左右递归各返回一个目标，最近公共祖先就是 6。
 
-示例 1:
+**范围**　所有节点的值唯一，p 和 q 是树中两个不同的节点。
 
-输入: root = [6,2,8,0,4,7,9,null,null,3,5], p = 2, q = 8
-输出: 6
-解释: 节点 2 和节点 8 的最近公共祖先是 6。
+## 解题思路
 
-示例 2:
+这里用的是普通二叉树也适用的递归写法。遇到目标就把节点返回给上层。如果左、右分支各找到一个目标，当前节点就是最近公共祖先。只有一边找到，就把那一边的结果继续向上传。
 
-输入: root = [6,2,8,0,4,7,9,null,null,3,5], p = 2, q = 4
-输出: 2
-解释: 节点 2 和节点 4 的最近公共祖先是 2, 因为根据定义最近公共祖先节点可以为节点本身。
+这道题还可以利用搜索树的大小关系。如果两个目标都小于根，就只走左边。都大于根，就只走右边。
 
-说明:
+## 交互图解
 
-所有节点的值都是唯一的。
-p、q 为不同节点且均存在于给定的二叉搜索树中。
+[分步示例](https://github.com/oxygenbytes/notes/blob/main/visualizations/swordoffer/68-i.json)
 
-注意：本题与主站 235 题相同：https://leetcode-cn.com/problems/lowest-common-ancestor-of-a
--binary-search-tree/
-Related Topics 树
-```
+## 代码实现
 
-## 参考实现
+### 参考实现
+
+[GitHub ↗](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-68-I.cpp)
 
 ```cpp
-/*
-* 剑指 Offer 68 - I 二叉搜索树的最近公共祖先
-* 2021-02-18 11:49:18
-* @author oxygenbytes
-*/ 
-#include "leetcode.h" 
-
 /**
  * Definition for a binary tree node.
  * struct TreeNode {
@@ -71,8 +61,14 @@ public:
         return l ? l : r;
     }
 };
-
-     
 ```
 
-原始代码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-68-I.cpp) · [C++ (swordoffer)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-68-I.cpp)
+历史源码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-68-I.cpp)
+
+## 复杂度分析
+
+**时间**　`O(n)`。
+
+**额外空间**　`O(h)`。
+
+这里沿两棵子树递归，最坏会访问整棵树，调用栈深度为树高 h。利用搜索树的大小关系只沿一条分支走，时间可以降到 `O(h)`。

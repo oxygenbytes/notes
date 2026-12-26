@@ -1,0 +1,119 @@
+{
+  "title": "前序序列",
+  "example": "用 null 表示空节点",
+  "kind": "tree",
+  "simulation": {
+    "type": "algorithm",
+    "group": "trees",
+    "algorithm": "offerSerial",
+    "fields": [
+      "root"
+    ],
+    "variants": [
+      [
+        [
+          1,
+          2,
+          null,
+          3
+        ]
+      ],
+      [
+        [
+          1,
+          null,
+          2,
+          3
+        ]
+      ]
+    ],
+    "question": "前序值相同，空指针的位置有什么区别？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "caption": "先写根 1。",
+      "watch": "写根"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "caption": "写下 2 和它的两个空孩子。",
+      "watch": "写左子树"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "再写 3 和两个空孩子，得到 1 2 null null 3 null null。",
+      "watch": "写右子树"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "顺序读回，遇到 null 就结束当前分支。",
+      "watch": "读回 3 个节点"
+    }
+  ]
+}

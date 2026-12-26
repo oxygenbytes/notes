@@ -1,0 +1,119 @@
+{
+  "title": "复制链表",
+  "example": "B 随机指向 A",
+  "kind": "list",
+  "simulation": {
+    "type": "algorithm",
+    "group": "lists",
+    "algorithm": "clone",
+    "fields": [
+      "head",
+      "random"
+    ],
+    "variants": [
+      [
+        [
+          7,
+          13,
+          11,
+          10
+        ],
+        [
+          null,
+          0,
+          3,
+          2
+        ]
+      ],
+      [
+        [
+          7,
+          13,
+          11,
+          10
+        ],
+        [
+          2,
+          0,
+          3,
+          null
+        ]
+      ]
+    ],
+    "question": "副本插在原节点后，随机指针如何找到对应副本？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "A",
+            "state": "current"
+          },
+          {
+            "value": "A′"
+          },
+          {
+            "value": "B",
+            "state": "current"
+          },
+          {
+            "value": "B′"
+          }
+        ]
+      ],
+      "caption": "每个节点后插入自己的副本。",
+      "watch": "A → A′  ·  B → B′"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "A"
+          },
+          {
+            "value": "A′",
+            "state": "kept"
+          },
+          {
+            "value": "B"
+          },
+          {
+            "value": "B′",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "B 指向 A，所以 B′ 的随机指针指向 A′。",
+      "watch": "B′.random → A′",
+      "arrow": [
+        3,
+        1
+      ]
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "A"
+          },
+          {
+            "value": "B"
+          }
+        ],
+        [
+          {
+            "value": "A′",
+            "state": "kept"
+          },
+          {
+            "value": "B′",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "分离两条链，原链恢复，副本间保留随机连接。",
+      "watch": "A.next → B  ·  A′.next → B′"
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "title": "边界搜索",
+  "example": "四方向",
+  "kind": "matrix",
+  "simulation": {
+    "type": "algorithm",
+    "group": "matrix",
+    "algorithm": "surrounded",
+    "fields": [
+      "grid"
+    ],
+    "variants": [
+      [
+        [
+          [
+            "X",
+            "X",
+            "X",
+            "X"
+          ],
+          [
+            "X",
+            "O",
+            "O",
+            "X"
+          ],
+          [
+            "X",
+            "X",
+            "O",
+            "X"
+          ],
+          [
+            "X",
+            "O",
+            "X",
+            "X"
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            "X",
+            "X",
+            "X",
+            "X"
+          ],
+          [
+            "X",
+            "O",
+            "O",
+            "X"
+          ],
+          [
+            "X",
+            "X",
+            "O",
+            "X"
+          ],
+          [
+            "X",
+            "O",
+            "O",
+            "X"
+          ]
+        ]
+      ]
+    ],
+    "question": "只在边界开一个口，里面哪些 O 能保留？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "X"
+          },
+          {
+            "value": "O",
+            "state": "current"
+          },
+          {
+            "value": "X"
+          },
+          {
+            "value": "X"
+          }
+        ],
+        [
+          {
+            "value": "X"
+          },
+          {
+            "value": "X"
+          },
+          {
+            "value": "O"
+          },
+          {
+            "value": "X"
+          }
+        ],
+        [
+          {
+            "value": "X"
+          },
+          {
+            "value": "X"
+          },
+          {
+            "value": "X"
+          },
+          {
+            "value": "X"
+          }
+        ]
+      ],
+      "caption": "先从边界上的 O 出发。",
+      "watch": "边界起点 (0, 1)"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "X"
+          },
+          {
+            "value": "O",
+            "state": "kept"
+          },
+          {
+            "value": "X"
+          },
+          {
+            "value": "X"
+          }
+        ],
+        [
+          {
+            "value": "X"
+          },
+          {
+            "value": "X"
+          },
+          {
+            "value": "O",
+            "state": "current"
+          },
+          {
+            "value": "X"
+          }
+        ],
+        [
+          {
+            "value": "X"
+          },
+          {
+            "value": "X"
+          },
+          {
+            "value": "X"
+          },
+          {
+            "value": "X"
+          }
+        ]
+      ],
+      "caption": "对角线不连通，中间的 O 没被标记。",
+      "watch": "内部 (1, 2) 不可达"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "X"
+          },
+          {
+            "value": "O",
+            "state": "kept"
+          },
+          {
+            "value": "X"
+          },
+          {
+            "value": "X"
+          }
+        ],
+        [
+          {
+            "value": "X"
+          },
+          {
+            "value": "X"
+          },
+          {
+            "value": "X",
+            "state": "current"
+          },
+          {
+            "value": "X"
+          }
+        ],
+        [
+          {
+            "value": "X"
+          },
+          {
+            "value": "X"
+          },
+          {
+            "value": "X"
+          },
+          {
+            "value": "X"
+          }
+        ]
+      ],
+      "caption": "保留边界连通块，内部的 O 改成 X。",
+      "watch": "保留 1 格  ·  翻转 1 格"
+    }
+  ]
+}

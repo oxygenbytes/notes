@@ -1,0 +1,124 @@
+{
+  "title": "可达范围",
+  "example": "k = 1",
+  "kind": "matrix",
+  "simulation": {
+    "type": "algorithm",
+    "group": "matrix",
+    "algorithm": "robot",
+    "fields": [
+      "m",
+      "n",
+      "k"
+    ],
+    "variants": [
+      [
+        4,
+        5,
+        3
+      ],
+      [
+        4,
+        5,
+        4
+      ]
+    ],
+    "question": "阈值加一，新增哪些能从原点走到的格子？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "0",
+            "state": "current"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          }
+        ],
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "caption": "每格显示横纵坐标的数位和，从 0 出发。",
+      "watch": "数位和 0"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "0",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "2"
+          }
+        ],
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "caption": "右边和下边的数位和均为 1。",
+      "watch": "数位和 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "0",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "unused"
+          }
+        ],
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "unused"
+          },
+          {
+            "value": "3",
+            "state": "unused"
+          }
+        ]
+      ],
+      "caption": "其余格子都超过限制，能走到 3 格。",
+      "watch": "可达格数 3"
+    }
+  ]
+}

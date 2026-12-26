@@ -1,0 +1,113 @@
+{
+  "title": "顺子",
+  "example": "0 是大小王",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "arrays",
+    "algorithm": "straight",
+    "fields": [
+      "cards"
+    ],
+    "variants": [
+      [
+        [
+          0,
+          0,
+          1,
+          2,
+          5
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          1,
+          2,
+          6
+        ]
+      ]
+    ],
+    "question": "两张王能填满普通牌之间的空位吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "0",
+            "state": "unused"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "5"
+          },
+          {
+            "value": "6"
+          }
+        ]
+      ],
+      "caption": "跳过 0，普通牌没有重复。",
+      "watch": "万能牌 1 张"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "0"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "5"
+          },
+          {
+            "value": "6",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "最大值减最小值为 4。",
+      "watch": "6 − 2 < 5"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          },
+          {
+            "value": "4",
+            "state": "current"
+          },
+          {
+            "value": "5",
+            "state": "kept"
+          },
+          {
+            "value": "6",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "没有重复牌且首尾差小于 5，缺口就能用大小王补齐。这里缺的是 4。",
+      "watch": "缺口 4"
+    }
+  ]
+}

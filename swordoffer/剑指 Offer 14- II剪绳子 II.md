@@ -7,47 +7,45 @@ tags:
   - SwordOffer
   - LeetCode
 draft: false
+visualization: swordoffer/14-ii
 ---
 
 ## 题目
 
-```text
-给你一根长度为 n 的绳子，请把绳子剪成整数长度的 m 段（m、n都是整数，n>1并且m>1），每段绳子的长度记为 k[0],k[1]...k[m - 1]
-。请问 k[0]*k[1]*...*k[m - 1] 可能的最大乘积是多少？例如，当绳子的长度是8时，我们把它剪成长度分别为2、3、3的三段，此时得到的最大乘
-积是18。
+[原题 · LCR 132 砍竹子 II ↗](https://leetcode.cn/problems/jian-sheng-zi-ii-lcof/)
 
-答案需要取模 1e9+7（1000000007），如计算初始结果为：1000000008，请返回 1。
+给你一根长度为 n 的绳子，剪成至少两段，每段长度都是正整数。先求出最大的长度乘积，再把结果对 1000000007 取余。
 
-示例 1：
+> 输入　`n = 10`
+>
+> 输出　`36`
+>
+> 先取两段 3，剩下 4 拆成两个 2，得到 3 × 3 × 2 × 2。
 
-输入: 2
-输出: 1
-解释: 2 = 1 + 1, 1 × 1 = 1
+**范围**　2 ≤ n ≤ 1000。
 
-示例 2:
+<details>
+<summary>其他示例</summary>
 
-输入: 10
-输出: 36
-解释: 10 = 3 + 3 + 4, 3 × 3 × 4 = 36
+- `2` → `1`
 
-提示：
+</details>
 
-2 <= n <= 1000
+## 解题思路
 
-注意：本题与主站 343 题相同：https://leetcode-cn.com/problems/integer-break/
-Related Topics 数学 动态规划
-```
+优先分成长度 3 的段。余 1 时把一个 3 和 1 换成两个 2，余 2 时单独保留。确定段数后，用快速幂求乘积并取模。
 
-## 参考实现
+## 交互图解
+
+[分步示例](https://github.com/oxygenbytes/notes/blob/main/visualizations/swordoffer/14-ii.json)
+
+## 代码实现
+
+### 参考实现
+
+[GitHub ↗](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-14-II.cpp)
 
 ```cpp
-/*
-* 剑指 Offer 14- II 剪绳子 II
-* 2021-02-18 11:31:50
-* @author oxygenbytes
-*/ 
-#include "leetcode.h" 
-
 class Solution {
 public:
     int cuttingRope(int length) {
@@ -79,8 +77,14 @@ public:
         return result;
     }
 };
-
-     
 ```
 
-原始代码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-14-II.cpp) · [C++ (swordoffer)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-14-II.cpp)
+历史源码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-14-II.cpp)
+
+## 复杂度分析
+
+**时间**　`O(n)`。
+
+**额外空间**　`O(1)`。
+
+循环每轮减去 3，乘完就取模，不需要存每一段的长度。

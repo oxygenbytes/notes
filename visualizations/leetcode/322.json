@@ -1,0 +1,133 @@
+{
+  "title": "最少硬币",
+  "example": "面额 1、3，目标 4",
+  "kind": "array",
+  "simulation": {
+    "type": "algorithm",
+    "group": "dp",
+    "algorithm": "coins",
+    "fields": [
+      "coins",
+      "amount"
+    ],
+    "variants": [
+      [
+        [
+          1,
+          2,
+          5
+        ],
+        11
+      ],
+      [
+        [
+          2,
+          5
+        ],
+        11
+      ]
+    ],
+    "question": "拿掉面值 1 的硬币，最少枚数会变吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "0",
+            "state": "current"
+          },
+          {
+            "value": "∞"
+          },
+          {
+            "value": "∞"
+          },
+          {
+            "value": "∞"
+          },
+          {
+            "value": "∞"
+          }
+        ]
+      ],
+      "caption": "下标是金额，凑出 0 不需要硬币。",
+      "watch": "dp[0] = 0"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "0"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "∞"
+          },
+          {
+            "value": "∞"
+          }
+        ]
+      ],
+      "caption": "金额 1 和 2 只能用面额 1。",
+      "watch": "dp[2] = dp[1] + 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "0"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "∞"
+          }
+        ]
+      ],
+      "caption": "金额 3 可以直接用一枚。",
+      "watch": "dp[3] = dp[0] + 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "0"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "金额 4 从 1 或 3 再加一枚即可，答案为 2。",
+      "watch": "dp[4] = min(1, 1) + 1"
+    }
+  ]
+}

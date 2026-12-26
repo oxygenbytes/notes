@@ -1,0 +1,106 @@
+{
+  "title": "双指针",
+  "example": "目标 9",
+  "kind": "array",
+  "simulation": {
+    "type": "algorithm",
+    "group": "arrays",
+    "algorithm": "ends",
+    "fields": [
+      "numbers",
+      "target"
+    ],
+    "variants": [
+      [
+        [
+          2,
+          7,
+          11,
+          15
+        ],
+        9
+      ],
+      [
+        [
+          2,
+          7,
+          11,
+          15
+        ],
+        18
+      ]
+    ],
+    "question": "哪边移动才能让和变大？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "7"
+          },
+          {
+            "value": "11"
+          },
+          {
+            "value": "15",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "2 + 15 太大。",
+      "watch": "17 > 9"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "7"
+          },
+          {
+            "value": "11",
+            "state": "current"
+          },
+          {
+            "value": "15",
+            "state": "unused"
+          }
+        ]
+      ],
+      "caption": "2 + 11 仍大于 9。",
+      "watch": "13 > 9"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "7",
+            "state": "kept"
+          },
+          {
+            "value": "11",
+            "state": "unused"
+          },
+          {
+            "value": "15",
+            "state": "unused"
+          }
+        ]
+      ],
+      "caption": "2 + 7 = 9。代码把两个下标各加 1，返回 [1, 2]。",
+      "watch": "9 = 9"
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "title": "双向循环链表",
+  "example": "中序连接 1、2、3",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "trees",
+    "algorithm": "circular",
+    "fields": [
+      "root"
+    ],
+    "variants": [
+      [
+        [
+          4,
+          2,
+          5,
+          1,
+          3
+        ]
+      ],
+      [
+        [
+          4,
+          2,
+          5,
+          null,
+          3
+        ]
+      ]
+    ],
+    "question": "中序前驱接上当前节点后，怎样闭合首尾？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "2"
+          }
+        ],
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "watch": "head = 1  ·  pre = 1",
+      "caption": "先到达最小节点 1。没有前驱，把它记为表头。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "⇄"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "1.right = 2  ·  2.left = 1",
+      "caption": "回到根，把前驱和当前节点双向接起来，再把 pre 移到 2。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "⇄"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "⇄"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "2.right = 3  ·  3.left = 2",
+      "caption": "右子树的 3 也接上。中序遍历结束，pre 停在最大节点。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "3",
+            "state": "current"
+          },
+          {
+            "value": "⇄"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "⇄"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "⇄"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "head.left = 3  ·  3.right = head",
+      "caption": "两端画的是同一个 3。首尾互相指向，沿任一方向走都能回到起点。"
+    }
+  ]
+}

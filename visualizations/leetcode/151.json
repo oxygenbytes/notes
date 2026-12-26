@@ -1,0 +1,71 @@
+{
+  "title": "单词反转",
+  "example": "go home",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "strings",
+    "algorithm": "wordsFirst",
+    "fields": [
+      "s"
+    ],
+    "variants": [
+      [
+        "the  sky is blue"
+      ],
+      [
+        "one two"
+      ]
+    ],
+    "question": "先反转每个单词，再反转整串会怎样？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "og",
+            "state": "current"
+          },
+          {
+            "value": "home"
+          }
+        ]
+      ],
+      "caption": "先反转 go。",
+      "watch": "go → og"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "og",
+            "state": "kept"
+          },
+          {
+            "value": "emoh",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "再反转 home，词间保留一个空格。",
+      "watch": "home → emoh"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "home",
+            "state": "kept"
+          },
+          {
+            "value": "go",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "整串反转，得到 home go。",
+      "watch": "og emoh → home go"
+    }
+  ]
+}

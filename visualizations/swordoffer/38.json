@@ -1,0 +1,82 @@
+{
+  "title": "去重排列",
+  "example": "输入 112",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "backtrack",
+    "algorithm": "permText",
+    "fields": [
+      "s"
+    ],
+    "variants": [
+      [
+        "aba"
+      ],
+      [
+        "abc"
+      ]
+    ],
+    "question": "下标不同但字符相同，拼出的结果会重复吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          }
+        ]
+      ],
+      "caption": "两个 1 来自不同下标，交换它们会重复生成同一个串。",
+      "watch": "3 个下标  ·  2 个不同值"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "固定 1 开头，得到 112 和 121。",
+      "watch": "112、121"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "改选 2 开头，只多出 211，集合去重后共三种。",
+      "watch": "6 个排列 → 3 个不同结果"
+    }
+  ]
+}

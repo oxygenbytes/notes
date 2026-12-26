@@ -1,0 +1,89 @@
+{
+  "title": "首个唯一字符",
+  "example": "abac",
+  "kind": "array",
+  "simulation": {
+    "type": "algorithm",
+    "group": "strings",
+    "algorithm": "firstChar",
+    "fields": [
+      "s"
+    ],
+    "variants": [
+      [
+        "abaccdeff"
+      ],
+      [
+        "abbaccdeff"
+      ]
+    ],
+    "question": "第一个不重复字符取决于出现顺序还是计数顺序？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "a",
+            "state": "current"
+          },
+          {
+            "value": "b"
+          },
+          {
+            "value": "a"
+          },
+          {
+            "value": "c"
+          }
+        ]
+      ],
+      "caption": "全串里 a 出现两次。",
+      "watch": "a×2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "a"
+          },
+          {
+            "value": "b",
+            "state": "current"
+          },
+          {
+            "value": "a"
+          },
+          {
+            "value": "c",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "b 和 c 都只出现一次。",
+      "watch": "b×1  ·  c×1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "a",
+            "state": "unused"
+          },
+          {
+            "value": "b",
+            "state": "kept"
+          },
+          {
+            "value": "a"
+          },
+          {
+            "value": "c"
+          }
+        ]
+      ],
+      "caption": "按原字符串的顺序查计数，先遇到 b，返回 b。哈希表的遍历顺序不能决定谁更早。",
+      "watch": "最早下标 1"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "title": "逐位右移",
+  "example": "11",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "numbers",
+    "algorithm": "onesRight",
+    "fields": [
+      "n"
+    ],
+    "variants": [
+      [
+        11
+      ],
+      [
+        10
+      ]
+    ],
+    "question": "每右移一次，最低位贡献多少？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "最低位为 1，计数为 1。",
+      "watch": "11 → 5  ·  累计 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "右移一次，又加 1。",
+      "watch": "5 → 2  ·  累计 2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "0",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "末位为 0，跳过。",
+      "watch": "2 → 1  ·  累计 2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "最后一个有效位加 1。再右移只有 0，最终计数为 3。",
+      "watch": "1 → 0  ·  累计 3"
+    }
+  ]
+}

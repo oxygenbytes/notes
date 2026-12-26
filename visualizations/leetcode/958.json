@@ -1,0 +1,146 @@
+{
+  "title": "完全性检验",
+  "example": "空位之后",
+  "kind": "tree",
+  "simulation": {
+    "type": "algorithm",
+    "group": "trees",
+    "algorithm": "complete",
+    "fields": [
+      "root"
+    ],
+    "variants": [
+      [
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      [
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          null,
+          7
+        ]
+      ]
+    ],
+    "question": "遇到第一个空位置后，还能看到非空节点吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          }
+        ],
+        [
+          {
+            "value": "4"
+          },
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "6"
+          },
+          {
+            "value": "7"
+          }
+        ]
+      ],
+      "caption": "根的孩子都存在。",
+      "watch": "第 1 层 [1]"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "3"
+          }
+        ],
+        [
+          {
+            "value": "4",
+            "state": "kept"
+          },
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "6"
+          },
+          {
+            "value": "7"
+          }
+        ]
+      ],
+      "caption": "节点 2 的右孩子为空，记下缺口。",
+      "watch": "第 2 层 [2, 3]"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          }
+        ],
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "4"
+          },
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "6",
+            "state": "current"
+          },
+          {
+            "value": "7"
+          }
+        ]
+      ],
+      "caption": "缺口之后出现了 6，不是完全二叉树。",
+      "watch": "第 3 层 [4, ∅, 6, 7]"
+    }
+  ]
+}

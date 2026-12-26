@@ -7,57 +7,38 @@ tags:
   - SwordOffer
   - LeetCode
 draft: false
+visualization: swordoffer/35
 ---
 
 ## 题目
 
-```text
-请实现 copyRandomList 函数，复制一个复杂链表。在复杂链表中，每个节点除了有一个 next 指针指向下一个节点，还有一个 random 指针指
-向链表中的任意节点或者 null。
+[原题 · LCR 154 随机链表的复制 ↗](https://leetcode.cn/problems/fu-za-lian-biao-de-fu-zhi-lcof/)
 
-示例 1：
+请实现复杂链表的深拷贝。每个节点除了 next 之外，还有一个 random 指针，可指向链表中的任意节点或空。新链表不能指回原链表，示例用下标表示随机指针的指向。
 
-输入：head = [[7,null],[13,0],[11,4],[10,2],[1,0]]
-输出：[[7,null],[13,0],[11,4],[10,2],[1,0]]
+> 输入　`head = [7, 13, 11, 10]，random = [null, 0, 3, 2]`
+>
+> 输出　`副本中各节点的 [值, 随机指针下标] 为 [[7, null], [13, 0], [11, 3], [10, 2]]`
+>
+> 原节点 13 的随机指针指向第一个节点 7，副本也要指向新链表里的 7。
 
-示例 2：
+**范围**　链表至多 1000 个节点，random 只能指向链表中的节点或为空。
 
-输入：head = [[1,1],[2,1]]
-输出：[[1,1],[2,1]]
+## 解题思路
 
-示例 3：
+把副本插到原节点后面。原节点随机指向谁，副本就指向那个节点的后继。最后把原链和副本链拆开。
 
-输入：head = [[3,null],[3,0],[3,null]]
-输出：[[3,null],[3,0],[3,null]]
+## 交互图解
 
-示例 4：
+[分步示例](https://github.com/oxygenbytes/notes/blob/main/visualizations/swordoffer/35.json)
 
-输入：head = []
-输出：[]
-解释：给定的链表为空（空指针），因此返回 null。
+## 代码实现
 
-提示：
+### 参考实现
 
--10000 <= Node.val <= 10000
-Node.random 为空（null）或指向链表中的节点。
-节点数目不超过 1000 。
-
-注意：本题与主站 138 题相同：https://leetcode-cn.com/problems/copy-list-with-random-point
-er/
-
-Related Topics 链表
-```
-
-## 参考实现
+[GitHub ↗](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-35.cpp)
 
 ```cpp
-/*
-* 剑指 Offer 35 复杂链表的复制
-* 2021-02-18 11:38:35
-* @author oxygenbytes
-*/ 
-#include "leetcode.h" 
-
 /*
 // Definition for a Node.
 class Node {
@@ -65,7 +46,7 @@ public:
     int val;
     Node* next;
     Node* random;
-    
+
     Node(int _val) {
         val = _val;
         next = NULL;
@@ -112,8 +93,14 @@ public:
         return res;
     }
 };
-
-     
 ```
 
-原始代码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-35.cpp) · [C++ (swordoffer)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-35.cpp)
+历史源码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-35.cpp)
+
+## 复杂度分析
+
+**时间**　`O(n)`。
+
+**额外空间**　`O(1)`。
+
+插入副本、连接随机指针、拆分链表各走一遍，借用原链表保存新旧节点的对应关系。

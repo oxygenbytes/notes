@@ -1,0 +1,101 @@
+{
+  "title": "后序遍历",
+  "example": "左右根",
+  "kind": "tree",
+  "simulation": {
+    "type": "algorithm",
+    "group": "trees",
+    "algorithm": "postorder",
+    "fields": [
+      "root"
+    ],
+    "variants": [
+      [
+        [
+          1,
+          2,
+          3,
+          4,
+          null,
+          5
+        ]
+      ],
+      [
+        [
+          1,
+          2,
+          3,
+          5,
+          null,
+          4
+        ]
+      ]
+    ],
+    "question": "两个孩子都返回后才访问根。"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "caption": "暂缓输出根，先访问 2。",
+      "watch": "输出 [2]"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "右侧访问 3。",
+      "watch": "输出 [2, 3]"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "两边都结束，输出根，结果为 2、3、1。",
+      "watch": "输出 [2, 3, 1]"
+    }
+  ]
+}

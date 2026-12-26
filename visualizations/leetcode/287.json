@@ -1,0 +1,282 @@
+{
+  "title": "寻找环入口",
+  "example": "nums = [1, 3, 4, 2, 2]",
+  "kind": "list",
+  "simulation": {
+    "type": "algorithm",
+    "group": "lists",
+    "algorithm": "duplicateCycle",
+    "fields": [
+      "nums"
+    ],
+    "variants": [
+      [
+        [
+          1,
+          3,
+          4,
+          2,
+          2
+        ]
+      ],
+      [
+        [
+          3,
+          1,
+          3,
+          4,
+          2
+        ]
+      ]
+    ],
+    "question": "把数组值当下一跳，环入口为什么是重复数？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "0"
+          },
+          {
+            "value": "1",
+            "state": "current",
+            "above": "慢"
+          },
+          {
+            "value": "3",
+            "state": "kept",
+            "below": "快"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "4"
+          }
+        ]
+      ],
+      "watch": "慢 = 1  ·  快 = 3",
+      "caption": "把下标当节点，数组值当下一跳。0 指向 1，1 指向 3。弧线表示 4 又指回 2。",
+      "arrow": [
+        4,
+        3
+      ]
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "0"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "3",
+            "state": "current",
+            "above": "慢"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "4",
+            "state": "kept",
+            "below": "快"
+          }
+        ]
+      ],
+      "watch": "慢 = 3  ·  快 = 4",
+      "caption": "慢指针走 1 → 3，快指针走 3 → 2 → 4。",
+      "arrow": [
+        4,
+        3
+      ]
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "0"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "2",
+            "state": "current",
+            "above": "慢"
+          },
+          {
+            "value": "4",
+            "state": "kept",
+            "below": "快"
+          }
+        ]
+      ],
+      "watch": "慢 = 2  ·  快 = 4",
+      "caption": "慢指针进入环。快指针走 4 → 2 → 4，一轮后仍在 4。",
+      "arrow": [
+        4,
+        3
+      ]
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "0"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "4",
+            "state": "current",
+            "above": "慢",
+            "below": "快"
+          }
+        ]
+      ],
+      "watch": "慢 = 4  ·  快 = 4",
+      "caption": "两根指针在 4 相遇。但相遇点不一定就是重复的数。",
+      "arrow": [
+        4,
+        3
+      ]
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "0",
+            "state": "current",
+            "above": "甲"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "4",
+            "state": "kept",
+            "below": "乙"
+          }
+        ]
+      ],
+      "watch": "甲 = 0  ·  乙 = 4",
+      "caption": "一根放回起点 0，另一根留在 4。接下来两根每次都只走一步。",
+      "arrow": [
+        4,
+        3
+      ]
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "0"
+          },
+          {
+            "value": "1",
+            "state": "current",
+            "above": "甲"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "2",
+            "state": "kept",
+            "below": "乙"
+          },
+          {
+            "value": "4"
+          }
+        ]
+      ],
+      "watch": "甲 = 1  ·  乙 = 2",
+      "caption": "从 0 到 1，另一根从 4 到 2。",
+      "arrow": [
+        4,
+        3
+      ]
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "0"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "3",
+            "state": "current",
+            "above": "甲"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "4",
+            "state": "kept",
+            "below": "乙"
+          }
+        ]
+      ],
+      "watch": "甲 = 3  ·  乙 = 4",
+      "caption": "从 1 到 3，另一根从 2 回到 4。",
+      "arrow": [
+        4,
+        3
+      ]
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "0"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "2",
+            "state": "current",
+            "above": "甲",
+            "below": "乙"
+          },
+          {
+            "value": "4"
+          }
+        ]
+      ],
+      "watch": "甲 = 2  ·  乙 = 2",
+      "caption": "同时到达 2。下标 3 和下标 4 都指向 2，所以 2 正是重复值。",
+      "arrow": [
+        4,
+        3
+      ]
+    }
+  ]
+}

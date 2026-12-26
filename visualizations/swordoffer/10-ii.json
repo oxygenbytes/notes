@@ -1,0 +1,111 @@
+{
+  "title": "走台阶",
+  "example": "n = 4",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "dp",
+    "algorithm": "offerStairs",
+    "fields": [
+      "n"
+    ],
+    "variants": [
+      [
+        4
+      ],
+      [
+        5
+      ]
+    ],
+    "question": "多一级台阶，会多出哪一类跳法？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ]
+      ],
+      "caption": "走一级只有一种办法。",
+      "watch": "f(1) = 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ]
+      ],
+      "caption": "走两级可以走两次 1 或一次 2。",
+      "watch": "f(2) = 2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          },
+          {
+            "value": "·"
+          }
+        ]
+      ],
+      "caption": "三级有 1 + 2 = 3 种。",
+      "watch": "f(3) = 1 + 2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          },
+          {
+            "value": "5",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "四级有 2 + 3 = 5 种。",
+      "watch": "f(4) = 2 + 3"
+    }
+  ]
+}

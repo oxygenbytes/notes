@@ -1,0 +1,80 @@
+{
+  "title": "数字翻译",
+  "example": "输入 122",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "dp",
+    "algorithm": "translate",
+    "fields": [
+      "num"
+    ],
+    "variants": [
+      [
+        12258
+      ],
+      [
+        12268
+      ]
+    ],
+    "question": "两位数从 25 变到 26，还能合成一个字母吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "2"
+          }
+        ]
+      ],
+      "caption": "单个 1 只有一种。",
+      "watch": "dp[1] = 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "2"
+          }
+        ]
+      ],
+      "caption": "12 可以合起来，也可以拆开，有两种。",
+      "watch": "dp[2] = 1 + 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "末位单独译有两种，22 合起来又有一种，共 3 种。",
+      "watch": "dp[3] = 2 + 1"
+    }
+  ]
+}

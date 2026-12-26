@@ -1,0 +1,106 @@
+{
+  "title": "大根堆",
+  "example": "k = 2",
+  "kind": "tree",
+  "simulation": {
+    "type": "algorithm",
+    "group": "structures",
+    "algorithm": "heapK",
+    "fields": [
+      "nums",
+      "k"
+    ],
+    "variants": [
+      [
+        [
+          3,
+          2,
+          1,
+          5,
+          6,
+          4
+        ],
+        2
+      ],
+      [
+        [
+          3,
+          2,
+          1,
+          5,
+          6,
+          4
+        ],
+        3
+      ]
+    ],
+    "question": "弹出几次后，堆顶才是第 k 大？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "5",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "3"
+          },
+          {
+            "value": "1"
+          }
+        ],
+        [
+          {
+            "value": "2"
+          }
+        ]
+      ],
+      "caption": "堆顶 5 是第 1 大。",
+      "watch": "堆顶 5  ·  剩 4 项"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "3"
+          },
+          {
+            "value": "1"
+          }
+        ]
+      ],
+      "caption": "移走 5，用末尾的 2 补到根。",
+      "watch": "临时根 2  ·  剩 3 项"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "3",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "1"
+          }
+        ]
+      ],
+      "caption": "下沉后堆顶为 3，即第 2 大。",
+      "watch": "堆顶 3  ·  第 2 大"
+    }
+  ]
+}

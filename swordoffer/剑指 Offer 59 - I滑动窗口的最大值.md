@@ -7,46 +7,38 @@ tags:
   - SwordOffer
   - LeetCode
 draft: false
+visualization: swordoffer/59-i
 ---
 
 ## 题目
 
-```text
+[原题 · LCR 183 望远镜中最高的海拔 ↗](https://leetcode.cn/problems/hua-dong-chuang-kou-de-zui-da-zhi-lcof/)
+
 给定一个数组 nums 和滑动窗口的大小 k，请找出所有滑动窗口里的最大值。
 
-示例:
+> 输入　`nums = [1, 3, -1, -3, 5, 3, 6, 7]，k = 3`
+>
+> 输出　`[3, 3, 5, 5, 6, 7]`
+>
+> 窗口从下标 0 移到 1，3 还在窗口里。滑到下标 2 时，新进来的 5 成了最大值。
 
-输入: nums = [1,3,-1,-3,5,3,6,7], 和 k = 3
-输出: [3,3,5,5,6,7]
-解释:
+**范围**　数组非空时，1 ≤ k ≤ nums.length。
 
- 滑动窗口的位置                最大值
----------------               -----
-[1  3  -1] -3  5  3  6  7       3
-1 [3  -1  -3] 5  3  6  7       3
-1  3 [-1  -3  5] 3  6  7       5
-1  3  -1 [-3  5  3] 6  7       5
-1  3  -1  -3 [5  3  6] 7       6
-1  3  -1  -3  5 [3  6  7]      7
+## 解题思路
 
-提示：
+队列里存下标，队头过期就移走。加入新数前，从队尾删掉比它小的候选。窗口形成后，队头对应的值就是最大值。
 
-你可以假设 k 总是有效的，在输入数组不为空的情况下，1 ≤ k ≤ 输入数组的大小。
+## 交互图解
 
-注意：本题与主站 239 题相同：https://leetcode-cn.com/problems/sliding-window-maximum/
-Related Topics 队列 Sliding Window
-```
+[分步示例](https://github.com/oxygenbytes/notes/blob/main/visualizations/swordoffer/59-i.json)
 
-## 参考实现
+## 代码实现
+
+### 参考实现
+
+[GitHub ↗](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-59-I.cpp)
 
 ```cpp
-/*
-* 剑指 Offer 59 - I 滑动窗口的最大值
-* 2021-02-18 11:46:56
-* @author oxygenbytes
-*/ 
-#include "leetcode.h" 
-
 class Solution {
 public:
     vector<int> maxSlidingWindow(vector<int>& nums, int k) {
@@ -62,8 +54,14 @@ public:
         return res;
     }
 };
-
-     
 ```
 
-原始代码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-59-I.cpp) · [C++ (swordoffer)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-59-I.cpp)
+历史源码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-59-I.cpp)
+
+## 复杂度分析
+
+**时间**　`O(n)`。
+
+**额外空间**　`O(k)`。
+
+每个下标只进出队列各一次，队列里至多保留窗口内的 k 个下标。

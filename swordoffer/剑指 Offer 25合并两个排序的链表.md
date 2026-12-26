@@ -7,36 +7,38 @@ tags:
   - SwordOffer
   - LeetCode
 draft: false
+visualization: swordoffer/25
 ---
 
 ## 题目
 
-```text
+[原题 · LCR 142 训练计划 IV ↗](https://leetcode.cn/problems/he-bing-liang-ge-pai-xu-de-lian-biao-lcof/)
+
 输入两个递增排序的链表，合并这两个链表并使新链表中的节点仍然是递增排序的。
 
-示例1：
+> 输入　`a = [1, 2, 4]，b = [1, 3, 4]`
+>
+> 输出　`[1, 1, 2, 3, 4, 4]`
+>
+> 先取两个 1，接下来依次取 2、3。两个链表末尾的 4 都保留。
 
-输入：1->2->4, 1->3->4
-输出：1->1->2->3->4->4
+**范围**　0 ≤ 链表长度 ≤ 1000。
 
-限制：
+## 解题思路
 
-0 <= 链表长度 <= 1000
+比较两个头节点，把值较小的接到结果末尾，再从对应的链表向后走一步。一条链用完就接上另一条的剩余部分。
 
-注意：本题与主站 21 题相同：https://leetcode-cn.com/problems/merge-two-sorted-lists/
-Related Topics 分治算法
-```
+## 交互图解
 
-## 参考实现
+[分步示例](https://github.com/oxygenbytes/notes/blob/main/visualizations/swordoffer/25.json)
+
+## 代码实现
+
+### 参考实现
+
+[GitHub ↗](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-25.cpp)
 
 ```cpp
-/*
-* 剑指 Offer 25 合并两个排序的链表
-* 2021-02-18 11:34:28
-* @author oxygenbytes
-*/ 
-#include "leetcode.h" 
-
 /**
  * Definition for singly-linked list.
  * struct ListNode {
@@ -70,8 +72,14 @@ public:
         return dummy.next;
     }
 };
-
-     
 ```
 
-原始代码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-25.cpp) · [C++ (swordoffer)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-25.cpp)
+历史源码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-25.cpp)
+
+## 复杂度分析
+
+**时间**　`O(m+n)`。
+
+**额外空间**　`O(1)`。
+
+每个节点最多处理一次，直接串起原来的节点。

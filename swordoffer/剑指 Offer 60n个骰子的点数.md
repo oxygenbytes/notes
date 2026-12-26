@@ -7,41 +7,38 @@ tags:
   - SwordOffer
   - LeetCode
 draft: false
+visualization: swordoffer/60
 ---
 
 ## 题目
 
-```text
-把n个骰子扔在地上，所有骰子朝上一面的点数之和为s。输入n，打印出s的所有可能的值出现的概率。
+[原题 · LCR 185 统计结果概率 ↗](https://leetcode.cn/problems/nge-tou-zi-de-dian-shu-lcof/)
 
-你需要用一个浮点数数组返回答案，其中第 i 个元素代表这 n 个骰子所能掷出的点数集合中第 i 小的那个的概率。
+把 n 个六面骰子掷在地上，求点数和从 n 到 6n 各自出现的概率，按点数和从小到大返回。每颗骰子的六个面等可能，彼此独立。
 
-示例 1:
+> 输入　`n = 2`
+>
+> 输出　`[1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1] / 36`
+>
+> 两颗骰子共有 36 种等可能的结果。点数和从 2 到 12，和为 7 的组合最多，有 6 种。
 
-输入: 1
-输出: [0.16667,0.16667,0.16667,0.16667,0.16667,0.16667]
+**范围**　1 ≤ n ≤ 11。
 
-示例 2:
+## 解题思路
 
-输入: 2
-输出: [0.02778,0.05556,0.08333,0.11111,0.13889,0.16667,0.13889,0.11111,0.08333,0
-.05556,0.02778]
+用投出的骰子个数和总点数作状态，枚举最后一颗的六种结果，把前面骰子凑出剩余点数的方法数相加，最后除以所有等可能结果数。
 
-限制：
+## 交互图解
 
-1 <= n <= 11
-```
+[分步示例](https://github.com/oxygenbytes/notes/blob/main/visualizations/swordoffer/60.json)
 
-## 参考实现
+## 代码实现
+
+### 参考实现
+
+[GitHub ↗](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-60.cpp)
 
 ```cpp
-/*
-* 剑指 Offer 60 n个骰子的点数
-* 2021-02-18 11:47:26
-* @author oxygenbytes
-*/ 
-#include "leetcode.h" 
-
 class Solution {
 public:
     vector<double> dicesProbability(int n) {
@@ -63,8 +60,14 @@ public:
         return ans;
     }
 };
-
-     
 ```
 
-原始代码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-60.cpp) · [C++ (swordoffer)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-60.cpp)
+历史源码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-60.cpp)
+
+## 复杂度分析
+
+**时间**　`O(n²)`。
+
+**额外空间**　`O(n²)`。
+
+第 i 颗骰子最多有 6i 个点数和，每格尝试六个点数。这里保留了所有行。

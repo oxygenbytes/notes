@@ -1,0 +1,118 @@
+{
+  "title": "路径计数",
+  "example": "2 × 3",
+  "kind": "matrix",
+  "simulation": {
+    "type": "algorithm",
+    "group": "dp",
+    "algorithm": "paths",
+    "fields": [
+      "m",
+      "n"
+    ],
+    "variants": [
+      [
+        3,
+        4
+      ],
+      [
+        2,
+        4
+      ]
+    ],
+    "question": "少一行后，到达右下角的走法少了多少？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ]
+      ],
+      "caption": "起点有一种走法。",
+      "watch": "起点 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ]
+      ],
+      "caption": "第一行和第一列只能直走。",
+      "watch": "上边界与左边界均为 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "1"
+          }
+        ],
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "逐格把上方和左方相加，终点有 3 条路径。",
+      "watch": "1 + 2 = 3"
+    }
+  ]
+}

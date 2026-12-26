@@ -1,0 +1,160 @@
+{
+  "title": "二分切分",
+  "example": "A = [1, 3]   B = [2, 4]",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "search",
+    "algorithm": "median",
+    "fields": [
+      "a",
+      "b"
+    ],
+    "variants": [
+      [
+        [
+          1,
+          3
+        ],
+        [
+          2
+        ]
+      ],
+      [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    ],
+    "question": "总长度变成偶数后，要取切口两侧的哪两个数？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "3"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "4"
+          }
+        ]
+      ],
+      "watch": "k = (2 + 2 + 1) ÷ 2 取整 = 2",
+      "caption": "合并后左半需要两个数，先只确定 A 贡献几个，B 的个数就随之确定。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "4"
+          }
+        ]
+      ],
+      "watch": "a = 1  ·  b = 1  ·  3 ≥ 2",
+      "caption": "A 右边的第一个数不小于 B 左边的最后一个。试着让 A 少出一个数，右界缩到 1。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "3"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "4",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "a = 0  ·  b = 2  ·  1 < 4",
+      "caption": "如果左半全部取自 B，右半的 1 就小于左半的 4。A 至少要贡献一项。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "3"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "4"
+          }
+        ]
+      ],
+      "watch": "左半最大值 max(1, 2) = 2",
+      "caption": "搜索收敛在 a = 1。两边交叉比较都满足次序，切分有效。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "4",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "右半最小值 min(3, 4) = 3",
+      "caption": "总长为偶数，取切分两侧的平均数 (2 + 3) ÷ 2 = 2.5。"
+    }
+  ]
+}

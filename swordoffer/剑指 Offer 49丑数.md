@@ -7,38 +7,38 @@ tags:
   - SwordOffer
   - LeetCode
 draft: false
+visualization: swordoffer/49
 ---
 
 ## 题目
 
-```text
+[原题 · LCR 168 丑数 ↗](https://leetcode.cn/problems/chou-shu-lcof/)
+
 我们把只包含质因子 2、3 和 5 的数称作丑数（Ugly Number）。求按从小到大的顺序的第 n 个丑数。
 
-示例:
+> 输入　`n = 10`
+>
+> 输出　`12`
+>
+> 按从小到大的顺序，前十个是 1、2、3、4、5、6、8、9、10、12。
 
-输入: n = 10
-输出: 12
-解释: 1, 2, 3, 4, 5, 6, 8, 9, 10, 12 是前 10 个丑数。
+**范围**　1 ≤ n ≤ 1690，按约定 1 是第一个丑数。
 
-说明:
+## 解题思路
 
-1 是丑数。
-n 不超过1690。
+给 2、3、5 各设一个指针，分别乘上指向的丑数，选最小的作为下一项。所有得到相同最小值的指针都要前进，避免重复。
 
-注意：本题与主站 264 题相同：https://leetcode-cn.com/problems/ugly-number-ii/
-Related Topics 数学
-```
+## 交互图解
 
-## 参考实现
+[分步示例](https://github.com/oxygenbytes/notes/blob/main/visualizations/swordoffer/49.json)
+
+## 代码实现
+
+### 参考实现
+
+[GitHub ↗](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-49.cpp)
 
 ```cpp
-/*
-* 剑指 Offer 49 丑数
-* 2021-02-18 11:43:06
-* @author oxygenbytes
-*/ 
-#include "leetcode.h" 
-
 class Solution {
 public:
     int nthUglyNumber(int n) {
@@ -56,8 +56,14 @@ public:
         return num.back();
     }
 };
-
-     
 ```
 
-原始代码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-49.cpp) · [C++ (swordoffer)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-49.cpp)
+历史源码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-49.cpp)
+
+## 复杂度分析
+
+**时间**　`O(n)`。
+
+**额外空间**　`O(n)`。
+
+每生成一项只比较三个候选值。后面的指针还要回头读取已有的 n 项。

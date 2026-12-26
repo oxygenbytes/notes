@@ -1,0 +1,106 @@
+{
+  "title": "哈希集合",
+  "example": "输入 4、2、1、3",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "structures",
+    "algorithm": "run",
+    "fields": [
+      "nums"
+    ],
+    "variants": [
+      [
+        [
+          100,
+          4,
+          200,
+          1,
+          3,
+          2
+        ]
+      ],
+      [
+        [
+          100,
+          4,
+          200,
+          1,
+          3,
+          5
+        ]
+      ]
+    ],
+    "question": "哪些数没有前驱，值得从这里开始扫描？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "4"
+          }
+        ]
+      ],
+      "caption": "用集合去重，只有 1 没有前驱。",
+      "watch": "0 不在集合中"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          },
+          {
+            "value": "4"
+          }
+        ]
+      ],
+      "caption": "从 1 开始连续查找 2 和 3。",
+      "watch": "长度 1 → 2 → 3"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          },
+          {
+            "value": "4",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "找到 4，找不到 5，最长长度为 4。",
+      "watch": "4 − 1 + 1 = 4"
+    }
+  ]
+}

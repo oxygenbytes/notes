@@ -7,49 +7,38 @@ tags:
   - SwordOffer
   - LeetCode
 draft: false
+visualization: swordoffer/34
 ---
 
 ## 题目
 
-```text
+[原题 · LCR 153 二叉树中和为目标值的路径 ↗](https://leetcode.cn/problems/er-cha-shu-zhong-he-wei-mou-yi-zhi-de-lu-jing-lcof/)
+
 输入一棵二叉树和一个整数，打印出二叉树中节点值的和为输入整数的所有路径。从树的根节点开始往下一直到叶节点所经过的节点形成一条路径。
 
-示例:
-给定如下二叉树，以及目标和 sum = 22，
+> 输入　`root = [5, 4, 8, 11, null, 7, 4]，target = 20`
+>
+> 输出　`[[5, 4, 11], [5, 8, 7]]`
+>
+> 5、4、11 和 5、8、7 都从根走到了叶子，两条路的和都是 20。
 
-              5
-            / \
-           4   8
-          /   / \
-         11  13  4
-        /  \    / \
-       7    2  5   1
+**范围**　节点总数 ≤ 10000。
 
-返回:
+## 解题思路
 
-[
-  [5,4,11,2],
-  [5,8,4,5]
-]
+沿途把节点加入路径并减去节点值。只有到达叶子且剩余值为 0 才记录。退出节点前弹出它，其他分支才能复用路径。
 
-提示：
+## 交互图解
 
-节点总数 <= 10000
+[分步示例](https://github.com/oxygenbytes/notes/blob/main/visualizations/swordoffer/34.json)
 
-注意：本题与主站 113 题相同：https://leetcode-cn.com/problems/path-sum-ii/
-Related Topics 树 深度优先搜索
-```
+## 代码实现
 
-## 参考实现
+### 参考实现
+
+[GitHub ↗](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-34.cpp)
 
 ```cpp
-/*
-* 剑指 Offer 34 二叉树中和为某一值的路径
-* 2021-02-18 11:38:17
-* @author oxygenbytes
-*/ 
-#include "leetcode.h" 
-
 /**
  * Definition for a binary tree node.
  * struct TreeNode {
@@ -80,8 +69,14 @@ public:
         cur.pop_back();
     }
 };
-
-     
 ```
 
-原始代码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-34.cpp) · [C++ (swordoffer)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-34.cpp)
+历史源码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-34.cpp)
+
+## 复杂度分析
+
+**时间**　`O(n+L)`。
+
+**额外空间**　`O(h)`。
+
+遍历 n 个节点，找到答案后还要复制合计 L 个节点值。当前路径和递归栈最多为树高 h。

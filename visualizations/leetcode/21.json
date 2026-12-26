@@ -1,0 +1,114 @@
+{
+  "title": "有序合并",
+  "example": "两条链",
+  "kind": "list",
+  "simulation": {
+    "type": "algorithm",
+    "group": "lists",
+    "algorithm": "mergeList",
+    "fields": [
+      "a",
+      "b"
+    ],
+    "variants": [
+      [
+        [
+          1,
+          2,
+          4
+        ],
+        [
+          1,
+          3,
+          4
+        ]
+      ],
+      [
+        [
+          1,
+          2,
+          4
+        ],
+        [
+          0,
+          1,
+          5
+        ]
+      ]
+    ],
+    "question": "一条链用完后，剩余节点还用逐个比较吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "3"
+          }
+        ],
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "4"
+          }
+        ]
+      ],
+      "caption": "取较小的 1。",
+      "watch": "1 < 2  ·  取左"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "3"
+          },
+          {
+            "value": "4"
+          }
+        ]
+      ],
+      "caption": "再取 2，剩下 3 和 4。",
+      "watch": "3 > 2  ·  取右"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          },
+          {
+            "value": "4",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "先接 3，再接上剩余的 4。",
+      "watch": "3 < 4  ·  接上尾链"
+    }
+  ]
+}

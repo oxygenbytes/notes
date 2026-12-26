@@ -1,0 +1,193 @@
+{
+  "title": "平方数递推",
+  "example": "下标为目标和",
+  "kind": "array",
+  "simulation": {
+    "type": "algorithm",
+    "group": "dp",
+    "algorithm": "squares",
+    "fields": [
+      "n"
+    ],
+    "variants": [
+      [
+        12
+      ],
+      [
+        13
+      ]
+    ],
+    "question": "最后一项选哪个平方数最省？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "0",
+            "state": "current"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ]
+      ],
+      "watch": "dp[0] = 0",
+      "caption": "凑出 0 不需要任何平方数。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "0",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ]
+      ],
+      "watch": "dp[1] = 0 + 1",
+      "caption": "1 本身就是平方数，直接从和 0 接过来。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "0"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ]
+      ],
+      "watch": "dp[2] = 1 + 1",
+      "caption": "不超过 2 的平方数只有 1，最后只能加 1。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "0"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ]
+      ],
+      "watch": "dp[3] = 2 + 1",
+      "caption": "不超过 3 的平方数依然只有 1。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "0",
+            "state": "kept"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "·"
+          }
+        ]
+      ],
+      "watch": "dp[4] = min(3, 0) + 1",
+      "caption": "可以从 3 加 1，也可以从 0 加 4。后者只用一个数。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "0"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "dp[5] = min(1, 1) + 1",
+      "caption": "最后加 1 或 4 都可行，最少用两个数，5 = 1 + 4。"
+    }
+  ]
+}

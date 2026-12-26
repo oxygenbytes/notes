@@ -7,53 +7,46 @@ tags:
   - SwordOffer
   - LeetCode
 draft: false
+visualization: swordoffer/58-i
 ---
 
 ## 题目
 
-```text
-输入一个英文句子，翻转句子中单词的顺序，但单词内字符的顺序不变。为简单起见，标点符号和普通字母一样处理。例如输入字符串"I am a student. "，
-则输出"student. a am I"。
+[原题 · LCR 181 字符串中的单词反转 ↗](https://leetcode.cn/problems/fan-zhuan-dan-ci-shun-xu-lcof/)
 
-示例 1：
+输入一个英文句子，翻转句子中单词的顺序，但单词内字符的顺序不变。标点符号和普通字母一样处理。
 
-输入: "the sky is blue"
-输出: "blue is sky the"
+> 输入　`s = "the  sky is blue"`
+>
+> 输出　`"blue is sky the"`
+>
+> 先取出四个单词，最后一个 blue 最先写回，单词之间只留一个空格。
 
-示例 2：
+**范围**　单词间可能有连续空格，首尾也可能有空格。结果中相邻单词之间只留一个空格。
 
-输入: "  hello world!  "
-输出: "world! hello"
-解释: 输入字符串可以在前面或者后面包含多余的空格，但是反转后的字符不能包括。
+<details>
+<summary>其他示例</summary>
 
-示例 3：
+- `"  hello world!  "` → `"world! hello"`
+- `"a good   example"` → `"example good a"`
 
-输入: "a good   example"
-输出: "example good a"
-解释: 如果两个单词间有多余的空格，将反转后单词间的空格减少到只含一个。
+</details>
 
-说明：
+## 解题思路
 
-无空格字符构成一个单词。
-输入字符串可以在前面或者后面包含多余的空格，但是反转后的字符不能包括。
-如果两个单词间有多余的空格，将反转后单词间的空格减少到只含一个。
+跳过空格，按单词边界截出每个词。反转单词数组后用一个空格连接，词内顺序不动。
 
-注意：本题与主站 151 题相同：https://leetcode-cn.com/problems/reverse-words-in-a-string/
+## 交互图解
 
-注意：此题对比原题有改动
-Related Topics 字符串
-```
+[分步示例](https://github.com/oxygenbytes/notes/blob/main/visualizations/swordoffer/58-i.json)
 
-## 参考实现
+## 代码实现
+
+### 参考实现
+
+[GitHub ↗](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-58-I.cpp)
 
 ```cpp
-/*
-* 剑指 Offer 58 - I 翻转单词顺序
-* 2021-02-18 11:46:27
-* @author oxygenbytes
-*/ 
-#include "leetcode.h" 
-
 class Solution {
 public:
     string reverseWords(string s) {
@@ -79,8 +72,14 @@ public:
         return res;
     }
 };
-
-     
 ```
 
-原始代码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-58-I.cpp) · [C++ (swordoffer)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-58-I.cpp)
+历史源码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-58-I.cpp)
+
+## 复杂度分析
+
+**时间**　`O(n)`。
+
+**额外空间**　`O(n)`。
+
+拆词、反转和拼接总共处理线性多个字符，临时数组保存所有单词。

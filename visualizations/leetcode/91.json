@@ -1,0 +1,81 @@
+{
+  "title": "解码计数",
+  "example": "226",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "dp",
+    "algorithm": "decode",
+    "fields": [
+      "s"
+    ],
+    "variants": [
+      [
+        "226"
+      ],
+      [
+        "206"
+      ]
+    ],
+    "question": "0 不能单独翻译，前一位能带上它吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "6"
+          }
+        ]
+      ],
+      "caption": "单个 2 有一种解码。",
+      "watch": "2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "6"
+          }
+        ]
+      ],
+      "caption": "22 可以拆开或合并，前两位有两种。",
+      "watch": "2·2  或  22"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "6",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "末两位 26 可以整体解码，也能把 6 单独解码。前一种有 1 种，后一种有 2 种，共 3 种。",
+      "watch": "2·2·6  ·  22·6  ·  2·26"
+    }
+  ]
+}

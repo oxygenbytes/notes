@@ -1,0 +1,151 @@
+{
+  "title": "左叶子求和",
+  "example": "只计左孩子",
+  "kind": "tree",
+  "simulation": {
+    "type": "algorithm",
+    "group": "trees",
+    "algorithm": "leftLeaves",
+    "fields": [
+      "root"
+    ],
+    "variants": [
+      [
+        [
+          3,
+          9,
+          20,
+          null,
+          null,
+          15,
+          7
+        ]
+      ],
+      [
+        [
+          3,
+          9,
+          20,
+          1,
+          null,
+          15,
+          7
+        ]
+      ]
+    ],
+    "question": "左孩子再长出孩子后，还要把它计入吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          }
+        ],
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "4"
+          },
+          {
+            "value": "5"
+          }
+        ]
+      ],
+      "caption": "根有孩子，不计入。",
+      "watch": "累计 0"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "4"
+          },
+          {
+            "value": "5"
+          }
+        ]
+      ],
+      "caption": "2 是左叶子，3 还有孩子。",
+      "watch": "累计 2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "3"
+          }
+        ],
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "4",
+            "state": "kept"
+          },
+          {
+            "value": "5",
+            "state": "unused"
+          }
+        ]
+      ],
+      "caption": "4 也是左叶子，5 在右侧，答案是 2 + 4 = 6。",
+      "watch": "累计 2 + 4 = 6"
+    }
+  ]
+}

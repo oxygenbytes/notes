@@ -1,0 +1,125 @@
+{
+  "title": "最大值队列",
+  "example": "下排为候选",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "structures",
+    "algorithm": "maxQueue",
+    "fields": [
+      "ops"
+    ],
+    "variants": [
+      [
+        [
+          "push:3",
+          "push:3",
+          "push:2",
+          "pop",
+          "max"
+        ]
+      ],
+      [
+        [
+          "push:3",
+          "push:1",
+          "push:2",
+          "pop",
+          "max"
+        ]
+      ]
+    ],
+    "question": "最大值出现两次，只出队一次以后还剩谁？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "2 同时进入两个队列。",
+      "watch": "候选 [2]"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "4",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "4",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "4 更大，候选里删除 2。",
+      "watch": "候选 [4]"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "4"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "4",
+            "state": "kept"
+          },
+          {
+            "value": "1"
+          }
+        ]
+      ],
+      "caption": "1 排在 4 后面。",
+      "watch": "候选 [4, 1]"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "4"
+          },
+          {
+            "value": "1"
+          }
+        ],
+        [
+          {
+            "value": "4",
+            "state": "kept"
+          },
+          {
+            "value": "1"
+          }
+        ]
+      ],
+      "caption": "普通队列弹出 2，候选不变，最大值仍为 4。",
+      "watch": "当前最大值 4"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "title": "骰子点数",
+  "example": "两颗骰子，点数和为 4",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "dp",
+    "algorithm": "dice",
+    "fields": [
+      "n"
+    ],
+    "variants": [
+      [
+        2
+      ],
+      [
+        3
+      ]
+    ],
+    "question": "中间点数为什么比两端更常见？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "1"
+          }
+        ]
+      ],
+      "watch": "一颗骰子  ·  点数 1 到 6",
+      "caption": "每个点数恰有一种掷法。再加入一颗骰子，枚举它的点数。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "3"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "dp[2][4] += dp[1][3]",
+      "caption": "最后一颗是 1，第一颗必须是 3，累计 1 种。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "dp[2][4] += dp[1][2]",
+      "caption": "最后一颗是 2，第一颗也要是 2，累计 2 种。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "dp[2][4] += dp[1][1]",
+      "caption": "最后一颗是 3，第一颗是 1。最后一颗如果是 4，第一颗就必须是 0，不可能。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "3",
+            "state": "kept"
+          },
+          {
+            "value": "36"
+          }
+        ]
+      ],
+      "watch": "P(和为 4) = 3 / 36 = 1 / 12",
+      "caption": "两颗骰子有 36 种等可能结果。对 2 到 12 的每种点数和重复这个计算，就能得到完整分布。"
+    }
+  ]
+}

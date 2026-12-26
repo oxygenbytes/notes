@@ -1,0 +1,652 @@
+{
+  "title": "公共子序列",
+  "example": "abc  ×  ac",
+  "kind": "matrix",
+  "simulation": {
+    "type": "algorithm",
+    "group": "dp",
+    "algorithm": "lcs",
+    "fields": [
+      "a",
+      "b"
+    ],
+    "variants": [
+      [
+        "abcde",
+        "ace"
+      ],
+      [
+        "abcde",
+        "aec"
+      ]
+    ],
+    "question": "只改字符顺序，最长公共子序列会缩短吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "a",
+            "state": "axis"
+          },
+          {
+            "value": "c",
+            "state": "axis"
+          }
+        ],
+        [
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          }
+        ],
+        [
+          {
+            "value": "a",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ],
+        [
+          {
+            "value": "b",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ],
+        [
+          {
+            "value": "c",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ]
+      ],
+      "watch": "行  abc    列  ac",
+      "caption": "行和列分别表示两个字符串的前缀。只要一边为空，公共子序列长度就是 0。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "a",
+            "state": "target"
+          },
+          {
+            "value": "c",
+            "state": "axis"
+          }
+        ],
+        [
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "0",
+            "state": "kept"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          }
+        ],
+        [
+          {
+            "value": "a",
+            "state": "target"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ],
+        [
+          {
+            "value": "b",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ],
+        [
+          {
+            "value": "c",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ]
+      ],
+      "watch": "dp[1][1] = 0 + 1 = 1",
+      "caption": "末尾都是 a，在左上格的公共子序列后接一个 a。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "a",
+            "state": "axis"
+          },
+          {
+            "value": "c",
+            "state": "target"
+          }
+        ],
+        [
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "a",
+            "state": "target"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "b",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ],
+        [
+          {
+            "value": "c",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ]
+      ],
+      "watch": "dp[1][2] = max(0, 1) = 1",
+      "caption": "a 和 c 不同，分别试着去掉其中一个，保留较长的结果。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "a",
+            "state": "target"
+          },
+          {
+            "value": "c",
+            "state": "axis"
+          }
+        ],
+        [
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          }
+        ],
+        [
+          {
+            "value": "a",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "1"
+          }
+        ],
+        [
+          {
+            "value": "b",
+            "state": "target"
+          },
+          {
+            "value": "0",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ],
+        [
+          {
+            "value": "c",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ]
+      ],
+      "watch": "dp[2][1] = max(1, 0) = 1",
+      "caption": "b 和 a 不同，分别试着去掉其中一个，保留较长的结果。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "a",
+            "state": "axis"
+          },
+          {
+            "value": "c",
+            "state": "target"
+          }
+        ],
+        [
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          }
+        ],
+        [
+          {
+            "value": "a",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "b",
+            "state": "target"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "c",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ]
+      ],
+      "watch": "dp[2][2] = max(1, 1) = 1",
+      "caption": "b 和 c 不同，分别试着去掉其中一个，保留较长的结果。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "a",
+            "state": "target"
+          },
+          {
+            "value": "c",
+            "state": "axis"
+          }
+        ],
+        [
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          }
+        ],
+        [
+          {
+            "value": "a",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "1"
+          }
+        ],
+        [
+          {
+            "value": "b",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "1"
+          }
+        ],
+        [
+          {
+            "value": "c",
+            "state": "target"
+          },
+          {
+            "value": "0",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ]
+      ],
+      "watch": "dp[3][1] = max(1, 0) = 1",
+      "caption": "c 和 a 不同，分别试着去掉其中一个，保留较长的结果。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "a",
+            "state": "axis"
+          },
+          {
+            "value": "c",
+            "state": "target"
+          }
+        ],
+        [
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          }
+        ],
+        [
+          {
+            "value": "a",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "1"
+          }
+        ],
+        [
+          {
+            "value": "b",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "1"
+          }
+        ],
+        [
+          {
+            "value": "c",
+            "state": "target"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "dp[3][2] = 1 + 1 = 2",
+      "caption": "末尾都是 c，在左上格的公共子序列后接一个 c。得到 ac，长度 2。"
+    }
+  ]
+}

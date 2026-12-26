@@ -7,50 +7,49 @@ tags:
   - SwordOffer
   - LeetCode
 draft: false
+visualization: swordoffer/15
 ---
 
 ## 题目
 
-```text
-请实现一个函数，输入一个整数（以二进制串形式），输出该数二进制表示中 1 的个数。例如，把 9 表示成二进制是 1001，有 2 位是 1。因此，如果输入
-9，则该函数输出 2。
+[原题 · LCR 133 位 1 的个数 ↗](https://leetcode.cn/problems/er-jin-zhi-zhong-1de-ge-shu-lcof/)
 
-示例 1：
+请实现一个函数，输入一个整数（以二进制串形式），输出该数二进制表示中 1 的个数。例如，把 9 表示成二进制是 1001，有 2 位是 1。因此，如果输入9，则该函数输出 2。
 
-输入：00000000000000000000000000001011
-输出：3
-解释：输入的二进制串 00000000000000000000000000001011 中，共有三位为 '1'。
+> 输入　`n = 11`
+>
+> 输出　`3`
+>
+> 11 的二进制为 1011，最低位往上依次读到 1、1、0、1。
 
-示例 2：
+**范围**　按 32 位无符号整数处理。示例用十进制输入，前导零不影响计数。
 
-输入：00000000000000000000000010000000
-输出：1
-解释：输入的二进制串 00000000000000000000000010000000 中，共有一位为 '1'。
+<details>
+<summary>其他示例</summary>
 
-示例 3：
+- `00000000000000000000000000001011` → `3`
+- `00000000000000000000000010000000` → `1`
+- `11111111111111111111111111111101` → `31`
 
-输入：11111111111111111111111111111101
-输出：31
-解释：输入的二进制串 11111111111111111111111111111101 中，共有 31 位为 '1'。
+</details>
 
-提示：
+## 解题思路
 
-输入必须是长度为 32 的 二进制串 。
+用最低位和 1 做按位与，把结果累加后右移一位。固定检查 32 次，移走的每个 1 都只统计一次。
 
-注意：本题与主站 191 题相同：https://leetcode-cn.com/problems/number-of-1-bits/
-Related Topics 位运算
-```
+例如 11 的二进制是 `1011`，右移过程中依次读出 1、1、0、1，其余 28 位都是 0。
 
-## 参考实现
+## 交互图解
+
+[分步示例](https://github.com/oxygenbytes/notes/blob/main/visualizations/swordoffer/15.json)
+
+## 代码实现
+
+### 参考实现
+
+[GitHub ↗](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-15.cpp)
 
 ```cpp
-/*
-* 剑指 Offer 15 二进制中1的个数
-* 2021-02-18 11:32:09
-* @author oxygenbytes
-*/ 
-#include "leetcode.h" 
-
 class Solution {
 public:
     int hammingWeight(uint32_t n) {
@@ -62,8 +61,14 @@ public:
         return ans;
     }
 };
-
-     
 ```
 
-原始代码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-15.cpp) · [C++ (swordoffer)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-15.cpp)
+历史源码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-15.cpp)
+
+## 复杂度分析
+
+**时间**　`O(1)`。
+
+**额外空间**　`O(1)`。
+
+整数固定为 32 位，逐位检查，只维护一个计数器。

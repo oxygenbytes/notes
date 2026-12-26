@@ -1,0 +1,94 @@
+{
+  "title": "单调栈",
+  "example": "k = 2",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "strings",
+    "algorithm": "minimize",
+    "fields": [
+      "num",
+      "k"
+    ],
+    "variants": [
+      [
+        "1432219",
+        3
+      ],
+      [
+        "1432219",
+        2
+      ]
+    ],
+    "question": "删除次数用完后，哪些高位已经固定？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "4",
+            "state": "current"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "2"
+          }
+        ]
+      ],
+      "caption": "读入 1 和 4，栈顶是 4。",
+      "watch": "栈 14  ·  k = 2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "4",
+            "state": "unused"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          },
+          {
+            "value": "2"
+          }
+        ]
+      ],
+      "caption": "3 更小，弹出 4，剩一次删除机会。",
+      "watch": "栈 13  ·  k = 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "4",
+            "state": "unused"
+          },
+          {
+            "value": "3",
+            "state": "unused"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "2 再挤掉 3，剩下 12。",
+      "watch": "栈 12  ·  k = 0"
+    }
+  ]
+}

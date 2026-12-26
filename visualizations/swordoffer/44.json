@@ -1,0 +1,97 @@
+{
+  "title": "分段定位",
+  "example": "下标 13  ·  从 0 起算",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "numbers",
+    "algorithm": "digitAt",
+    "fields": [
+      "n"
+    ],
+    "variants": [
+      [
+        10
+      ],
+      [
+        11
+      ]
+    ],
+    "question": "10 的两位在连续数字串里分别是什么下标？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "0"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "…"
+          },
+          {
+            "value": "9",
+            "state": "current"
+          },
+          {
+            "value": "10"
+          },
+          {
+            "value": "11"
+          }
+        ]
+      ],
+      "watch": "13 − 9 = 4",
+      "caption": "下标 0 对应数字 0。代码从 1 开始按位数分段，扣掉 1 到 9 后，目标是两位数区的第 4 个字符。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "unused"
+          },
+          {
+            "value": "0",
+            "state": "unused"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          }
+        ]
+      ],
+      "watch": "10 + ⌊(4 − 1) / 2⌋ = 11",
+      "caption": "把 10、11、12 连起来。跳过完整的 10，落在 11 里。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "r = 2  ·  取个位",
+      "caption": "4 能被 2 整除，所以目标在当前数的最后一位。11 的个位是 1。"
+    }
+  ]
+}

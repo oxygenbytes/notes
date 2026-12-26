@@ -1,0 +1,115 @@
+{
+  "title": "多数投票",
+  "example": "候选抵消",
+  "kind": "array",
+  "simulation": {
+    "type": "algorithm",
+    "group": "structures",
+    "algorithm": "vote",
+    "fields": [
+      "nums"
+    ],
+    "variants": [
+      [
+        [
+          2,
+          2,
+          1,
+          1,
+          1,
+          2,
+          2
+        ]
+      ],
+      [
+        [
+          2,
+          2,
+          1,
+          1,
+          1,
+          2,
+          1
+        ]
+      ]
+    ],
+    "question": "票数归零的下一步，谁成为新候选？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "2"
+          }
+        ]
+      ],
+      "caption": "先把 2 作为候选。",
+      "watch": "候选 2  ·  票数 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "2"
+          }
+        ]
+      ],
+      "caption": "1 抵消一个 2，候选仍是 2。",
+      "watch": "票数 1 → 2 → 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "后两个数都支持 2，最终返回 2。",
+      "watch": "票数 1 → 2 → 3"
+    }
+  ]
+}

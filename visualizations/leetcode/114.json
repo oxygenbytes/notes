@@ -1,0 +1,143 @@
+{
+  "title": "展平二叉树",
+  "example": "先序 1、2、3",
+  "kind": "tree",
+  "simulation": {
+    "type": "algorithm",
+    "group": "trees",
+    "algorithm": "flatten",
+    "fields": [
+      "root"
+    ],
+    "variants": [
+      [
+        [
+          1,
+          2,
+          5,
+          3,
+          4,
+          null,
+          6
+        ]
+      ],
+      [
+        [
+          1,
+          2,
+          5,
+          null,
+          4,
+          null,
+          6
+        ]
+      ]
+    ],
+    "question": "左子树接到右边时，原来的右子树接在哪里？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "左右分别展开",
+      "caption": "两个孩子都是叶子，先各自返回。必须在移动左链前保存原来的右子树。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          }
+        ]
+      ],
+      "watch": "tmpRight → 3",
+      "caption": "让当前节点记住 3 的地址。接下来根的右指针要被覆盖。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          }
+        ],
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "1.left = ∅  ·  1.right = 2",
+      "caption": "把展开的左链接在根的右侧，原左指针清空。节点 3 还由 tmpRight 保存。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "2.right → 3",
+      "caption": "沿右链走到尾部 2，再接上原右子树。结果是 1 → 2 → 3，所有左指针都为空。"
+    }
+  ]
+}

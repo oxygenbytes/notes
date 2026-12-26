@@ -1,0 +1,134 @@
+{
+  "title": "盛水面积",
+  "example": "虚线框为当前容量",
+  "kind": "bars",
+  "simulation": {
+    "type": "algorithm",
+    "group": "arrays",
+    "algorithm": "containerLeft",
+    "fields": [
+      "height"
+    ],
+    "variants": [
+      [
+        [
+          1,
+          8,
+          6,
+          2,
+          5,
+          4,
+          8,
+          3,
+          7
+        ]
+      ],
+      [
+        [
+          1,
+          8,
+          6,
+          2,
+          5,
+          4,
+          8,
+          3,
+          1
+        ]
+      ]
+    ],
+    "question": "两端等高时，这份写法先移哪一边？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current",
+            "below": "左"
+          },
+          {
+            "value": "4"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3",
+            "state": "current",
+            "below": "右"
+          }
+        ]
+      ],
+      "caption": "想让面积变大，宽度却只能缩小。保留高度 1 这根短板，面积不可能超过 3，所以移走它。",
+      "watch": "min(1, 3) × 3 = 3",
+      "region": [
+        0.5,
+        3.5,
+        1
+      ]
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "unused"
+          },
+          {
+            "value": "4",
+            "state": "current",
+            "below": "左"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3",
+            "state": "current",
+            "below": "右"
+          }
+        ]
+      ],
+      "caption": "去掉左侧短边，面积变成 2 × 3 = 6。",
+      "watch": "min(4, 3) × 2 = 6",
+      "region": [
+        1.5,
+        3.5,
+        3
+      ]
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "unused"
+          },
+          {
+            "value": "4",
+            "state": "current",
+            "below": "左"
+          },
+          {
+            "value": "2",
+            "state": "current",
+            "below": "右"
+          },
+          {
+            "value": "3",
+            "state": "unused"
+          }
+        ]
+      ],
+      "caption": "右边的 3 移到 2，宽度只剩 1。再往内没有新的两根柱子可选，最大面积为 6。",
+      "watch": "min(4, 2) × 1 = 2",
+      "region": [
+        1.5,
+        2.5,
+        2
+      ]
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "title": "前缀表",
+  "example": "输入 abab",
+  "kind": "array",
+  "simulation": {
+    "type": "algorithm",
+    "group": "strings",
+    "algorithm": "repeated",
+    "fields": [
+      "s"
+    ],
+    "variants": [
+      [
+        "abab"
+      ],
+      [
+        "ababa"
+      ]
+    ],
+    "question": "有相同前后缀，周期一定能整除长度吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "a",
+            "state": "current"
+          },
+          {
+            "value": "b"
+          },
+          {
+            "value": "a"
+          },
+          {
+            "value": "b"
+          }
+        ]
+      ],
+      "caption": "首字符没有非空真前后缀。",
+      "watch": "next[0] = −1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "a",
+            "state": "kept"
+          },
+          {
+            "value": "b"
+          },
+          {
+            "value": "a",
+            "state": "current"
+          },
+          {
+            "value": "b"
+          }
+        ]
+      ],
+      "caption": "aba 的公共长度为 1。",
+      "watch": "next[2] = 0"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "a",
+            "state": "kept"
+          },
+          {
+            "value": "b",
+            "state": "kept"
+          },
+          {
+            "value": "a",
+            "state": "current"
+          },
+          {
+            "value": "b",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "abab 的公共长度为 2，周期 4 − 2 = 2，恰好重复两次。",
+      "watch": "周期 4 − (1 + 1) = 2"
+    }
+  ]
+}

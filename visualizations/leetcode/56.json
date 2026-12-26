@@ -1,0 +1,107 @@
+{
+  "title": "合并区间",
+  "example": "按起点排序",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "arrays",
+    "algorithm": "intervals",
+    "fields": [
+      "intervals"
+    ],
+    "variants": [
+      [
+        [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            15,
+            18
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            15,
+            18
+          ]
+        ]
+      ]
+    ],
+    "question": "两个区间刚好在端点相接，要合并吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1–3",
+            "state": "current"
+          },
+          {
+            "value": "2–5"
+          },
+          {
+            "value": "7–8"
+          }
+        ]
+      ],
+      "caption": "先保留 [1, 3]。",
+      "watch": "当前右端 3"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1–5",
+            "state": "current"
+          },
+          {
+            "value": "7–8"
+          }
+        ]
+      ],
+      "caption": "2 不大于 3，合并并把右端延长到 5。",
+      "watch": "2 ≤ 3  ·  更新右端到 5"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1–5",
+            "state": "kept"
+          },
+          {
+            "value": "7–8",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "7 大于 5，另起一个区间。",
+      "watch": "7 > 5  ·  新开区间"
+    }
+  ]
+}

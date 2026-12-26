@@ -1,0 +1,80 @@
+{
+  "title": "运算符优先级",
+  "example": "3 + 2 × 4",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "strings",
+    "algorithm": "calculator",
+    "fields": [
+      "expression"
+    ],
+    "variants": [
+      [
+        "3+2*2"
+      ],
+      [
+        "3+2/2"
+      ]
+    ],
+    "question": "为什么乘除可以直接改写栈顶？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "3",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "读到加号，先把 3 入栈。",
+      "watch": "栈 [3]"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "3",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "读到乘号，先按前一个加号把 2 入栈。",
+      "watch": "栈 [3, 2]"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "3",
+            "state": "kept"
+          },
+          {
+            "value": "8",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "遇到末尾，把栈顶 2 乘 4，得到 8。",
+      "watch": "栈 [3, 8]"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "11",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "最后求和，3 + 8 = 11。",
+      "watch": "3 + 8 = 11"
+    }
+  ]
+}

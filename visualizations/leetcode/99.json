@@ -1,0 +1,97 @@
+{
+  "title": "中序逆序对",
+  "example": "恢复搜索树",
+  "kind": "tree",
+  "simulation": {
+    "type": "algorithm",
+    "group": "trees",
+    "algorithm": "recover",
+    "fields": [
+      "root"
+    ],
+    "variants": [
+      [
+        [
+          3,
+          1,
+          4,
+          null,
+          null,
+          2
+        ]
+      ],
+      [
+        [
+          2,
+          3,
+          1
+        ]
+      ]
+    ],
+    "question": "相邻交换与隔位交换各产生几处逆序？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "2"
+          }
+        ],
+        [
+          {
+            "value": "3",
+            "state": "current"
+          },
+          {
+            "value": "1"
+          }
+        ]
+      ],
+      "caption": "中序读到 3、2，第一次逆序，记住较大的 3。",
+      "watch": "中序 3 > 2  ·  记住 3"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2"
+          }
+        ],
+        [
+          {
+            "value": "3",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "2、1 再次逆序，最后一个偏小的值是 1。",
+      "watch": "中序 2 > 1  ·  更新为 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2"
+          }
+        ],
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "交换 3 和 1，中序重新变为 1、2、3。",
+      "watch": "交换后 1 < 2 < 3"
+    }
+  ]
+}

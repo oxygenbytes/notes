@@ -1,0 +1,106 @@
+{
+  "title": "排序与双指针",
+  "example": "和为 0",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "arrays",
+    "algorithm": "triples",
+    "fields": [
+      "nums"
+    ],
+    "variants": [
+      [
+        [
+          -1,
+          0,
+          1,
+          2,
+          -1,
+          -4
+        ]
+      ],
+      [
+        [
+          -1,
+          0,
+          1,
+          2,
+          0,
+          -4
+        ]
+      ]
+    ],
+    "question": "跳过相同的起点会漏掉答案吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "−2",
+            "state": "current"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          }
+        ]
+      ],
+      "caption": "先固定最小的 −2。",
+      "watch": "固定 −2  ·  还差 2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "−2",
+            "state": "kept"
+          },
+          {
+            "value": "0",
+            "state": "current"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "左右两端正好凑出 2，记下这一组。",
+      "watch": "0 + 2 = 2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "−2",
+            "state": "kept"
+          },
+          {
+            "value": "0",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "unused"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "剩下的候选凑不出 0，只有 [−2, 0, 2]。",
+      "watch": "−2 + 0 + 2 = 0"
+    }
+  ]
+}

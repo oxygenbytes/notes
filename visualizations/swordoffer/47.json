@@ -1,0 +1,127 @@
+{
+  "title": "最大路径和",
+  "example": "只向右或下",
+  "kind": "matrix",
+  "simulation": {
+    "type": "algorithm",
+    "group": "dp",
+    "algorithm": "gift",
+    "fields": [
+      "grid"
+    ],
+    "variants": [
+      [
+        [
+          [
+            1,
+            3,
+            1
+          ],
+          [
+            1,
+            5,
+            1
+          ],
+          [
+            4,
+            2,
+            1
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            1,
+            3,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            4,
+            2,
+            1
+          ]
+        ]
+      ]
+    ],
+    "question": "从上方来还是从左边来能拿到更多礼物？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "3"
+          }
+        ],
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "1"
+          }
+        ]
+      ],
+      "caption": "起点拿 1。",
+      "watch": "起点 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "4",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "3",
+            "state": "current"
+          },
+          {
+            "value": "1"
+          }
+        ]
+      ],
+      "caption": "首行和首列分别累加。",
+      "watch": "上方 4  ·  左侧 3"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "4",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "3"
+          },
+          {
+            "value": "5",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "终点从上面来更好，最大值为 5。",
+      "watch": "max(4, 3) + 1 = 5"
+    }
+  ]
+}

@@ -1,0 +1,1107 @@
+{
+  "title": "连续匹配",
+  "example": "123  ×  234",
+  "kind": "matrix",
+  "simulation": {
+    "type": "algorithm",
+    "group": "dp",
+    "algorithm": "contiguous",
+    "fields": [
+      "a",
+      "b"
+    ],
+    "variants": [
+      [
+        [
+          1,
+          2,
+          3,
+          2,
+          1
+        ],
+        [
+          3,
+          2,
+          1,
+          4,
+          7
+        ]
+      ],
+      [
+        [
+          1,
+          2,
+          3,
+          2,
+          1
+        ],
+        [
+          3,
+          2,
+          8,
+          1,
+          7
+        ]
+      ]
+    ],
+    "question": "中间被打断后还能接着计数吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "2",
+            "state": "axis"
+          },
+          {
+            "value": "3",
+            "state": "axis"
+          },
+          {
+            "value": "4",
+            "state": "axis"
+          }
+        ],
+        [
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          }
+        ],
+        [
+          {
+            "value": "1",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ],
+        [
+          {
+            "value": "3",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ]
+      ],
+      "watch": "行  123    列  234",
+      "caption": "每格只记录恰好在这两个位置结束的相同连续段长度。空前缀先填 0。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "2",
+            "state": "target"
+          },
+          {
+            "value": "3",
+            "state": "axis"
+          },
+          {
+            "value": "4",
+            "state": "axis"
+          }
+        ],
+        [
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          }
+        ],
+        [
+          {
+            "value": "1",
+            "state": "target"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0",
+            "state": "current"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ],
+        [
+          {
+            "value": "3",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ]
+      ],
+      "watch": "dp[1][1] = 0  ·  最长 0",
+      "caption": "1 与 2 不同，连续段在这里断开，不能从左边或上边接过来。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "2",
+            "state": "axis"
+          },
+          {
+            "value": "3",
+            "state": "target"
+          },
+          {
+            "value": "4",
+            "state": "axis"
+          }
+        ],
+        [
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          }
+        ],
+        [
+          {
+            "value": "1",
+            "state": "target"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0",
+            "state": "current"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ],
+        [
+          {
+            "value": "3",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ]
+      ],
+      "watch": "dp[1][2] = 0  ·  最长 0",
+      "caption": "1 与 3 不同，连续段在这里断开，不能从左边或上边接过来。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "2",
+            "state": "axis"
+          },
+          {
+            "value": "3",
+            "state": "axis"
+          },
+          {
+            "value": "4",
+            "state": "target"
+          }
+        ],
+        [
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          }
+        ],
+        [
+          {
+            "value": "1",
+            "state": "target"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ],
+        [
+          {
+            "value": "3",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ]
+      ],
+      "watch": "dp[1][3] = 0  ·  最长 0",
+      "caption": "1 与 4 不同，连续段在这里断开，不能从左边或上边接过来。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "2",
+            "state": "target"
+          },
+          {
+            "value": "3",
+            "state": "axis"
+          },
+          {
+            "value": "4",
+            "state": "axis"
+          }
+        ],
+        [
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          }
+        ],
+        [
+          {
+            "value": "1",
+            "state": "axis"
+          },
+          {
+            "value": "0",
+            "state": "kept"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "target"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ],
+        [
+          {
+            "value": "3",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ]
+      ],
+      "watch": "dp[2][1] = 0 + 1 = 1  ·  最长 1",
+      "caption": "两个 2 相等，连续段从左上格延长一位。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "2",
+            "state": "axis"
+          },
+          {
+            "value": "3",
+            "state": "target"
+          },
+          {
+            "value": "4",
+            "state": "axis"
+          }
+        ],
+        [
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          }
+        ],
+        [
+          {
+            "value": "1",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "target"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "0",
+            "state": "current"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ],
+        [
+          {
+            "value": "3",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ]
+      ],
+      "watch": "dp[2][2] = 0  ·  最长 1",
+      "caption": "2 与 3 不同，连续段在这里断开，不能从左边或上边接过来。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "2",
+            "state": "axis"
+          },
+          {
+            "value": "3",
+            "state": "axis"
+          },
+          {
+            "value": "4",
+            "state": "target"
+          }
+        ],
+        [
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          }
+        ],
+        [
+          {
+            "value": "1",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "target"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "3",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ]
+      ],
+      "watch": "dp[2][3] = 0  ·  最长 1",
+      "caption": "2 与 4 不同，连续段在这里断开，不能从左边或上边接过来。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "2",
+            "state": "target"
+          },
+          {
+            "value": "3",
+            "state": "axis"
+          },
+          {
+            "value": "4",
+            "state": "axis"
+          }
+        ],
+        [
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          }
+        ],
+        [
+          {
+            "value": "1",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          }
+        ],
+        [
+          {
+            "value": "3",
+            "state": "target"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0",
+            "state": "current"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ]
+      ],
+      "watch": "dp[3][1] = 0  ·  最长 1",
+      "caption": "3 与 2 不同，连续段在这里断开，不能从左边或上边接过来。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "2",
+            "state": "axis"
+          },
+          {
+            "value": "3",
+            "state": "target"
+          },
+          {
+            "value": "4",
+            "state": "axis"
+          }
+        ],
+        [
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          }
+        ],
+        [
+          {
+            "value": "1",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          }
+        ],
+        [
+          {
+            "value": "3",
+            "state": "target"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ]
+      ],
+      "watch": "dp[3][2] = 1 + 1 = 2  ·  最长 2",
+      "caption": "两个 3 相等，连续段从左上格延长一位。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "2",
+            "state": "axis"
+          },
+          {
+            "value": "3",
+            "state": "axis"
+          },
+          {
+            "value": "4",
+            "state": "target"
+          }
+        ],
+        [
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          }
+        ],
+        [
+          {
+            "value": "1",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          }
+        ],
+        [
+          {
+            "value": "3",
+            "state": "target"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "0",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "dp[3][3] = 0  ·  最长 2",
+      "caption": "3 与 4 不同，连续段在这里断开，不能从左边或上边接过来。最长段是 [2, 3]，长度 2。"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "title": "前缀拼接",
+  "example": "目标 ilove",
+  "kind": "array",
+  "simulation": {
+    "type": "algorithm",
+    "group": "strings",
+    "algorithm": "prefixWords",
+    "fields": [
+      "s",
+      "words"
+    ],
+    "variants": [
+      [
+        "ilove",
+        [
+          "i",
+          "love",
+          "leetcode"
+        ]
+      ],
+      [
+        "ilov",
+        [
+          "i",
+          "love",
+          "leetcode"
+        ]
+      ]
+    ],
+    "question": "能不能只取最后一个单词的一部分？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "i",
+            "state": "current"
+          },
+          {
+            "value": "love"
+          },
+          {
+            "value": "go"
+          }
+        ]
+      ],
+      "caption": "先接上 i，长度还不到 5。",
+      "watch": "长度 1 < 5"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "i",
+            "state": "kept"
+          },
+          {
+            "value": "love",
+            "state": "current"
+          },
+          {
+            "value": "go"
+          }
+        ]
+      ],
+      "caption": "接上 love，长度达到 5。",
+      "watch": "长度 5 = 5"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "i",
+            "state": "kept"
+          },
+          {
+            "value": "love",
+            "state": "kept"
+          },
+          {
+            "value": "go",
+            "state": "unused"
+          }
+        ]
+      ],
+      "caption": "内容也相同，前两个词就能拼出 ilove。",
+      "watch": "ilove = ilove"
+    }
+  ]
+}

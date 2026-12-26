@@ -1,0 +1,80 @@
+{
+  "title": "反转词序",
+  "example": "忽略多余空格",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "strings",
+    "algorithm": "wordsOnly",
+    "fields": [
+      "s"
+    ],
+    "variants": [
+      [
+        "the  sky is blue"
+      ],
+      [
+        "one two"
+      ]
+    ],
+    "question": "连续空格会产生空单词吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "go",
+            "state": "current"
+          },
+          {
+            "value": "␣"
+          },
+          {
+            "value": "␣"
+          },
+          {
+            "value": "home"
+          }
+        ]
+      ],
+      "caption": "先提取 go。",
+      "watch": "第一个词 go"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "go",
+            "state": "kept"
+          },
+          {
+            "value": "home",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "跳过连续空格，提取 home。",
+      "watch": "第二个词 home"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "home",
+            "state": "kept"
+          },
+          {
+            "value": "␣"
+          },
+          {
+            "value": "go",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "倒过来用一个空格连接，得到 home go。",
+      "watch": "倒序 home go"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "title": "二分",
+  "example": "首个错误版本",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "search",
+    "algorithm": "bad",
+    "fields": [
+      "n",
+      "bad"
+    ],
+    "variants": [
+      [
+        7,
+        4
+      ],
+      [
+        7,
+        5
+      ]
+    ],
+    "question": "中点没出错，最早的错误版本至少是多少？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "好"
+          },
+          {
+            "value": "好"
+          },
+          {
+            "value": "坏",
+            "state": "current"
+          },
+          {
+            "value": "坏"
+          },
+          {
+            "value": "坏"
+          }
+        ]
+      ],
+      "caption": "第 3 版出错，右边界移到 3。",
+      "watch": "[1, 5]  ·  mid = 3"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "好"
+          },
+          {
+            "value": "好",
+            "state": "current"
+          },
+          {
+            "value": "坏"
+          },
+          {
+            "value": "坏",
+            "state": "unused"
+          },
+          {
+            "value": "坏",
+            "state": "unused"
+          }
+        ]
+      ],
+      "caption": "第 2 版正常，左边界移到 3。",
+      "watch": "[1, 3]  ·  mid = 2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "好",
+            "state": "unused"
+          },
+          {
+            "value": "好",
+            "state": "unused"
+          },
+          {
+            "value": "坏",
+            "state": "kept"
+          },
+          {
+            "value": "坏",
+            "state": "unused"
+          },
+          {
+            "value": "坏",
+            "state": "unused"
+          }
+        ]
+      ],
+      "caption": "首个错误版本为 3。",
+      "watch": "[3, 3]"
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "title": "首尾交换",
+  "example": "abcd",
+  "kind": "array",
+  "simulation": {
+    "type": "algorithm",
+    "group": "strings",
+    "algorithm": "reverseText",
+    "fields": [
+      "s"
+    ],
+    "variants": [
+      [
+        "hello"
+      ],
+      [
+        "even"
+      ]
+    ],
+    "question": "奇数长度的中间字符要交换吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "a",
+            "state": "current"
+          },
+          {
+            "value": "b"
+          },
+          {
+            "value": "c"
+          },
+          {
+            "value": "d",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "从两端开始。",
+      "watch": "i = 0  ·  j = 3"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "d",
+            "state": "kept"
+          },
+          {
+            "value": "b",
+            "state": "current"
+          },
+          {
+            "value": "c",
+            "state": "current"
+          },
+          {
+            "value": "a",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "交换 a 和 d，继续向内。",
+      "watch": "i = 1  ·  j = 2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "d",
+            "state": "kept"
+          },
+          {
+            "value": "c",
+            "state": "kept"
+          },
+          {
+            "value": "b",
+            "state": "kept"
+          },
+          {
+            "value": "a",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "交换 b 和 c，得到 dcba。",
+      "watch": "i = 2 > j = 1"
+    }
+  ]
+}

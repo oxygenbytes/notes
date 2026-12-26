@@ -7,40 +7,46 @@ tags:
   - SwordOffer
   - LeetCode
 draft: false
+visualization: swordoffer/53-ii
 ---
 
 ## 题目
 
-```text
-一个长度为n-1的递增排序数组中的所有数字都是唯一的，并且每个数字都在范围0～n-1之内。在范围0～n-1内的n个数字中有且只有一个数字不在该数组中，请找出
-这个数字。
+[原题 · LCR 173 点名 ↗](https://leetcode.cn/problems/que-shi-de-shu-zi-lcof/)
 
-示例 1:
+长度为 n − 1 的严格递增数组中，所有数字都在 0 到 n − 1 之间。这个范围里有且只有一个数字没出现，请找出它。
 
-输入: [0,1,3]
-输出: 2
+> 输入　`nums = [0, 1, 3, 4, 5]`
+>
+> 输出　`2`
+>
+> 从下标 2 起，数值第一次比下标多 1，缺的正好是 2。
 
-示例 2:
+**范围**　1 ≤ 数组长度 ≤ 10000。
 
-输入: [0,1,2,3,4,5,6,7,9]
-输出: 8
+<details>
+<summary>其他示例</summary>
 
-限制：
+- `[0,1,3]` → `2`
+- `[0,1,2,3,4,5,6,7,9]` → `8`
 
-1 <= 数组长度 <= 10000
-Related Topics 数组 二分查找
-```
+</details>
 
-## 参考实现
+## 解题思路
+
+缺失值之前，数值和下标相等。缺失值之后，数值大于下标。二分找到第一次不相等的位置，若始终相等就缺最后一个数。
+
+## 交互图解
+
+[分步示例](https://github.com/oxygenbytes/notes/blob/main/visualizations/swordoffer/53-ii.json)
+
+## 代码实现
+
+### 参考实现
+
+[GitHub ↗](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-53-II.cpp)
 
 ```cpp
-/*
-* 剑指 Offer 53 - II 0～n-1中缺失的数字
-* 2021-02-18 11:44:18
-* @author oxygenbytes
-*/ 
-#include "leetcode.h" 
-
 class Solution {
 public:
     int missingNumber(vector<int>& nums) {
@@ -55,8 +61,14 @@ public:
         return left;
     }
 };
-
-     
 ```
 
-原始代码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-53-II.cpp) · [C++ (swordoffer)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-53-II.cpp)
+历史源码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-53-II.cpp)
+
+## 复杂度分析
+
+**时间**　`O(log n)`。
+
+**额外空间**　`O(1)`。
+
+每次比较都能判断缺口在哪半边，二分只要常数个下标。

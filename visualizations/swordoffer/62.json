@@ -1,0 +1,83 @@
+{
+  "title": "约瑟夫环",
+  "example": "n = 5，m = 3",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "numbers",
+    "algorithm": "circle",
+    "fields": [
+      "n",
+      "m"
+    ],
+    "variants": [
+      [
+        5,
+        3
+      ],
+      [
+        5,
+        2
+      ]
+    ],
+    "question": "从两个人开始倒推，报数间隔改变了哪一步？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "0",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "一个人时幸存者下标是 0。",
+      "watch": "f(1) = 0"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "0"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "两人时 (0 + 3) % 2 = 1，三人时 (1 + 3) % 3 = 1。",
+      "watch": "f(2) = 1  ·  f(3) = 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "0"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "0",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "四人时回到 0，五人时为 (0 + 3) % 5 = 3。",
+      "watch": "f(4) = 0  ·  f(5) = 3"
+    }
+  ]
+}

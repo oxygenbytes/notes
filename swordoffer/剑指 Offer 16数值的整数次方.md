@@ -7,54 +7,52 @@ tags:
   - SwordOffer
   - LeetCode
 draft: false
+visualization: swordoffer/16
 ---
 
 ## 题目
 
-```text
-实现函数double Power(double base, int exponent)，求base的exponent次方。不得使用库函数，同时不需要考虑大数
-问题。
+[原题 · LCR 134 Pow(x, n) ↗](https://leetcode.cn/problems/shu-zhi-de-zheng-shu-ci-fang-lcof/)
 
-示例 1:
+实现函数double Power(double base, int exponent)，求base的exponent次方。不得使用库函数，同时不需要考虑大数问题。
 
-输入: 2.00000, 10
-输出: 1024.00000
+> 输入　`x = 2，n = 10`
+>
+> 输出　`1024`
+>
+> 10 写成二进制是 1010，取 2 的二次方和八次方相乘，得到 1024。
 
-示例 2:
+**范围**　指数为 32 位有符号整数，底数为 0 时不取负指数。
 
-输入: 2.10000, 3
-输出: 9.26100
+<details>
+<summary>其他示例</summary>
 
-示例 3:
+- `2.00000, 10` → `1024.00000`
+- `2.10000, 3` → `9.26100`
+- `2.00000, -2` → `0.25000`
 
-输入: 2.00000, -2
-输出: 0.25000
-解释: 2-2 = 1/22 = 1/4 = 0.25
+</details>
 
-说明:
+## 解题思路
 
--100.0 < x < 100.0
-n 是 32 位有符号整数，其数值范围是 [−231, 231 − 1] 。
+把指数写成二进制。每次底数平方，指数右移，移走的位是 1 才把当前底数乘进答案。负指数最后取倒数。
 
-注意：本题与主站 50 题相同：https://leetcode-cn.com/problems/powx-n/
-Related Topics 递归
-```
+## 交互图解
 
-## 参考实现
+[分步示例](https://github.com/oxygenbytes/notes/blob/main/visualizations/swordoffer/16.json)
+
+## 代码实现
+
+### 参考实现
+
+[GitHub ↗](https://github.com/oxygenbytes/notes/blob/main/solutions/articles/swordoffer/16.cpp)
 
 ```cpp
-/*
-* 剑指 Offer 16 数值的整数次方
-* 2021-02-18 11:32:22
-* @author oxygenbytes
-*/ 
-#include "leetcode.h" 
-
 class Solution {
 public:
     double myPow(double x, int n) {
         double ans = 1;
-        long long b = abs(n);
+        long long b = abs(static_cast<long long>(n));
         while(b){
             if(b & 1) ans = ans * x;
             x = x * x;
@@ -64,8 +62,14 @@ public:
         return ans;
     }
 };
-
-     
 ```
 
-原始代码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-16.cpp) · [C++ (swordoffer)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-16.cpp)
+历史源码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-16.cpp) · [C++ (swordoffer)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-16.cpp)
+
+## 复杂度分析
+
+**时间**　`O(log(|n|+1))`。
+
+**额外空间**　`O(1)`。
+
+指数每次右移一位，底数随之平方，只用几个数保存累积结果和剩余指数。

@@ -7,50 +7,38 @@ tags:
   - SwordOffer
   - LeetCode
 draft: false
+visualization: swordoffer/04
 ---
 
 ## 题目
 
-```text
-在一个 n * m 的二维数组中，每一行都按照从左到右递增的顺序排序，每一列都按照从上到下递增的顺序排序。请完成一个高效的函数，输入这样的一个二维数组和一个
-整数，判断数组中是否含有该整数。
+[原题 · LCR 121 寻找目标值 - 二维数组 ↗](https://leetcode.cn/problems/er-wei-shu-zu-zhong-de-cha-zhao-lcof/)
 
-示例:
+在一个 n × m 的二维数组中，每一行从左到右递增，每一列从上到下递增。请完成一个高效的函数，输入这样的一个二维数组和一个整数，判断数组中是否含有该整数。
 
-现有矩阵 matrix 如下：
+> 输入　`grid = [[1, 3, 5], [7, 9, 11], [13, 15, 17]]，target = 9`
+>
+> 输出　`true`
+>
+> 从右上角的 5 开始，比 9 小，往下走到 11，再往左就找到了 9。
 
-[
- [1,   4,  7, 11, 15],
- [2,   5,  8, 12, 19],
- [3,   6,  9, 16, 22],
- [10, 13, 14, 17, 24],
- [18, 21, 23, 26, 30]
-]
+**范围**　0 ≤ n, m ≤ 1000，矩阵为空时返回 false。
 
-给定 target = 5，返回 true。
+## 解题思路
 
-给定 target = 20，返回 false。
+从右上角出发。当前值太大就排除整列，太小就排除整行。每次比较都能少看一行或一列。
 
-限制：
+## 交互图解
 
-0 <= n <= 1000
+[分步示例](https://github.com/oxygenbytes/notes/blob/main/visualizations/swordoffer/04.json)
 
-0 <= m <= 1000
+## 代码实现
 
-注意：本题与主站 240 题相同：https://leetcode-cn.com/problems/search-a-2d-matrix-ii/
-Related Topics 数组 双指针
-```
+### 参考实现
 
-## 参考实现
+[GitHub ↗](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-04.cpp)
 
 ```cpp
-/*
-* 剑指 Offer 04 二维数组中的查找
-* 2021-02-18 11:28:36
-* @author oxygenbytes
-*/ 
-#include "leetcode.h" 
-
 class Solution {
 public:
     bool findNumberIn2DArray(vector<vector<int>>& matrix, int target) {
@@ -70,11 +58,11 @@ public:
         return false;
     }
 };
-
-     
 ```
 
-## Go 解法
+### Go 解法
+
+[GitHub ↗](https://github.com/oxygenbytes/notes/blob/main/solutions/go/leetcode/offer-04.go)
 
 ```go
 func findNumberIn2DArray(matrix [][]int, target int) bool {
@@ -95,7 +83,9 @@ func findNumberIn2DArray(matrix [][]int, target int) bool {
 }
 ```
 
-## JavaScript 解法
+### JavaScript 解法
+
+[GitHub ↗](https://github.com/oxygenbytes/notes/blob/main/solutions/articles/swordoffer/04.js)
 
 ```js
 var findNumberIn2DArray = function (matrix, target) {
@@ -112,4 +102,12 @@ var findNumberIn2DArray = function (matrix, target) {
 };
 ```
 
-原始代码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-04.cpp) · [C++ (swordoffer)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-04.cpp) · [Go](https://github.com/oxygenbytes/notes/blob/main/solutions/go/leetcode/offer-04.go) · [JavaScript](https://github.com/oxygenbytes/notes/blob/main/solutions/js/leetcode/offer-04.js)
+历史源码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-04.cpp) · [JavaScript](https://github.com/oxygenbytes/notes/blob/main/solutions/js/leetcode/offer-04.js)
+
+## 复杂度分析
+
+**时间**　`O(m+n)`。
+
+**额外空间**　`O(1)`。
+
+每步排除一行或一列，最多走 m + n − 1 步，只需两个下标。

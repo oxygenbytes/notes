@@ -1,0 +1,105 @@
+{
+  "title": "两数之和",
+  "example": "k = 5",
+  "kind": "tree",
+  "simulation": {
+    "type": "algorithm",
+    "group": "trees",
+    "algorithm": "treePair",
+    "fields": [
+      "root",
+      "k"
+    ],
+    "variants": [
+      [
+        [
+          5,
+          3,
+          6,
+          2,
+          4,
+          null,
+          7
+        ],
+        9
+      ],
+      [
+        [
+          5,
+          3,
+          6,
+          2,
+          4,
+          null,
+          7
+        ],
+        14
+      ]
+    ],
+    "question": "可以让同一个 7 配对两次吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "2"
+          }
+        ],
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "caption": "中序先访问 1，找不到 4，记下 1。",
+      "watch": "查 4  ·  存 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "caption": "还没见过 3，记下 2。",
+      "watch": "查 3  ·  存 2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "查到 5 − 3 = 2，两个不同节点能凑成 5。",
+      "watch": "查 2  ·  命中"
+    }
+  ]
+}

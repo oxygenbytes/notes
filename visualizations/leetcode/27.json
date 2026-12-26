@@ -1,0 +1,331 @@
+{
+  "title": "双指针",
+  "example": "val = 3",
+  "kind": "array",
+  "simulation": {
+    "type": "algorithm",
+    "group": "arrays",
+    "algorithm": "remove",
+    "fields": [
+      "nums",
+      "val"
+    ],
+    "variants": [
+      [
+        [
+          3,
+          2,
+          2,
+          3
+        ],
+        3
+      ],
+      [
+        [
+          3,
+          2,
+          2,
+          3
+        ],
+        2
+      ]
+    ],
+    "question": "哪些元素会落到数组前面？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "3",
+            "state": "current",
+            "above": "j · 读",
+            "below": "i · 写"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "4"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "5"
+          }
+        ]
+      ],
+      "caption": "跳过 3，只有 j 右移，i 留在下标 0。",
+      "watch": "i = 0  ·  j = 0"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "3",
+            "state": "target",
+            "below": "i · 写"
+          },
+          {
+            "value": "2",
+            "state": "current",
+            "above": "j · 读"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "4"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "5"
+          }
+        ]
+      ],
+      "arrow": [
+        1,
+        0
+      ],
+      "caption": "把下标 1 的 2 写到下标 0，再把 i 和 j 各往右移一格。",
+      "watch": "i = 0  ·  j = 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "target",
+            "below": "i · 写"
+          },
+          {
+            "value": "2",
+            "state": "current",
+            "above": "j · 读"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "4"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "5"
+          }
+        ]
+      ],
+      "arrow": [
+        2,
+        1
+      ],
+      "caption": "把下标 2 的 2 写到下标 1，再把 i 和 j 各往右移一格。",
+      "watch": "i = 1  ·  j = 2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "target",
+            "below": "i · 写"
+          },
+          {
+            "value": "3",
+            "state": "current",
+            "above": "j · 读"
+          },
+          {
+            "value": "4"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "5"
+          }
+        ]
+      ],
+      "caption": "跳过 3，只有 j 右移，i 留在下标 2。",
+      "watch": "i = 2  ·  j = 3"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "target",
+            "below": "i · 写"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "4",
+            "state": "current",
+            "above": "j · 读"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "5"
+          }
+        ]
+      ],
+      "arrow": [
+        4,
+        2
+      ],
+      "caption": "把下标 4 的 4 写到下标 2，再把 i 和 j 各往右移一格。",
+      "watch": "i = 2  ·  j = 4"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "4",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "target",
+            "below": "i · 写"
+          },
+          {
+            "value": "4"
+          },
+          {
+            "value": "3",
+            "state": "current",
+            "above": "j · 读"
+          },
+          {
+            "value": "5"
+          }
+        ]
+      ],
+      "caption": "跳过 3，只有 j 右移，i 留在下标 3。",
+      "watch": "i = 3  ·  j = 5"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "4",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "target",
+            "below": "i · 写"
+          },
+          {
+            "value": "4"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "5",
+            "state": "current",
+            "above": "j · 读"
+          }
+        ]
+      ],
+      "arrow": [
+        6,
+        3
+      ],
+      "caption": "把下标 6 的 5 写到下标 3，再把 i 和 j 各往右移一格。",
+      "watch": "i = 3  ·  j = 6"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "4",
+            "state": "kept"
+          },
+          {
+            "value": "5",
+            "state": "kept"
+          },
+          {
+            "value": "4",
+            "state": "unused",
+            "below": "i = 4"
+          },
+          {
+            "value": "3",
+            "state": "unused"
+          },
+          {
+            "value": "5",
+            "state": "unused"
+          }
+        ]
+      ],
+      "caption": "返回 4，前 4 项是 [2, 2, 4, 5]，后面的值不用管。",
+      "watch": "i = 4  ·  j = 7"
+    }
+  ]
+}

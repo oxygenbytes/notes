@@ -6,55 +6,49 @@ topic: 字符串
 tags:
   - LeetCode
 draft: false
+visualization: leetcode/28
 ---
 
 ## 题目
 
-```text
-实现 strStr() 函数。
+[原题 ↗](https://leetcode.cn/problems/find-the-index-of-the-first-occurrence-in-a-string/)
 
-给你两个字符串 haystack 和 needle ，请你在 haystack 字符串中找出 needle 字符串出现的第一个位置（下标从 0 开始）。如
-果不存在，则返回 -1 。
+实现 strStr()。在字符串 haystack 中找到 needle 第一次出现的位置，返回从 0 开始的下标。找不到返回 −1，按这版题意，空模式串返回 0。
 
-说明：
+> 输入　`text = "abababca"，pattern = "ababca"`
+>
+> 输出　`2`
+>
+> 开头的 abab 已经匹配，接下来 a 和 c 不同。保留后缀 ab，从下标 2 接着匹配。
 
-当 needle 是空字符串时，我们应当返回什么值呢？这是一个在面试中很好的问题。
+**范围**　0 ≤ haystack.length, needle.length ≤ 5 × 10⁴，haystack 和 needle 仅由小写英文字符组成。
 
-对于本题而言，当 needle 是空字符串时我们应当返回 0 。这与 C 语言的 strstr() 以及 Java 的 indexOf() 定义相符。
+<details>
+<summary>其他示例</summary>
 
-示例 1：
+- `haystack = "hello", needle = "ll"` → `2`
+- `haystack = "aaaaa", needle = "bba"` → `-1`
+- `haystack = "", needle = ""` → `0`
 
-输入：haystack = "hello", needle = "ll"
-输出：2
+</details>
 
-示例 2：
+## 解题思路
 
-输入：haystack = "aaaaa", needle = "bba"
-输出：-1
+先求模式每个前缀的最长相等真前后缀。匹配失败时沿这个表回退模式指针，文本指针不需要回头。
 
-示例 3：
+文本已经匹配了 `abab`。失配时，末尾的 `ab` 刚好也是模式串开头的 `ab`，这两位可以不用再比。
 
-输入：haystack = "", needle = ""
-输出：0
+## 交互图解
 
-提示：
+[分步示例](https://github.com/oxygenbytes/notes/blob/main/visualizations/leetcode/28.json)
 
-0 <= haystack.length, needle.length <= 5 * 104
-haystack 和 needle 仅由小写英文字符组成
+## 代码实现
 
-Related Topics 双指针 字符串
-```
+### 参考实现
 
-## 参考实现
+[GitHub ↗](https://github.com/oxygenbytes/notes/blob/main/solutions/articles/leetcode/28.cpp)
 
 ```cpp
-/*
-* 28 实现 strStr()
-* 2021-06-11 17:48:58
-* @author oxygenbytes
-*/ 
-#include "leetcode.h" 
-
 class Solution {
 public:
     int strStr(string haystack, string needle) {
@@ -82,7 +76,12 @@ public:
         return -1;
     }
 };
-
-
-   
 ```
+
+## 复杂度分析
+
+**时间**　`O(m+n)`。
+
+**额外空间**　`O(m)`。
+
+模式长 m，文本长 n。建表和查找时，模式指针回退的总步数不会超过前进的总步数。前缀表有 m 项。

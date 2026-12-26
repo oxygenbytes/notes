@@ -1,0 +1,126 @@
+{
+  "title": "等分链表",
+  "example": "k = 3",
+  "kind": "list",
+  "simulation": {
+    "type": "algorithm",
+    "group": "lists",
+    "algorithm": "parts",
+    "fields": [
+      "head",
+      "k"
+    ],
+    "variants": [
+      [
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        3
+      ],
+      [
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        8
+      ]
+    ],
+    "question": "除不尽时，多出来的节点分给前几段？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "4"
+          },
+          {
+            "value": "5"
+          }
+        ]
+      ],
+      "caption": "数出 5 个节点，5 ÷ 3 商 1 余 2。",
+      "watch": "base = 1  ·  extra = 2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "3"
+          },
+          {
+            "value": "4"
+          },
+          {
+            "value": "5"
+          }
+        ]
+      ],
+      "caption": "前两段各多分一个节点，先在 2 后断开。",
+      "watch": "第 1 段 2 个节点"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "3",
+            "state": "kept"
+          },
+          {
+            "value": "4",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "5",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "在 4 后再断开，三段长度为 2、2、1。",
+      "watch": "长度 [2, 2, 1]"
+    }
+  ]
+}

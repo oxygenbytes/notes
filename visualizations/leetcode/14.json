@@ -1,0 +1,107 @@
+{
+  "title": "公共前缀",
+  "example": "flower、flow、fly",
+  "kind": "array",
+  "simulation": {
+    "type": "algorithm",
+    "group": "strings",
+    "algorithm": "common",
+    "fields": [
+      "words"
+    ],
+    "variants": [
+      [
+        [
+          "flower",
+          "flow",
+          "flight"
+        ]
+      ],
+      [
+        [
+          "flower",
+          "flow",
+          "flour"
+        ]
+      ]
+    ],
+    "question": "哪个词让公共前缀再次缩短？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "f",
+            "state": "current"
+          },
+          {
+            "value": "l"
+          },
+          {
+            "value": "o"
+          },
+          {
+            "value": "w"
+          },
+          {
+            "value": "e"
+          },
+          {
+            "value": "r"
+          }
+        ]
+      ],
+      "caption": "先把 flower 当作候选。",
+      "watch": "前缀长度 6"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "f",
+            "state": "kept"
+          },
+          {
+            "value": "l",
+            "state": "kept"
+          },
+          {
+            "value": "o",
+            "state": "current"
+          },
+          {
+            "value": "w",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "和 flow 比较，只剩 flow。",
+      "watch": "前缀长度 4"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "f",
+            "state": "kept"
+          },
+          {
+            "value": "l",
+            "state": "kept"
+          },
+          {
+            "value": "o",
+            "state": "unused"
+          },
+          {
+            "value": "w",
+            "state": "unused"
+          }
+        ]
+      ],
+      "caption": "fly 的第三个字母不同，保留 fl。",
+      "watch": "前缀长度 2"
+    }
+  ]
+}

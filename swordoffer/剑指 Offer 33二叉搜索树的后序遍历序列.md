@@ -7,46 +7,38 @@ tags:
   - SwordOffer
   - LeetCode
 draft: false
+visualization: swordoffer/33
 ---
 
 ## 题目
 
-```text
-输入一个整数数组，判断该数组是不是某二叉搜索树的后序遍历结果。如果是则返回 true，否则返回 false。假设输入的数组的任意两个数字都互不相同。
+[原题 · LCR 152 验证二叉搜索树的后序遍历序列 ↗](https://leetcode.cn/problems/er-cha-sou-suo-shu-de-hou-xu-bian-li-xu-lie-lcof/)
 
-参考以下这颗二叉搜索树：
+输入一个整数数组，判断它是否可能是某棵二叉搜索树的后序遍历序列。假设数组中任意两个数字互不相同。
 
-     5
-   / \
-  2   6
- / \
-1   3
+> 输入　`postorder = [1, 3, 2, 6, 5]`
+>
+> 输出　`true`
+>
+> 末尾的 5 是根。前面的 1、3、2 都小于 5，右边的 6 大于 5。再看左边，2 也能把 1 和 3 分开。
 
-示例 1：
+**范围**　数组长度 ≤ 1000。
 
-输入: [1,6,3,2,5]
-输出: false
+## 解题思路
 
-示例 2：
+末项是根。前面先是一段小于根的数，接下来必须全都大于根。检查分界后对这两段递归做同样的判断。
 
-输入: [1,3,2,6,5]
-输出: true
+## 交互图解
 
-提示：
+[分步示例](https://github.com/oxygenbytes/notes/blob/main/visualizations/swordoffer/33.json)
 
-数组长度 <= 1000
-```
+## 代码实现
 
-## 参考实现
+### 参考实现
+
+[GitHub ↗](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-33.cpp)
 
 ```cpp
-/*
-* 剑指 Offer 33 二叉搜索树的后序遍历序列
-* 2021-02-18 11:38:09
-* @author oxygenbytes
-*/ 
-#include "leetcode.h" 
-
 class Solution {
 public:
     bool verifyPostorder(vector<int>& postorder) {
@@ -70,8 +62,14 @@ public:
         return verify(postorder, left, pivot - 1) && verify(postorder, pivot, right - 1);
     }
 };
-
-     
 ```
 
-原始代码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-33.cpp) · [C++ (swordoffer)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-33.cpp)
+历史源码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-33.cpp)
+
+## 复杂度分析
+
+**时间**　`O(n²)`。
+
+**额外空间**　`O(n)`。
+
+每层都要找分界并检查剩余区间。单调序列每次只少一个元素，栈深可达 n。

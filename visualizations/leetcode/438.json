@@ -1,0 +1,95 @@
+{
+  "title": "固定窗口",
+  "example": "p = ab",
+  "kind": "array",
+  "simulation": {
+    "type": "algorithm",
+    "group": "search",
+    "algorithm": "anagrams",
+    "fields": [
+      "s",
+      "p"
+    ],
+    "variants": [
+      [
+        "cbaebabacd",
+        "abc"
+      ],
+      [
+        "cbaebabacd",
+        "abb"
+      ]
+    ],
+    "question": "窗口长度固定，重复字符也要计数。"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "a",
+            "state": "kept"
+          },
+          {
+            "value": "b",
+            "state": "current"
+          },
+          {
+            "value": "a"
+          },
+          {
+            "value": "c"
+          }
+        ]
+      ],
+      "caption": "第一个窗口 ab，起点 0。",
+      "watch": "a×1  b×1  ·  起点 0"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "a",
+            "state": "unused"
+          },
+          {
+            "value": "b",
+            "state": "kept"
+          },
+          {
+            "value": "a",
+            "state": "current"
+          },
+          {
+            "value": "c"
+          }
+        ]
+      ],
+      "caption": "移走 a 再加入 a，ba 仍匹配，起点 1。",
+      "watch": "a×1  b×1  ·  起点 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "a",
+            "state": "unused"
+          },
+          {
+            "value": "b",
+            "state": "unused"
+          },
+          {
+            "value": "a"
+          },
+          {
+            "value": "c",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "ac 缺少 b，结果为 [0, 1]。",
+      "watch": "a×1  c×1  ·  不匹配"
+    }
+  ]
+}

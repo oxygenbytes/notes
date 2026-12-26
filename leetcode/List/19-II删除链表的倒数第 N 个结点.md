@@ -6,45 +6,46 @@ topic: 链表
 tags:
   - LeetCode
 draft: false
+visualization: leetcode/19-ii
 ---
-
-[原题 ↗](https://leetcode.cn/problems/remove-nth-node-from-end-of-list/)
-
-先让快指针多走 n 步，再同步前进。哑节点能把删除头节点也归入一般情形。
 
 ## 题目
 
-```text
+[原题 ↗](https://leetcode.cn/problems/remove-nth-node-from-end-of-list/)
+
 给你一个链表，删除链表的倒数第 n 个结点，并且返回链表的头结点。
 
-进阶：你能尝试使用一趟扫描实现吗？
+进阶，你能尝试使用一趟扫描实现吗？
 
-示例 1：
+> 输入　`head = [1, 2, 3, 4, 5]，n = 2`
+>
+> 输出　`[1, 2, 3, 5]`
+>
+> 从末尾数，5 是第一个，4 是第二个。让 3 直接指向 5。
 
-输入：head = [1,2,3,4,5], n = 2
-输出：[1,2,3,5]
+**范围**　链表中结点的数目为 sz，1 ≤ sz ≤ 30，0 ≤ Node.val ≤ 100，1 ≤ n ≤ sz。
 
-示例 2：
+<details>
+<summary>其他示例</summary>
 
-输入：head = [1], n = 1
-输出：[]
+- `head = [1], n = 1` → `[]`
+- `head = [1,2], n = 1` → `[1]`
 
-示例 3：
+</details>
 
-输入：head = [1,2], n = 1
-输出：[1]
+## 解题思路
 
-提示：
+先让快指针多走 n 步，再同步前进。哑节点能把删除头节点也归入一般情形。
 
-链表中结点的数目为 sz
-1 <= sz <= 30
-0 <= Node.val <= 100
-1 <= n <= sz
+## 交互图解
 
-Related Topics 链表 双指针
-```
+[分步示例](https://github.com/oxygenbytes/notes/blob/main/visualizations/leetcode/19-ii.json)
 
-## C++ 解法
+## 代码实现
+
+### C++ 解法
+
+[GitHub ↗](https://github.com/oxygenbytes/notes/blob/main/solutions/articles/leetcode/19-ii.cpp)
 
 ```cpp
 class Solution {
@@ -71,16 +72,11 @@ public:
 };
 ```
 
-## 早期写法
+### 早期写法
+
+[GitHub ↗](https://github.com/oxygenbytes/notes/blob/main/solutions/articles/leetcode/19-ii.early.cpp)
 
 ```cpp
-/*
-* 19 删除链表的倒数第 N 个结点
-* 2021-02-26 20:15:55
-* @author oxygenbytes
-*/ 
-#include "leetcode.h" 
-
 /**
  * Definition for singly-linked list.
  * struct ListNode {
@@ -106,15 +102,19 @@ public:
         }
 
         slow->next = slow->next->next;
-        return dummy.next;
+        return dummy->next;
     }
 };
-
-     
 ```
 
-## 其他版本
+历史源码　[C++](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/lc-19.cpp)
 
-- [2021-02-22 的题解](/leetcode/list/19删除链表的倒数第-n-个结点/)
+其他版本　[2021-02-22 的题解](/leetcode/list/19删除链表的倒数第-n-个结点/)
 
-原始代码　[C++](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/lc-19.cpp)
+## 复杂度分析
+
+**时间**　`O(L)`。
+
+**额外空间**　`O(1)`。
+
+L 为链表长度。两个指针都只向前走，删除时只改链接。

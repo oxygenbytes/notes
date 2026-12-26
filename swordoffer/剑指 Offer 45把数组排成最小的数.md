@@ -7,45 +7,45 @@ tags:
   - SwordOffer
   - LeetCode
 draft: false
+visualization: swordoffer/45
 ---
 
 ## 题目
 
-```text
+[原题 · LCR 164 破解闯关密码 ↗](https://leetcode.cn/problems/ba-shu-zu-pai-cheng-zui-xiao-de-shu-lcof/)
+
 输入一个非负整数数组，把数组里所有数字拼接起来排成一个数，打印能拼接出的所有数字中最小的一个。
 
-示例 1:
+> 输入　`nums = [3, 30, 34, 5, 9]`
+>
+> 输出　`"3033459"`
+>
+> 30 拼在 3 前面是 303，反过来是 330，所以先放 30。
 
-输入: [10,2]
-输出: "102"
+**范围**　1 ≤ nums.length ≤ 100，结果以字符串返回，保留拼接后的前导零。
 
-示例 2:
+<details>
+<summary>其他示例</summary>
 
-输入: [3,30,34,5,9]
-输出: "3033459"
+- `[10,2]` → `"102"`
 
-提示:
+</details>
 
-0 < nums.length <= 100
+## 解题思路
 
-说明:
+比较两个字符串时，把两种拼法都写出来。谁放在前面能让拼接结果更小，谁就排在前面。
 
-输出结果可能非常大，所以你需要返回一个字符串而不是整数
-拼接起来的数字可能会有前导 0，最后结果不需要去掉前导 0
+## 交互图解
 
-Related Topics 排序
-```
+[分步示例](https://github.com/oxygenbytes/notes/blob/main/visualizations/swordoffer/45.json)
 
-## 参考实现
+## 代码实现
+
+### 参考实现
+
+[GitHub ↗](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-45.cpp)
 
 ```cpp
-/*
-* 剑指 Offer 45 把数组排成最小的数
-* 2021-02-18 11:42:05
-* @author oxygenbytes
-*/ 
-#include "leetcode.h" 
-
 class Solution {
 public:
     string minNumber(vector<int>& nums) {
@@ -59,8 +59,12 @@ public:
         return as + bs < bs + as;
     }
 };
-
-     
 ```
 
-原始代码　[C++ (swordoffer)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-45.cpp)
+## 复杂度分析
+
+**时间**　`O(nL log n)`。
+
+**额外空间**　`O(nL)`。
+
+n 个数字最多各有 L 位，每次比较需要拼接两段，另存 n 个数字的字符串形式。

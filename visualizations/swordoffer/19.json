@@ -1,0 +1,544 @@
+{
+  "title": "正则匹配",
+  "example": "aa  ×  a*",
+  "kind": "matrix",
+  "simulation": {
+    "type": "algorithm",
+    "group": "dp",
+    "algorithm": "regex",
+    "fields": [
+      "s",
+      "p"
+    ],
+    "variants": [
+      [
+        "aab",
+        "c*a*b"
+      ],
+      [
+        "aab",
+        "c*ab"
+      ]
+    ],
+    "question": "星号可以跳过整组，也可以继续消耗字符。"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "a",
+            "state": "axis"
+          },
+          {
+            "value": "*",
+            "state": "axis"
+          }
+        ],
+        [
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ],
+        [
+          {
+            "value": "a",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ],
+        [
+          {
+            "value": "a",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ]
+      ],
+      "watch": "行  aa    列  a*",
+      "caption": "1 表示能匹配，0 表示不能。空模式只能匹配空串，星号能不能匹配空串还要单独算。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "a",
+            "state": "target"
+          },
+          {
+            "value": "*",
+            "state": "axis"
+          }
+        ],
+        [
+          {
+            "value": "∅",
+            "state": "target"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "0",
+            "state": "current"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ],
+        [
+          {
+            "value": "a",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ],
+        [
+          {
+            "value": "a",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ]
+      ],
+      "watch": "dp[0][1] = 0",
+      "caption": "普通字符 a 要消耗一个输入字符，空串不够。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "a",
+            "state": "axis"
+          },
+          {
+            "value": "*",
+            "state": "target"
+          }
+        ],
+        [
+          {
+            "value": "∅",
+            "state": "target"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "a",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ],
+        [
+          {
+            "value": "a",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ]
+      ],
+      "watch": "dp[0][2] = 1 或 0 = 1",
+      "caption": "跳过 a*，空串仍能匹配。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "a",
+            "state": "target"
+          },
+          {
+            "value": "*",
+            "state": "axis"
+          }
+        ],
+        [
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1"
+          }
+        ],
+        [
+          {
+            "value": "a",
+            "state": "target"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ],
+        [
+          {
+            "value": "a",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ]
+      ],
+      "watch": "dp[1][1] = 1",
+      "caption": "两边末尾都是 a，各去掉一个字符，查看左上格。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "a",
+            "state": "axis"
+          },
+          {
+            "value": "*",
+            "state": "target"
+          }
+        ],
+        [
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "a",
+            "state": "target"
+          },
+          {
+            "value": "0",
+            "state": "kept"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "a",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ]
+      ],
+      "watch": "dp[1][2] = 0 或 1 = 1",
+      "caption": "跳过 a* 时模式为空，匹配失败。用 a* 多匹配一个 a，沿用上方结果。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "a",
+            "state": "target"
+          },
+          {
+            "value": "*",
+            "state": "axis"
+          }
+        ],
+        [
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1"
+          }
+        ],
+        [
+          {
+            "value": "a",
+            "state": "axis"
+          },
+          {
+            "value": "0",
+            "state": "kept"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "1"
+          }
+        ],
+        [
+          {
+            "value": "a",
+            "state": "target"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "0",
+            "state": "current"
+          },
+          {
+            "value": "·",
+            "state": "unused"
+          }
+        ]
+      ],
+      "watch": "dp[2][1] = 0",
+      "caption": "两边末尾都是 a，各去掉一个字符，查看左上格。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "a",
+            "state": "axis"
+          },
+          {
+            "value": "*",
+            "state": "target"
+          }
+        ],
+        [
+          {
+            "value": "∅",
+            "state": "axis"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1"
+          }
+        ],
+        [
+          {
+            "value": "a",
+            "state": "axis"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "a",
+            "state": "target"
+          },
+          {
+            "value": "0",
+            "state": "kept"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "dp[2][2] = 0 或 1 = 1",
+      "caption": "跳过 a* 时模式为空，匹配失败。用 a* 多匹配一个 a，沿用上方结果。整个字符串匹配成功。"
+    }
+  ]
+}

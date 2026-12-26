@@ -1,0 +1,186 @@
+{
+  "title": "连通填色",
+  "example": "起点 (0, 0)  ·  1 → 2",
+  "kind": "matrix",
+  "simulation": {
+    "type": "algorithm",
+    "group": "matrix",
+    "algorithm": "flood",
+    "fields": [
+      "grid",
+      "row",
+      "col",
+      "color"
+    ],
+    "variants": [
+      [
+        [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        1,
+        1,
+        2
+      ],
+      [
+        [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        1,
+        1,
+        2
+      ]
+    ],
+    "question": "右下角也是原色，为什么可能涂不到？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "0"
+          }
+        ],
+        [
+          {
+            "value": "0"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "0"
+          }
+        ]
+      ],
+      "watch": "原色 1  ·  新色 2",
+      "caption": "先读起点的行和列。若两种颜色相同，直接返回，否则改色可以兼作访问标记。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "0"
+          }
+        ],
+        [
+          {
+            "value": "0"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "0"
+          }
+        ]
+      ],
+      "watch": "从 (0, 0) 向右",
+      "caption": "先把起点改成 2。向上越界，右边是相同的 1，进入右格。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "0"
+          }
+        ],
+        [
+          {
+            "value": "0"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "0"
+          }
+        ]
+      ],
+      "watch": "从 (0, 1) 向下",
+      "caption": "上边越界，右边是 0，不能跨过去。下方仍是 1，继续递归。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "0"
+          }
+        ],
+        [
+          {
+            "value": "0"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "0"
+          }
+        ]
+      ],
+      "watch": "返回 (0, 1) → (0, 0)",
+      "caption": "新位置没有可走的邻格。回到上层后继续检查剩下的方向。共有三个格子改色。"
+    }
+  ]
+}

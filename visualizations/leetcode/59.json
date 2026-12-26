@@ -1,0 +1,189 @@
+{
+  "title": "螺旋填数",
+  "example": "n = 3",
+  "kind": "matrix",
+  "simulation": {
+    "type": "algorithm",
+    "group": "matrix",
+    "algorithm": "fillSpiral",
+    "fields": [
+      "n"
+    ],
+    "variants": [
+      [
+        3
+      ],
+      [
+        4
+      ]
+    ],
+    "question": "奇数阶和偶数阶，最后一格分别在哪？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ]
+      ],
+      "caption": "第一行向右填满。",
+      "watch": "方向 →"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "4",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "5",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "碰到右边界，转向下。",
+      "watch": "方向 ↓"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          }
+        ],
+        [
+          {
+            "value": "8",
+            "state": "current"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "4"
+          }
+        ],
+        [
+          {
+            "value": "7",
+            "state": "kept"
+          },
+          {
+            "value": "6",
+            "state": "kept"
+          },
+          {
+            "value": "5"
+          }
+        ]
+      ],
+      "caption": "底边从右向左写 6、7，再往上填 8。",
+      "watch": "方向 ← 再 ↑"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          }
+        ],
+        [
+          {
+            "value": "8"
+          },
+          {
+            "value": "9",
+            "state": "current"
+          },
+          {
+            "value": "4"
+          }
+        ],
+        [
+          {
+            "value": "7"
+          },
+          {
+            "value": "6"
+          },
+          {
+            "value": "5"
+          }
+        ]
+      ],
+      "caption": "上面已有数字，向右填入最后的 9。",
+      "watch": "方向 →  ·  9 格填满"
+    }
+  ]
+}

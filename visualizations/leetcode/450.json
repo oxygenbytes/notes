@@ -1,0 +1,102 @@
+{
+  "title": "删除节点",
+  "example": "key = 2",
+  "kind": "tree",
+  "simulation": {
+    "type": "algorithm",
+    "group": "trees",
+    "algorithm": "erase",
+    "fields": [
+      "root",
+      "key"
+    ],
+    "variants": [
+      [
+        [
+          5,
+          3,
+          6,
+          2,
+          4,
+          null,
+          7
+        ],
+        3
+      ],
+      [
+        [
+          5,
+          3,
+          6,
+          2,
+          4,
+          null,
+          7
+        ],
+        6
+      ]
+    ],
+    "question": "删除有两个孩子的节点，谁来替代它？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "caption": "找到待删节点，左右子树都存在。",
+      "watch": "左、右孩子均存在"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "target"
+          }
+        ],
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "右子树最小的值是 3，用它替换根。",
+      "watch": "后继 min(右子树) = 3"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "3",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "删除原来的 3，保留左孩子 1。",
+      "watch": "中序 [1, 3]"
+    }
+  ]
+}

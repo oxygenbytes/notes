@@ -1,0 +1,148 @@
+{
+  "title": "下标栈",
+  "example": "输入 ())()",
+  "kind": "array",
+  "simulation": {
+    "type": "algorithm",
+    "group": "strings",
+    "algorithm": "longestValid",
+    "fields": [
+      "s"
+    ],
+    "variants": [
+      [
+        ")()())"
+      ],
+      [
+        "(()())"
+      ]
+    ],
+    "question": "最后一个不合法的位置如何划定左边界？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "(",
+            "state": "current"
+          },
+          {
+            "value": ")"
+          },
+          {
+            "value": ")"
+          },
+          {
+            "value": "("
+          },
+          {
+            "value": ")"
+          }
+        ]
+      ],
+      "watch": "栈 [−1, 0]",
+      "caption": "先放一个边界 −1。下标 0 是左括号，入栈。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "(",
+            "state": "kept"
+          },
+          {
+            "value": ")",
+            "state": "current"
+          },
+          {
+            "value": ")"
+          },
+          {
+            "value": "("
+          },
+          {
+            "value": ")"
+          }
+        ]
+      ],
+      "watch": "栈 [−1]  ·  1 − (−1) = 2",
+      "caption": "右括号弹掉 0。剩下的栈顶在合法段前一位，直接相减就得到长度。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "("
+          },
+          {
+            "value": ")"
+          },
+          {
+            "value": ")",
+            "state": "current"
+          },
+          {
+            "value": "("
+          },
+          {
+            "value": ")"
+          }
+        ]
+      ],
+      "watch": "栈 [2]",
+      "caption": "下标 2 又来一个右括号，弹完栈空了。它无法配对，成为新的边界。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "("
+          },
+          {
+            "value": ")"
+          },
+          {
+            "value": ")",
+            "state": "unused"
+          },
+          {
+            "value": "(",
+            "state": "current"
+          },
+          {
+            "value": ")"
+          }
+        ]
+      ],
+      "watch": "栈 [2, 3]",
+      "caption": "下标 3 的左括号先入栈，不能跨过下标 2 向前连。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "("
+          },
+          {
+            "value": ")"
+          },
+          {
+            "value": ")",
+            "state": "unused"
+          },
+          {
+            "value": "(",
+            "state": "kept"
+          },
+          {
+            "value": ")",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "栈 [2]  ·  4 − 2 = 2",
+      "caption": "最后一对匹配。两个长度为 2 的段被多出来的右括号隔开，答案仍是 2。"
+    }
+  ]
+}

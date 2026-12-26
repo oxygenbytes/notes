@@ -1,0 +1,95 @@
+{
+  "title": "冷却调度",
+  "example": "n = 2",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "structures",
+    "algorithm": "schedule",
+    "fields": [
+      "tasks",
+      "n"
+    ],
+    "variants": [
+      [
+        "AAABBB",
+        2
+      ],
+      [
+        "AAABBB",
+        1
+      ]
+    ],
+    "question": "冷却时间少一格，还需要空转吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "A",
+            "state": "current"
+          },
+          {
+            "value": "A"
+          },
+          {
+            "value": "B"
+          },
+          {
+            "value": "B"
+          }
+        ]
+      ],
+      "caption": "统计次数，A 和 B 各两次。",
+      "watch": "A×2  ·  B×2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "A",
+            "state": "kept"
+          },
+          {
+            "value": "B",
+            "state": "kept"
+          },
+          {
+            "value": "空",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "第一轮执行 A、B，第三个时间片必须等待。",
+      "watch": "第 1 轮 3 个时间片"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "A",
+            "state": "kept"
+          },
+          {
+            "value": "B",
+            "state": "kept"
+          },
+          {
+            "value": "空"
+          },
+          {
+            "value": "A",
+            "state": "current"
+          },
+          {
+            "value": "B",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "第二轮只剩 A 和 B，做完即可结束。两个 A 之间必须隔两格，最快也要到第四格才能做第二个 A，两个 B 同理，总长 5。",
+      "watch": "第 2 轮 2 个时间片"
+    }
+  ]
+}

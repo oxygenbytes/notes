@@ -7,42 +7,47 @@ tags:
   - SwordOffer
   - LeetCode
 draft: false
+visualization: swordoffer/29
 ---
 
 ## 题目
 
-```text
+[原题 · LCR 146 螺旋遍历二维数组 ↗](https://leetcode.cn/problems/shun-shi-zhen-da-yin-ju-zhen-lcof/)
+
 输入一个矩阵，按照从外向里以顺时针的顺序依次打印出每一个数字。
 
-示例 1：
+> 输入　`grid = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]`
+>
+> 输出　`[1, 2, 3, 6, 9, 8, 7, 4, 5]`
+>
+> 先绕外圈走完 1、2、3、6、9、8、7、4，最后进入中间的 5。
 
-输入：matrix = [[1,2,3],[4,5,6],[7,8,9]]
-输出：[1,2,3,6,9,8,7,4,5]
+**范围**　0 ≤ matrix.length ≤ 100，0 ≤ matrix[i].length ≤ 100。
 
-示例 2：
+<details>
+<summary>其他示例</summary>
 
-输入：matrix = [[1,2,3,4],[5,6,7,8],[9,10,11,12]]
-输出：[1,2,3,4,8,12,11,10,9,5,6,7]
+- `matrix = [[1,2,3,4],[5,6,7,8],[9,10,11,12]]` → `[1,2,3,4,8,12,11,10,9,5,6,7]`
 
-限制：
+</details>
 
-0 <= matrix.length <= 100
-0 <= matrix[i].length <= 100
+## 解题思路
 
-注意：本题与主站 54 题相同：https://leetcode-cn.com/problems/spiral-matrix/
-Related Topics 数组
-```
+从左上角向右走。下一个位置越界或已经访问过时，顺时针换方向，直到收集完所有元素。
 
-## 参考实现
+只看有没有越界还不够。走完一圈再向上时，前面虽然还在矩阵里，却是起点，得向右转进下一圈。
+
+## 交互图解
+
+[分步示例](https://github.com/oxygenbytes/notes/blob/main/visualizations/swordoffer/29.json)
+
+## 代码实现
+
+### 参考实现
+
+[GitHub ↗](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-29.cpp)
 
 ```cpp
-/*
-* 剑指 Offer 29 顺时针打印矩阵
-* 2021-02-18 11:36:05
-* @author oxygenbytes
-*/ 
-#include "leetcode.h" 
-
 class Solution {
 public:
     vector<int> spiralOrder(vector<vector<int>>& matrix) {
@@ -74,8 +79,14 @@ public:
         return ans;
     }
 };
-
-     
 ```
 
-原始代码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-29.cpp) · [C++ (swordoffer)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-29.cpp)
+历史源码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-29.cpp)
+
+## 复杂度分析
+
+**时间**　`O(mn)`。
+
+**额外空间**　`O(mn)`。
+
+每格只走一次，另外用一张同样大小的表标记走过的位置。

@@ -1,0 +1,95 @@
+{
+  "title": "归并计数",
+  "example": "输入 3、1、2",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "structures",
+    "algorithm": "inversions",
+    "fields": [
+      "nums"
+    ],
+    "variants": [
+      [
+        [
+          7,
+          5,
+          6,
+          4
+        ]
+      ],
+      [
+        [
+          7,
+          5,
+          6,
+          8
+        ]
+      ]
+    ],
+    "question": "右边较小时，左边还有几项能与它组成逆序对？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "3",
+            "state": "current"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "2"
+          }
+        ]
+      ],
+      "caption": "左边排序时，3 和 1 构成一对。",
+      "watch": "(3, 1)"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "合并时先取 1，接着 2 小于左侧剩下的 3。",
+      "watch": "新增 (3, 2)"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "再加一对，总共 2 对。",
+      "watch": "总计 2"
+    }
+  ]
+}

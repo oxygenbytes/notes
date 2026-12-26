@@ -1,0 +1,85 @@
+{
+  "title": "组合",
+  "example": "n = 3，k = 2",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "backtrack",
+    "algorithm": "choose",
+    "fields": [
+      "n",
+      "k"
+    ],
+    "variants": [
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "question": "剩余数字不够填满时，还要继续搜索吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "caption": "第一项取 1。",
+      "watch": "路径 [1]"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "只向右选下一项，得到 [1, 2] 和 [1, 3]。",
+      "watch": "[1, 2]  ·  [1, 3]"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "unused"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "第一项改为 2，只剩 [2, 3]，共 3 组。",
+      "watch": "[2, 3]"
+    }
+  ]
+}

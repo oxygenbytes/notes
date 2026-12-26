@@ -1,0 +1,93 @@
+{
+  "title": "模拟栈",
+  "example": "弹出 2、3、1",
+  "kind": "array",
+  "simulation": {
+    "type": "algorithm",
+    "group": "structures",
+    "algorithm": "popOrder",
+    "fields": [
+      "pushed",
+      "popped"
+    ],
+    "variants": [
+      [
+        [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          4,
+          5,
+          3,
+          2,
+          1
+        ]
+      ],
+      [
+        [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          4,
+          3,
+          5,
+          1,
+          2
+        ]
+      ]
+    ],
+    "question": "下一个待弹元素被谁挡住了？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "压入 1、2，栈顶正好是 2，弹出。",
+      "watch": "下一个弹出 2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "再压 3，也可以立即弹出。",
+      "watch": "下一个弹出 3"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "最后弹出 1，栈空，序列合法。",
+      "watch": "下一个弹出 1"
+    }
+  ]
+}

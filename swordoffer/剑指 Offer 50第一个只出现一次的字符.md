@@ -7,37 +7,38 @@ tags:
   - SwordOffer
   - LeetCode
 draft: false
+visualization: swordoffer/50
 ---
 
 ## 题目
 
-```text
+[原题 · LCR 169 招式拆解 II ↗](https://leetcode.cn/problems/di-yi-ge-zhi-chu-xian-yi-ci-de-zi-fu-lcof/)
+
 在字符串 s 中找出第一个只出现一次的字符。如果没有，返回一个单空格。 s 只包含小写字母。
 
-示例:
+> 输入　`s = "abaccdeff"`
+>
+> 输出　`"b"`
+>
+> a 出现了两次。b 和 d 都只出现一次，按原串顺序先读到 b。
 
-s = "abaccdeff"
-返回 "b"
+**范围**　0 ≤ s 的长度 ≤ 50000。
 
-s = ""
-返回 " "
+## 解题思路
 
-限制：
+第一遍统计每个字符出现几次，第二遍按原串顺序检查，遇到第一个计数为 1 的字符就返回。
 
-0 <= s 的长度 <= 50000
-Related Topics 哈希表
-```
+## 交互图解
 
-## 参考实现
+[分步示例](https://github.com/oxygenbytes/notes/blob/main/visualizations/swordoffer/50.json)
+
+## 代码实现
+
+### 参考实现
+
+[GitHub ↗](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-50.cpp)
 
 ```cpp
-/*
-* 剑指 Offer 50 第一个只出现一次的字符
-* 2021-02-18 11:43:19
-* @author oxygenbytes
-*/ 
-#include "leetcode.h" 
-
 class Solution {
 public:
     char firstUniqChar(string s) {
@@ -49,8 +50,14 @@ public:
         return ' ';
     }
 };
-
-     
 ```
 
-原始代码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-50.cpp) · [C++ (swordoffer)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-50.cpp)
+历史源码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-50.cpp)
+
+## 复杂度分析
+
+**时间**　`O(n)`。
+
+**额外空间**　`O(1)`。
+
+计数和查找各扫一遍，题中字符集只含小写英文字母，表的大小有固定上限。

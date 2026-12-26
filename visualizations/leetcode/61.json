@@ -1,0 +1,94 @@
+{
+  "title": "右旋链表",
+  "example": "k = 1",
+  "kind": "list",
+  "simulation": {
+    "type": "algorithm",
+    "group": "lists",
+    "algorithm": "rotateRing",
+    "fields": [
+      "head",
+      "k"
+    ],
+    "variants": [
+      [
+        [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        2
+      ],
+      [
+        [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        7
+      ]
+    ],
+    "question": "多转一整圈，断口变了吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "长度为 3，把尾节点接回 1。",
+      "watch": "n = 3  ·  k % n = 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "caption": "从 3 走两步到 2。",
+      "watch": "新尾在第 2 个位置"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "3",
+            "state": "kept"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "在 2 后断开，新头为 3。",
+      "watch": "新头 3  ·  新尾 2"
+    }
+  ]
+}

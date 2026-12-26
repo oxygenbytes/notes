@@ -1,0 +1,177 @@
+{
+  "title": "障碍路径",
+  "example": "中心不可走",
+  "kind": "matrix",
+  "simulation": {
+    "type": "algorithm",
+    "group": "dp",
+    "algorithm": "blocked",
+    "fields": [
+      "grid"
+    ],
+    "variants": [
+      [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ]
+    ],
+    "question": "移走中心障碍，哪些格子的计数会变？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "×"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ]
+      ],
+      "caption": "起点记作 1。",
+      "watch": "起点 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "1"
+          }
+        ],
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "0",
+            "state": "current"
+          },
+          {
+            "value": "1"
+          }
+        ],
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ]
+      ],
+      "caption": "障碍位置为 0，右侧只能从上面来。",
+      "watch": "中心障碍  ·  路径数 0"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "1"
+          }
+        ],
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1"
+          }
+        ],
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "终点可以从上、左各走一条，共 2 条。",
+      "watch": "1 + 1 = 2"
+    }
+  ]
+}

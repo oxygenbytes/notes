@@ -1,0 +1,93 @@
+{
+  "title": "哈希表",
+  "example": "目标 9",
+  "kind": "array",
+  "simulation": {
+    "type": "algorithm",
+    "group": "arrays",
+    "algorithm": "pair",
+    "fields": [
+      "nums",
+      "target"
+    ],
+    "variants": [
+      [
+        [
+          2,
+          7,
+          11,
+          15
+        ],
+        9
+      ],
+      [
+        [
+          2,
+          7,
+          11,
+          15
+        ],
+        13
+      ]
+    ],
+    "question": "先查差值，再存下标。同一个位置能用两次吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "5"
+          },
+          {
+            "value": "7"
+          }
+        ]
+      ],
+      "caption": "还没见过 7，记下 2 的下标。",
+      "watch": "查 7  ·  存 2 → 0"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "5",
+            "state": "current"
+          },
+          {
+            "value": "7"
+          }
+        ]
+      ],
+      "caption": "没有 4，记下 5。",
+      "watch": "查 4  ·  存 5 → 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "5"
+          },
+          {
+            "value": "7",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "7 缺一个 2，表中下标为 0。主解先返回当前下标，再返回查到的下标，结果是 [2, 0]。",
+      "watch": "i = 2  ·  map[2] = 0"
+    }
+  ]
+}

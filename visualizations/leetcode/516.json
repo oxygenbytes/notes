@@ -1,0 +1,287 @@
+{
+  "title": "区间递推",
+  "example": "aba  ·  行起点，列终点",
+  "kind": "matrix",
+  "simulation": {
+    "type": "algorithm",
+    "group": "dp",
+    "algorithm": "palSeq",
+    "fields": [
+      "s"
+    ],
+    "variants": [
+      [
+        "bbbab"
+      ],
+      [
+        "bbcba"
+      ]
+    ],
+    "question": "两端相等时，中间可以跳过哪些字符？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "dp[2][2] = 1",
+      "caption": "从最下面一行开始。只有一个 a，最长回文子序列长度为 1。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "1"
+          }
+        ]
+      ],
+      "watch": "dp[1][1] = 1",
+      "caption": "向上移动一行，先填对角线上的 b。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          }
+        ]
+      ],
+      "watch": "dp[1][2] = max(1, 1)",
+      "caption": "ba 的两端不同，只能舍去一个字符，答案为 1。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "1"
+          }
+        ],
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "1"
+          }
+        ]
+      ],
+      "watch": "dp[0][0] = 1",
+      "caption": "回到第一行，先填左端的 a。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "1"
+          }
+        ],
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "1"
+          }
+        ]
+      ],
+      "watch": "dp[0][1] = max(1, 1)",
+      "caption": "ab 也只能保留一个字符。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "1"
+          }
+        ],
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "1"
+          }
+        ]
+      ],
+      "watch": "dp[0][2] = dp[1][1] + 2",
+      "caption": "两个 a 刚好能包住中间的 b。整个 aba 都可以保留，答案为 3。"
+    }
+  ]
+}

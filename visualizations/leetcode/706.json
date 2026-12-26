@@ -1,0 +1,80 @@
+{
+  "title": "链地址法",
+  "example": "桶数 1007",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "structures",
+    "algorithm": "buckets",
+    "fields": [
+      "ops"
+    ],
+    "variants": [
+      [
+        [
+          "put:1:7",
+          "put:1008:8",
+          "get:1",
+          "remove:1",
+          "get:1008"
+        ]
+      ],
+      [
+        [
+          "put:1:7",
+          "put:1:8",
+          "get:1",
+          "remove:1",
+          "get:1008"
+        ]
+      ]
+    ],
+    "question": "同桶不同键和同键更新，链长分别怎样变化？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1→7",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "键 1 放入桶 1，值为 7。",
+      "watch": "1 % 1007 = 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1→7",
+            "state": "kept"
+          },
+          {
+            "value": "1008",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "1008 除以 1007 也余 1，在同一桶追加值为 9 的记录。",
+      "watch": "1008 % 1007 = 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "unused"
+          },
+          {
+            "value": "1008",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "删除键 1 后仍能沿桶查到键 1008，返回 9。",
+      "watch": "get(1) = −1  ·  get(1008) = 9"
+    }
+  ]
+}

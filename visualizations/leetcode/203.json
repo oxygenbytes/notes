@@ -1,0 +1,97 @@
+{
+  "title": "删除节点",
+  "example": "val = 2",
+  "kind": "list",
+  "simulation": {
+    "type": "algorithm",
+    "group": "lists",
+    "algorithm": "filterList",
+    "fields": [
+      "head",
+      "val"
+    ],
+    "variants": [
+      [
+        [
+          6,
+          1,
+          6,
+          6,
+          2
+        ],
+        6
+      ],
+      [
+        [
+          6,
+          1,
+          6,
+          6,
+          2
+        ],
+        1
+      ]
+    ],
+    "question": "连续删除时，前驱需要移动吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "哑",
+            "state": "target"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          }
+        ]
+      ],
+      "caption": "加一个哑节点，方便处理开头的 2。",
+      "watch": "前驱 哑节点"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "哑",
+            "state": "target"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "跳过第一个 2，检查 1 的后继。",
+      "watch": "前驱 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "哑",
+            "state": "target"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "再跳过尾部的 2，真正的头节点是 1。",
+      "watch": "1.next → ∅"
+    }
+  ]
+}

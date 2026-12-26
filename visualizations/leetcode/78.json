@@ -1,0 +1,89 @@
+{
+  "title": "子集",
+  "example": "输入 1、2",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "backtrack",
+    "algorithm": "subsets",
+    "fields": [
+      "nums"
+    ],
+    "variants": [
+      [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      [
+        [
+          1,
+          2
+        ]
+      ]
+    ],
+    "question": "空路径为什么也是一个答案？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "∅"
+          }
+        ]
+      ],
+      "caption": "调用从空路径开始，进入函数就存一份当前路径，所以空集也在结果里。",
+      "watch": "1 个子集"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "2"
+          }
+        ]
+      ],
+      "caption": "选 1，记录 [1]。",
+      "watch": "2 个子集"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "再加 2，得到 [1, 2]。",
+      "watch": "3 个子集"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "unused"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "退回起点只选 2，加上空集一共有 4 个子集。",
+      "watch": "4 个子集"
+    }
+  ]
+}

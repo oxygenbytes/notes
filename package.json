@@ -1,0 +1,14 @@
+{
+  "name": "oxygenbytes-notes",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync": "node validate.mjs --sync",
+    "watch": "node --watch-path=solutions validate.mjs --sync",
+    "check": "node validate.mjs",
+    "test": "node validate.mjs && node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "satteri": "0.11.7"
+  }
+}

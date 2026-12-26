@@ -1,0 +1,149 @@
+{
+  "title": "层序遍历",
+  "example": "Z 字形",
+  "kind": "tree",
+  "simulation": {
+    "type": "algorithm",
+    "group": "trees",
+    "algorithm": "zigzag",
+    "fields": [
+      "root"
+    ],
+    "variants": [
+      [
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      [
+        [
+          1,
+          2,
+          3,
+          4,
+          null,
+          null,
+          6
+        ]
+      ]
+    ],
+    "question": "改变输出方向会影响下一层的入队顺序吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          }
+        ],
+        [
+          {
+            "value": "4"
+          },
+          {
+            "value": "5"
+          },
+          {
+            "value": "6"
+          },
+          {
+            "value": "7"
+          }
+        ]
+      ],
+      "caption": "第一层只有根节点 1。",
+      "watch": "出队 1  ·  输出 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "4"
+          },
+          {
+            "value": "5"
+          },
+          {
+            "value": "6"
+          },
+          {
+            "value": "7"
+          }
+        ]
+      ],
+      "caption": "出队顺序仍是 2、3。反转的是本层的输出数组，孩子仍按 4、5、6、7 入队。",
+      "watch": "出队 2, 3  ·  输出 3, 2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "4",
+            "state": "current"
+          },
+          {
+            "value": "5",
+            "state": "current"
+          },
+          {
+            "value": "6",
+            "state": "current"
+          },
+          {
+            "value": "7",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "第三层恢复正序，得到 [4, 5, 6, 7]。",
+      "watch": "出队 4, 5, 6, 7  ·  正序"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "title": "递归累加",
+  "example": "n = 4",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "numbers",
+    "algorithm": "recursion",
+    "fields": [
+      "n"
+    ],
+    "variants": [
+      [
+        5
+      ],
+      [
+        3
+      ]
+    ],
+    "question": "短路在何时停止，返回时又按什么顺序相加？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "4",
+            "state": "current"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "1"
+          }
+        ]
+      ],
+      "caption": "从 4 递归到 1，再到 0 时停止。",
+      "watch": "递归 4 → 3 → 2 → 1 → 0"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "4"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "返回时 1 加 2 得 3。",
+      "watch": "1 + 2 = 3"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "4",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "加上 3 得 6，再加 4 得 10。",
+      "watch": "3 + 3 + 4 = 10"
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "title": "四数之和",
+  "example": "目标 0",
+  "kind": "array",
+  "simulation": {
+    "type": "algorithm",
+    "group": "arrays",
+    "algorithm": "quads",
+    "fields": [
+      "nums",
+      "target"
+    ],
+    "variants": [
+      [
+        [
+          1,
+          0,
+          -1,
+          0,
+          -2,
+          2
+        ],
+        0
+      ],
+      [
+        [
+          1,
+          0,
+          -1,
+          0,
+          -2,
+          2
+        ],
+        2
+      ]
+    ],
+    "question": "固定前两项后，剩余两项应该凑多少？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "−2",
+            "state": "current"
+          },
+          {
+            "value": "−1",
+            "state": "current"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          }
+        ]
+      ],
+      "caption": "固定 −2 和 −1，还差 3。",
+      "watch": "前两项和 −3"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "−2",
+            "state": "kept"
+          },
+          {
+            "value": "−1",
+            "state": "kept"
+          },
+          {
+            "value": "0",
+            "state": "current"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "0 + 2 偏小，左端右移。",
+      "watch": "−3 + 0 + 2 = −1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "−2",
+            "state": "kept"
+          },
+          {
+            "value": "−1",
+            "state": "kept"
+          },
+          {
+            "value": "0",
+            "state": "unused"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "1 + 2 正好是 3，唯一一组和为 0。",
+      "watch": "−3 + 1 + 2 = 0"
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "title": "按删除次数分层",
+  "example": "输入 (a))",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "backtrack",
+    "algorithm": "trimParen",
+    "fields": [
+      "s"
+    ],
+    "variants": [
+      [
+        "()())()"
+      ],
+      [
+        "(a)())()"
+      ]
+    ],
+    "question": "第一次出现合法串时，为什么只需搜完这一层？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "(a))",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "第 0 层  ·  队列长度 1",
+      "caption": "扫描最后一个右括号时，余额变成 −1。当前串不合法，试着只删一个括号。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "(",
+            "state": "current"
+          },
+          {
+            "value": "a"
+          },
+          {
+            "value": ")"
+          },
+          {
+            "value": ")"
+          }
+        ],
+        [
+          {
+            "value": "a))",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "删下标 0  ·  队列 [a))]",
+      "caption": "先删左括号，得到 a))。入队并登记，普通字符 a 不参与删除。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "("
+          },
+          {
+            "value": "a"
+          },
+          {
+            "value": ")",
+            "state": "current"
+          },
+          {
+            "value": ")"
+          }
+        ],
+        [
+          {
+            "value": "a))"
+          },
+          {
+            "value": "(a)",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "删下标 2  ·  队列长度 2",
+      "caption": "删掉第一个右括号，得到新串 (a)，加入下一层。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "("
+          },
+          {
+            "value": "a"
+          },
+          {
+            "value": ")"
+          },
+          {
+            "value": ")",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "a))"
+          },
+          {
+            "value": "(a)",
+            "state": "kept"
+          }
+        ]
+      ],
+      "watch": "删下标 3  ·  visited 命中",
+      "caption": "删最后一个右括号也会得到 (a)。这条分支已经入队，不要再加一次。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "a))",
+            "state": "current"
+          },
+          {
+            "value": "(a)"
+          }
+        ],
+        [
+          {
+            "value": "a)"
+          }
+        ]
+      ],
+      "watch": "第 1 层  ·  本轮只看 2 项",
+      "caption": "a)) 不合法。它的子串 a) 排到队尾，属于下一层，不能和只删一次的候选混在一起。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "(a)",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "a)",
+            "state": "unused"
+          }
+        ]
+      ],
+      "watch": "found = true  ·  删除 1 次",
+      "caption": "(a) 合法，收下它。当前层已处理完，停止搜索，无需再试删两个括号的串。"
+    }
+  ]
+}

@@ -7,50 +7,38 @@ tags:
   - SwordOffer
   - LeetCode
 draft: false
+visualization: swordoffer/68-ii
 ---
 
 ## 题目
 
-```text
-给定一个二叉树, 找到该树中两个指定节点的最近公共祖先。
+[原题 · LCR 194 寻找二叉树的最近公共祖先 ↗](https://leetcode.cn/problems/er-cha-shu-de-zui-jin-gong-gong-zu-xian-lcof/)
 
-百度百科中最近公共祖先的定义为：“对于有根树 T 的两个结点 p、q，最近公共祖先表示为一个结点 x，满足 x 是 p、q 的祖先且 x 的深度尽可能大（
-一个节点也可以是它自己的祖先）。”
+给定一棵二叉树和其中的两个节点 p、q，找出它们最近的公共祖先。一个节点可以是它自己的祖先。
 
-例如，给定如下二叉树: root = [3,5,1,6,2,0,8,null,null,7,4]
+> 输入　`root = [3, 5, 1, 6, 2, 0, 8]，p = 5，q = 1`
+>
+> 输出　`3`
+>
+> 从 3 往左能找到 5，往右能找到 1。左右分支都非空时返回 3。
 
-示例 1:
+**范围**　所有节点的值唯一，p 和 q 是树中两个不同的节点。
 
-输入: root = [3,5,1,6,2,0,8,null,null,7,4], p = 5, q = 1
-输出: 3
-解释: 节点 5 和节点 1 的最近公共祖先是节点 3。
+## 解题思路
 
-示例 2:
+遇到目标节点就返回它。左右两边都返回非空节点时，当前节点就是分叉点。只有一边找到时就把那边的结果传上去。
 
-输入: root = [3,5,1,6,2,0,8,null,null,7,4], p = 5, q = 4
-输出: 5
-解释: 节点 5 和节点 4 的最近公共祖先是节点 5。因为根据定义最近公共祖先节点可以为节点本身。
+## 交互图解
 
-说明:
+[分步示例](https://github.com/oxygenbytes/notes/blob/main/visualizations/swordoffer/68-ii.json)
 
-所有节点的值都是唯一的。
-p、q 为不同节点且均存在于给定的二叉树中。
+## 代码实现
 
-注意：本题与主站 236 题相同：https://leetcode-cn.com/problems/lowest-common-ancestor-of-a
--binary-tree/
-Related Topics 树
-```
+### 参考实现
 
-## 参考实现
+[GitHub ↗](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-68-II.cpp)
 
 ```cpp
-/*
-* 剑指 Offer 68 - II 二叉树的最近公共祖先
-* 2021-02-18 11:49:40
-* @author oxygenbytes
-*/ 
-#include "leetcode.h" 
-
 /**
  * Definition for a binary tree node.
  * struct TreeNode {
@@ -71,8 +59,14 @@ public:
         return l ? l : r;
     }
 };
-
-     
 ```
 
-原始代码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-68-II.cpp) · [C++ (swordoffer)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-68-II.cpp)
+历史源码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-68-II.cpp)
+
+## 复杂度分析
+
+**时间**　`O(n)`。
+
+**额外空间**　`O(h)`。
+
+每个节点最多访问一次，递归栈最深为树高 h。

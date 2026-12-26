@@ -1,0 +1,105 @@
+{
+  "title": "哈希判环",
+  "example": "尾部指向 B",
+  "kind": "list",
+  "simulation": {
+    "type": "algorithm",
+    "group": "lists",
+    "algorithm": "cycleSet",
+    "fields": [
+      "head",
+      "pos"
+    ],
+    "variants": [
+      [
+        [
+          3,
+          2,
+          0,
+          -4
+        ],
+        1
+      ],
+      [
+        [
+          3,
+          2,
+          0,
+          -4
+        ],
+        -1
+      ]
+    ],
+    "question": "再次访问的是同一个节点，还是仅仅值相同？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "A",
+            "state": "current"
+          },
+          {
+            "value": "B"
+          },
+          {
+            "value": "C"
+          }
+        ]
+      ],
+      "caption": "先记录 A。",
+      "watch": "已访问 {A}",
+      "arrow": [
+        2,
+        1
+      ]
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "A",
+            "state": "kept"
+          },
+          {
+            "value": "B",
+            "state": "kept"
+          },
+          {
+            "value": "C",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "依次记录 B 和 C。",
+      "watch": "已访问 {A, B, C}",
+      "arrow": [
+        2,
+        1
+      ]
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "A"
+          },
+          {
+            "value": "B",
+            "state": "current"
+          },
+          {
+            "value": "C"
+          }
+        ]
+      ],
+      "caption": "从 C 又回到集合里的 B，存在环。",
+      "watch": "再次访问 B",
+      "arrow": [
+        2,
+        1
+      ]
+    }
+  ]
+}

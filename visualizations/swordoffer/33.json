@@ -1,0 +1,93 @@
+{
+  "title": "后序校验",
+  "example": "左右根",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "trees",
+    "algorithm": "verifyPost",
+    "fields": [
+      "postorder"
+    ],
+    "variants": [
+      [
+        [
+          1,
+          3,
+          2,
+          6,
+          5
+        ]
+      ],
+      [
+        [
+          1,
+          6,
+          3,
+          2,
+          5
+        ]
+      ]
+    ],
+    "question": "右子树中出现小于根的数说明什么？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "后序序列为 [1, 3, 2]，最后一项 2 是根。",
+      "watch": "根 2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "1 小于 2，属于左子树。",
+      "watch": "左段 [1]"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "右段只有 3，两边都是单节点，序列合法。",
+      "watch": "右段 [3]"
+    }
+  ]
+}

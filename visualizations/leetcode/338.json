@@ -1,0 +1,135 @@
+{
+  "title": "位数递推",
+  "example": "n = 5",
+  "kind": "array",
+  "simulation": {
+    "type": "algorithm",
+    "group": "numbers",
+    "algorithm": "bitCounts",
+    "fields": [
+      "n"
+    ],
+    "variants": [
+      [
+        7
+      ],
+      [
+        8
+      ]
+    ],
+    "question": "右移一位后，哪一个已有答案可以复用？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "0",
+            "state": "current"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ]
+      ],
+      "caption": "0 没有置位。",
+      "watch": "dp[0] = 0"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "0"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ]
+      ],
+      "caption": "2 右移得到 1，最低位为 0，计数仍为 1。",
+      "watch": "dp[2] = dp[1] + 0"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "0"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "·"
+          }
+        ]
+      ],
+      "caption": "3 比 1 多一个置位，4 和 2 一样。",
+      "watch": "dp[3] = dp[1] + 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "0"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "5 右移是 2，再加末位 1，得到 2。",
+      "watch": "dp[5] = dp[2] + 1"
+    }
+  ]
+}

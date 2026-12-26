@@ -1,0 +1,102 @@
+{
+  "title": "二分找峰",
+  "example": "比较右邻",
+  "kind": "array",
+  "simulation": {
+    "type": "algorithm",
+    "group": "search",
+    "algorithm": "peak",
+    "fields": [
+      "nums"
+    ],
+    "variants": [
+      [
+        [
+          1,
+          2,
+          3,
+          1
+        ]
+      ],
+      [
+        [
+          1,
+          4,
+          3,
+          1
+        ]
+      ]
+    ],
+    "question": "看相邻两格，哪一侧一定有峰值？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "4"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "caption": "2 右边更高，向右找峰。",
+      "watch": "2 < 4  ·  上坡"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "unused"
+          },
+          {
+            "value": "2",
+            "state": "unused"
+          },
+          {
+            "value": "4",
+            "state": "current"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "caption": "4 右边更低，保留 4。",
+      "watch": "4 > 3  ·  下坡"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "unused"
+          },
+          {
+            "value": "2",
+            "state": "unused"
+          },
+          {
+            "value": "4",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "unused"
+          }
+        ]
+      ],
+      "caption": "左右端重合，返回下标 2。",
+      "watch": "2 < 4 > 3"
+    }
+  ]
+}

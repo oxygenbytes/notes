@@ -1,0 +1,78 @@
+{
+  "title": "搜索树计数",
+  "example": "n = 3",
+  "kind": "array",
+  "simulation": {
+    "type": "algorithm",
+    "group": "dp",
+    "algorithm": "catalan",
+    "fields": [
+      "n"
+    ],
+    "variants": [
+      [
+        3
+      ],
+      [
+        4
+      ]
+    ],
+    "question": "同样的节点数，换根后两边各有几种选法？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "caption": "选 1 为根，右侧两项有 2 种形状。",
+      "watch": "f(0) × f(2) = 2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "caption": "选 2 为根，左右各一个节点，有 1 种。",
+      "watch": "f(1) × f(1) = 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "选 3 为根又有 2 种，合计 5 种。",
+      "watch": "f(2) × f(0) = 2"
+    }
+  ]
+}

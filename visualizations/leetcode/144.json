@@ -1,0 +1,101 @@
+{
+  "title": "前序遍历",
+  "example": "根左右",
+  "kind": "tree",
+  "simulation": {
+    "type": "algorithm",
+    "group": "trees",
+    "algorithm": "preorder",
+    "fields": [
+      "root"
+    ],
+    "variants": [
+      [
+        [
+          1,
+          2,
+          3,
+          4,
+          null,
+          5
+        ]
+      ],
+      [
+        [
+          1,
+          2,
+          3,
+          5,
+          null,
+          4
+        ]
+      ]
+    ],
+    "question": "先访问根，左右孩子互换会影响哪些位置？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "caption": "先输出根 1。",
+      "watch": "输出 [1]"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "caption": "接着输出左孩子 2。",
+      "watch": "输出 [1, 2]"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "最后是 3，顺序为 1、2、3。",
+      "watch": "输出 [1, 2, 3]"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "title": "地址回溯",
+  "example": "输入 1111",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "backtrack",
+    "algorithm": "ipRestore",
+    "fields": [
+      "s"
+    ],
+    "variants": [
+      [
+        "25525511135"
+      ],
+      [
+        "010010"
+      ]
+    ],
+    "question": "0 可以单独成段，后面还能继续接数字吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "1"
+          }
+        ]
+      ],
+      "caption": "先取第一段 1。",
+      "watch": "剩 3 位  ·  待分 3 段"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "1"
+          }
+        ]
+      ],
+      "caption": "余下三位要填三段，每段只能一位。",
+      "watch": "剩 2 位  ·  待分 2 段"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "唯一合法结果为 1.1.1.1。",
+      "watch": "4 段  ·  剩 0 位"
+    }
+  ]
+}

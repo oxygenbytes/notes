@@ -1,0 +1,126 @@
+{
+  "title": "持股状态",
+  "example": "可多次交易",
+  "kind": "array",
+  "simulation": {
+    "type": "algorithm",
+    "group": "dp",
+    "algorithm": "trading",
+    "fields": [
+      "prices"
+    ],
+    "variants": [
+      [
+        [
+          7,
+          1,
+          5,
+          3,
+          6,
+          4
+        ]
+      ],
+      [
+        [
+          7,
+          1,
+          5,
+          6,
+          6,
+          4
+        ]
+      ]
+    ],
+    "question": "今天持股，昨天可能是哪种状态？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "4"
+          }
+        ]
+      ],
+      "caption": "第一天，空仓收益 0，持股收益 −1。",
+      "watch": "空仓 0  ·  持股 −1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "4"
+          }
+        ]
+      ],
+      "caption": "在 3 卖出，空仓收益 2。",
+      "watch": "空仓 2  ·  持股 −1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "4"
+          }
+        ]
+      ],
+      "caption": "用已有收益再买入，持股收益变成 0。",
+      "watch": "空仓 2  ·  持股 0"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "4",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "最后卖出，空仓收益为 4。",
+      "watch": "空仓 4  ·  持股 0"
+    }
+  ]
+}

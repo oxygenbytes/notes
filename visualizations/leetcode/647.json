@@ -1,0 +1,283 @@
+{
+  "title": "区间回文",
+  "example": "输入 aaa  ·  行起点，列终点",
+  "kind": "matrix",
+  "simulation": {
+    "type": "algorithm",
+    "group": "dp",
+    "algorithm": "palCount",
+    "fields": [
+      "s"
+    ],
+    "variants": [
+      [
+        "aaa"
+      ],
+      [
+        "aba"
+      ]
+    ],
+    "question": "两端相等，里面也一定是回文吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "·"
+          }
+        ]
+      ],
+      "watch": "右端 0  ·  累计 1",
+      "caption": "单个字符一定是回文。按代码的外层循环，先固定右端，再从左到右枚举起点。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "·"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "·"
+          }
+        ]
+      ],
+      "watch": "右端 1  ·  累计 2",
+      "caption": "相邻两个 a 相同，下标 0 到 1 是回文。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "·"
+          }
+        ]
+      ],
+      "watch": "右端 1  ·  累计 3",
+      "caption": "下标 1 单独算一段，虽然内容和第一个 a 一样，位置却不同。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "·"
+          }
+        ],
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "·"
+          }
+        ]
+      ],
+      "watch": "右端 2  ·  累计 4",
+      "caption": "下标 0 和 2 都是 a，中间的 [1, 1] 已知是回文，所以整串也成立。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "1"
+          }
+        ],
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "·"
+          }
+        ]
+      ],
+      "watch": "右端 2  ·  累计 5",
+      "caption": "下标 1 到 2 是另一段 aa。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "1"
+          }
+        ],
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "1"
+          }
+        ],
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "右端 2  ·  累计 6",
+      "caption": "最后加上末尾的 a。上三角共六个有效区间，全部是回文。"
+    }
+  ]
+}

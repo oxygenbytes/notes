@@ -1,0 +1,195 @@
+{
+  "title": "小根堆",
+  "example": "每条链只放一个候选",
+  "kind": "list",
+  "simulation": {
+    "type": "algorithm",
+    "group": "lists",
+    "algorithm": "mergeK",
+    "fields": [
+      "lists"
+    ],
+    "variants": [
+      [
+        [
+          [
+            1,
+            4,
+            5
+          ],
+          [
+            1,
+            3,
+            4
+          ],
+          [
+            2,
+            6
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            1,
+            4,
+            5
+          ],
+          [
+            0,
+            3,
+            4
+          ],
+          [
+            2,
+            6
+          ]
+        ]
+      ]
+    ],
+    "question": "堆中每条链只放一个候选，弹出后补入谁？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "4"
+          }
+        ],
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "5"
+          }
+        ],
+        [
+          {
+            "value": "3"
+          },
+          {
+            "value": "6"
+          }
+        ]
+      ],
+      "watch": "候选 {1, 2, 3}",
+      "caption": "先把三条有序链的头节点放进小根堆。每条链后面的节点都不可能比当前头更小。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "4",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "5"
+          }
+        ],
+        [
+          {
+            "value": "3"
+          },
+          {
+            "value": "6"
+          }
+        ]
+      ],
+      "watch": "取 1  ·  候选 {2, 3, 4}",
+      "caption": "接上 1 后只补它的后继 4。下一次选的是 2，不能直接把整条 1 → 4 接过去。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "4"
+          }
+        ],
+        [
+          {
+            "value": "5",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "3",
+            "state": "kept"
+          },
+          {
+            "value": "6"
+          }
+        ]
+      ],
+      "watch": "取 2  ·  候选 {3, 4, 5}",
+      "caption": "2 的后继是 5。此时最小的候选来自第三条链。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "4",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "5"
+          }
+        ],
+        [
+          {
+            "value": "6",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "取 3  ·  候选 {4, 5, 6}",
+      "caption": "把 6 补进堆，三条链各剩一个节点。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          },
+          {
+            "value": "4",
+            "state": "current"
+          },
+          {
+            "value": "5",
+            "state": "current"
+          },
+          {
+            "value": "6",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "依次取 4、5、6  ·  堆空",
+      "caption": "后三个节点都没有后继，堆越来越小，合并完成。"
+    }
+  ]
+}

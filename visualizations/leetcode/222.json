@@ -1,0 +1,129 @@
+{
+  "title": "完全二叉树",
+  "example": "节点数",
+  "kind": "tree",
+  "simulation": {
+    "type": "algorithm",
+    "group": "trees",
+    "algorithm": "completeCount",
+    "fields": [
+      "root"
+    ],
+    "variants": [
+      [
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      [
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      ]
+    ],
+    "question": "两条极端路径等长，能省去哪些递归？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          }
+        ],
+        [
+          {
+            "value": "4"
+          },
+          {
+            "value": "5"
+          }
+        ]
+      ],
+      "caption": "从根的孩子开始计边数，最左边走两条边，最右边走一条，不能直接套满树公式。",
+      "watch": "lh = 2  ·  rh = 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "3"
+          }
+        ],
+        [
+          {
+            "value": "4",
+            "state": "kept"
+          },
+          {
+            "value": "5",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "以 2 为根的子树左右各走一条边，层数是 1 + 1，节点数为 3。",
+      "watch": "2^(1 + 1) − 1 = 3"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "4",
+            "state": "kept"
+          },
+          {
+            "value": "5",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "右子树只有 1 个节点，连同根共 3 + 1 + 1 = 5。",
+      "watch": "3 + 1 + 1 = 5"
+    }
+  ]
+}

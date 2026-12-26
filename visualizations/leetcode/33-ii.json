@@ -1,0 +1,121 @@
+{
+  "title": "两次二分",
+  "example": "目标 5",
+  "kind": "array",
+  "simulation": {
+    "type": "algorithm",
+    "group": "search",
+    "algorithm": "rotated",
+    "fields": [
+      "nums",
+      "target"
+    ],
+    "variants": [
+      [
+        [
+          4,
+          5,
+          6,
+          7,
+          0,
+          1,
+          2
+        ],
+        0
+      ],
+      [
+        [
+          4,
+          5,
+          6,
+          7,
+          0,
+          1,
+          2
+        ],
+        6
+      ]
+    ],
+    "question": "找出最小值后，目标在哪个有序区间里？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "4"
+          },
+          {
+            "value": "5"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "caption": "与末项比较，找到分界点 1。",
+      "watch": "旋转点下标 2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "4",
+            "state": "current"
+          },
+          {
+            "value": "5"
+          },
+          {
+            "value": "1",
+            "state": "unused"
+          },
+          {
+            "value": "2",
+            "state": "unused"
+          },
+          {
+            "value": "3",
+            "state": "unused"
+          }
+        ]
+      ],
+      "caption": "5 大于 3，选左段，4 偏小。",
+      "watch": "查找区间 [0, 1]"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "4"
+          },
+          {
+            "value": "5",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "unused"
+          },
+          {
+            "value": "2",
+            "state": "unused"
+          },
+          {
+            "value": "3",
+            "state": "unused"
+          }
+        ]
+      ],
+      "caption": "找到 5，返回下标 1。",
+      "watch": "nums[1] = 5"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "title": "竖式加法",
+  "example": "58 + 67",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "strings",
+    "algorithm": "addText",
+    "fields": [
+      "num1",
+      "num2"
+    ],
+    "variants": [
+      [
+        "999",
+        "1"
+      ],
+      [
+        "998",
+        "1"
+      ]
+    ],
+    "question": "最高一位还有进位，结果会多几位？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "5"
+          },
+          {
+            "value": "8",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "6"
+          },
+          {
+            "value": "7",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "个位相加得 15，写 5 进 1。",
+      "watch": "8 + 7 = 15"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "5",
+            "state": "current"
+          },
+          {
+            "value": "8"
+          }
+        ],
+        [
+          {
+            "value": "6",
+            "state": "current"
+          },
+          {
+            "value": "7"
+          }
+        ]
+      ],
+      "caption": "十位加进位得 12，写 2 进 1。",
+      "watch": "5 + 6 + 1 = 12"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "5",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "补上最高位，结果是 125。",
+      "watch": "1 × 100 + 2 × 10 + 5"
+    }
+  ]
+}

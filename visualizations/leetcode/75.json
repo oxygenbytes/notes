@@ -1,0 +1,114 @@
+{
+  "title": "三色划分",
+  "example": "0、1、2",
+  "kind": "array",
+  "simulation": {
+    "type": "algorithm",
+    "group": "arrays",
+    "algorithm": "colors",
+    "fields": [
+      "nums"
+    ],
+    "variants": [
+      [
+        [
+          2,
+          0,
+          2,
+          1,
+          1,
+          0
+        ]
+      ],
+      [
+        [
+          2,
+          2,
+          0,
+          1,
+          1,
+          0
+        ]
+      ]
+    ],
+    "question": "从右侧换回的数字为什么得再检查？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1"
+          }
+        ]
+      ],
+      "caption": "读到 2，与右端交换。",
+      "watch": "i = 0  ·  j = 0  ·  k = 2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "换来的 1 留在中间，扫描指针右移。",
+      "watch": "i = 0  ·  j = 0  ·  k = 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "0",
+            "state": "current"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "0 要与左端的 1 交换。",
+      "watch": "i = 0  ·  j = 1  ·  k = 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "0",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "未处理区间为空，排序结束。",
+      "watch": "j = 2 > k = 1"
+    }
+  ]
+}

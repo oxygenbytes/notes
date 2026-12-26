@@ -7,47 +7,45 @@ tags:
   - SwordOffer
   - LeetCode
 draft: false
+visualization: swordoffer/18
 ---
 
 ## 题目
 
-```text
-给定单向链表的头指针和一个要删除的节点的值，定义一个函数删除该节点。
+[原题 · LCR 136 删除链表的节点 ↗](https://leetcode.cn/problems/shan-chu-lian-biao-de-jie-dian-lcof/)
 
-返回删除后的链表的头节点。
+给定一个单链表的头节点和一个值，删除值等于它的节点，返回新的头节点。
 
-注意：此题对比原题有改动
+> 输入　`head = [4, 5, 1, 9]，val = 5`
+>
+> 输出　`[4, 1, 9]`
+>
+> 找到值为 5 的节点，让前面的 4 直接指向后面的 1。
 
-示例 1:
+**范围**　链表中各节点值互不相同，给定的值一定存在。
 
-输入: head = [4,5,1,9], val = 5
-输出: [4,1,9]
-解释: 给定你链表中值为 5 的第二个节点，那么在调用了你的函数之后，该链表应变为 4 -> 1 -> 9.
+<details>
+<summary>其他示例</summary>
 
-示例 2:
+- `head = [4,5,1,9], val = 1` → `[4,5,9]`
 
-输入: head = [4,5,1,9], val = 1
-输出: [4,5,9]
-解释: 给定你链表中值为 1 的第三个节点，那么在调用了你的函数之后，该链表应变为 4 -> 5 -> 9.
+</details>
 
-说明：
+## 解题思路
 
-题目保证链表中节点的值互不相同
-若使用 C 或 C++ 语言，你不需要 free 或 delete 被删除的节点
+若头节点就是目标，直接返回后继。否则找到目标的前驱，让它的 next 越过目标，指向目标后面的节点。
 
-Related Topics 链表
-```
+## 交互图解
 
-## 参考实现
+[分步示例](https://github.com/oxygenbytes/notes/blob/main/visualizations/swordoffer/18.json)
+
+## 代码实现
+
+### 参考实现
+
+[GitHub ↗](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-18.cpp)
 
 ```cpp
-/*
-* 剑指 Offer 18 删除链表的节点
-* 2021-02-18 11:32:41
-* @author oxygenbytes
-*/ 
-#include "leetcode.h" 
-
 /**
  * Definition for singly-linked list.
  * struct ListNode {
@@ -77,8 +75,14 @@ public:
         return p->next;
     }
 };
-
-     
 ```
 
-原始代码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-18.cpp) · [C++ (swordoffer)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/swordoffer/offer-18.cpp)
+历史源码　[C++ (Leetcode)](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/offer-18.cpp)
+
+## 复杂度分析
+
+**时间**　`O(n)`。
+
+**额外空间**　`O(1)`。
+
+最多找遍整条链表，删除时只需修改前驱的指针。

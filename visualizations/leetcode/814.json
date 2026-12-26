@@ -1,0 +1,103 @@
+{
+  "title": "后序剪枝",
+  "example": "删除全零子树",
+  "kind": "tree",
+  "simulation": {
+    "type": "algorithm",
+    "group": "trees",
+    "algorithm": "prune",
+    "fields": [
+      "root"
+    ],
+    "variants": [
+      [
+        [
+          1,
+          null,
+          0,
+          0,
+          1
+        ]
+      ],
+      [
+        [
+          1,
+          null,
+          0,
+          0,
+          0
+        ]
+      ]
+    ],
+    "question": "剪掉叶子后，父节点是否也要剪掉？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          }
+        ],
+        [
+          {
+            "value": "0"
+          },
+          {
+            "value": "1"
+          }
+        ],
+        [
+          {
+            "value": "0",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "最下方的 0 是叶子，删除。",
+      "watch": "叶子 0 → ∅"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          }
+        ],
+        [
+          {
+            "value": "0",
+            "state": "current"
+          },
+          {
+            "value": "1"
+          }
+        ]
+      ],
+      "caption": "左侧的 0 现在也没有孩子，继续剪掉。",
+      "watch": "左子树 0 → ∅"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "",
+            "state": "blank"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "根和右侧的 1 保留。",
+      "watch": "根 1  ·  右孩子 1"
+    }
+  ]
+}

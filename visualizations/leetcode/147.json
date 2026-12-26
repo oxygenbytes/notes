@@ -1,0 +1,93 @@
+{
+  "title": "插入排序",
+  "example": "维护有序前缀",
+  "kind": "list",
+  "simulation": {
+    "type": "algorithm",
+    "group": "lists",
+    "algorithm": "insertion",
+    "fields": [
+      "head"
+    ],
+    "variants": [
+      [
+        [
+          4,
+          2,
+          1,
+          3
+        ]
+      ],
+      [
+        [
+          1,
+          2,
+          4,
+          3
+        ]
+      ]
+    ],
+    "question": "新节点插在有序链头还是链中？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "3",
+            "state": "current"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          }
+        ]
+      ],
+      "caption": "先把 3 放入有序链。",
+      "watch": "有序段 [3]"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "2"
+          }
+        ]
+      ],
+      "caption": "把 1 插到 3 前面。",
+      "watch": "1 < 3"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "2 插入中间，链表有序。",
+      "watch": "1 < 2 < 3"
+    }
+  ]
+}

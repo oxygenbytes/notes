@@ -1,0 +1,133 @@
+{
+  "title": "连续序列",
+  "example": "目标 9  ·  连续正整数",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "search",
+    "algorithm": "consecutive",
+    "fields": [
+      "target"
+    ],
+    "variants": [
+      [
+        15
+      ],
+      [
+        16
+      ]
+    ],
+    "question": "窗口和正好相等时，接下来移动哪一端？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "[1, 2]  ·  和 3",
+      "caption": "长度至少为 2，从 1 和 2 开始，和偏小。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "[1, 3]  ·  和 6",
+      "caption": "增加右端，仍小于 9。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "4"
+          }
+        ]
+      ],
+      "watch": "[1, 4]  ·  和 10",
+      "caption": "已经超过 9，左端的 1 应该移出去。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          },
+          {
+            "value": "4",
+            "state": "kept"
+          }
+        ]
+      ],
+      "watch": "[2, 4]  ·  和 9",
+      "caption": "记录第一组。只动一边不会再等于 9，因此两端一起前移。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "3",
+            "state": "current"
+          },
+          {
+            "value": "4"
+          },
+          {
+            "value": "5"
+          }
+        ]
+      ],
+      "watch": "[3, 5]  ·  和 12",
+      "caption": "和偏大，移走 3。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "4",
+            "state": "kept"
+          },
+          {
+            "value": "5",
+            "state": "kept"
+          }
+        ]
+      ],
+      "watch": "[4, 5]  ·  和 9",
+      "caption": "记录第二组。再往右，最小的两个数 5 和 6 加起来已经超过 9，不会再有解。"
+    }
+  ]
+}

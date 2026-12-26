@@ -1,0 +1,103 @@
+{
+  "title": "反向中序",
+  "example": "累加",
+  "kind": "tree",
+  "simulation": {
+    "type": "algorithm",
+    "group": "trees",
+    "algorithm": "greater",
+    "fields": [
+      "root"
+    ],
+    "variants": [
+      [
+        [
+          4,
+          1,
+          6,
+          0,
+          2,
+          5,
+          7
+        ]
+      ],
+      [
+        [
+          4,
+          1,
+          6,
+          0,
+          2,
+          5,
+          8
+        ]
+      ]
+    ],
+    "question": "最大值增加一，哪些节点会跟着变？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "2"
+          }
+        ],
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "从最大的 3 开始。",
+      "watch": "sum = 3"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "5",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "回到根，2 加上 3 变成 5。",
+      "watch": "sum = 3 + 2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "5",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "6",
+            "state": "current"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "最后访问 1，加上累计值 5，变成 6。",
+      "watch": "sum = 5 + 1"
+    }
+  ]
+}

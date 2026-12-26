@@ -1,0 +1,90 @@
+{
+  "title": "读取整数",
+  "example": "输入 −42x",
+  "kind": "array",
+  "simulation": {
+    "type": "algorithm",
+    "group": "strings",
+    "algorithm": "atoi",
+    "fields": [
+      "s"
+    ],
+    "variants": [
+      [
+        " -42x7"
+      ],
+      [
+        "-2147483649"
+      ]
+    ],
+    "question": "碰到非数字或超出下界，哪一步停止？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "−",
+            "state": "current"
+          },
+          {
+            "value": "4"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "x"
+          }
+        ]
+      ],
+      "caption": "先记下负号。",
+      "watch": "符号 −1  ·  累计 0"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "−"
+          },
+          {
+            "value": "4",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "x"
+          }
+        ]
+      ],
+      "caption": "读出 4 和 2，累积值为 42。",
+      "watch": "4 × 10 + 2 = 42"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "−"
+          },
+          {
+            "value": "4",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "x",
+            "state": "unused"
+          }
+        ]
+      ],
+      "caption": "在 x 处停下，带回符号，返回 −42。",
+      "watch": "−1 × 42 = −42"
+    }
+  ]
+}

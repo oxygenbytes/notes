@@ -1,0 +1,80 @@
+{
+  "title": "中心扩展",
+  "example": "输入 bab",
+  "kind": "array",
+  "simulation": {
+    "type": "algorithm",
+    "group": "strings",
+    "algorithm": "palindrome",
+    "fields": [
+      "s"
+    ],
+    "variants": [
+      [
+        "babad"
+      ],
+      [
+        "cbbd"
+      ]
+    ],
+    "question": "最长回文的中心一定是某个字符吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "b",
+            "state": "current"
+          },
+          {
+            "value": "a"
+          },
+          {
+            "value": "b"
+          }
+        ]
+      ],
+      "caption": "第一个中心只有一个字符。",
+      "watch": "中心 0  ·  半径 0"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "b"
+          },
+          {
+            "value": "a",
+            "state": "current"
+          },
+          {
+            "value": "b"
+          }
+        ]
+      ],
+      "caption": "以 a 为中心向两侧扩展。",
+      "watch": "中心 1  ·  s[0] = s[2]"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "b",
+            "state": "kept"
+          },
+          {
+            "value": "a",
+            "state": "kept"
+          },
+          {
+            "value": "b",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "两侧都是 b，得到最长回文 bab。",
+      "watch": "区间 [0, 2]  ·  长度 3"
+    }
+  ]
+}

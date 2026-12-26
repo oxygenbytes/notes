@@ -6,54 +6,36 @@ topic: 链表
 tags:
   - LeetCode
 draft: false
+visualization: leetcode/142-ii
 ---
-
-[原题 ↗](https://leetcode.cn/problems/linked-list-cycle-ii/)
-
-相遇后让一个指针回到头部，两者再以相同速度移动，下一次相遇就是入环点。
 
 ## 题目
 
-```text
-给定一个链表，返回链表开始入环的第一个节点。 如果链表无环，则返回 null。
+[原题 ↗](https://leetcode.cn/problems/linked-list-cycle-ii/)
 
-为了表示给定链表中的环，我们使用整数 pos 来表示链表尾连接到链表中的位置（索引从 0 开始）。 如果 pos 是 -1，则在该链表中没有环。注意，po
-s 仅仅是用于标识环的情况，并不会作为参数传递到函数中。
+给定链表头节点，返回第一次进入环的节点。没有环时返回空指针。pos 只用来说明尾节点接回哪里，不能作为函数参数，也不能修改链表。
 
-说明：不允许修改给定的链表。
+> 输入　`head = [3, 2, 0, -4]，pos = 1`
+>
+> 输出　`下标 1 对应的节点（值为 2）`
+>
+> 尾部连回下标 1，入口是值为 2 的那个节点。返回这个节点本身。
 
-进阶：
+**范围**　链表长度不超过 10⁴，pos 是有效下标或 −1。
 
-你是否可以使用 O(1) 空间解决此题？
+## 解题思路
 
-示例 1：
+相遇后让一个指针回到头部，两者再以相同速度移动，下一次相遇就是入环点。
 
-输入：head = [3,2,0,-4], pos = 1
-输出：返回索引为 1 的链表节点
-解释：链表中有一个环，其尾部连接到第二个节点。
+## 交互图解
 
-示例 2：
+[分步示例](https://github.com/oxygenbytes/notes/blob/main/visualizations/leetcode/142-ii.json)
 
-输入：head = [1,2], pos = 0
-输出：返回索引为 0 的链表节点
-解释：链表中有一个环，其尾部连接到第一个节点。
+## 代码实现
 
-示例 3：
+### C++ 解法
 
-输入：head = [1], pos = -1
-输出：返回 null
-解释：链表中没有环。
-
-提示：
-
-链表中节点的数目范围在范围 [0, 104] 内
--105 <= Node.val <= 105
-pos 的值为 -1 或者链表中的一个有效索引
-
-Related Topics 链表 双指针
-```
-
-## C++ 解法
+[GitHub ↗](https://github.com/oxygenbytes/notes/blob/main/solutions/articles/leetcode/142-ii.cpp)
 
 ```cpp
 class Solution {
@@ -85,16 +67,11 @@ public:
 };
 ```
 
-## 早期写法
+### 早期写法
+
+[GitHub ↗](https://github.com/oxygenbytes/notes/blob/main/solutions/articles/leetcode/142-ii.early.cpp)
 
 ```cpp
-/*
-* 142 环形链表 II
-* 2021-03-04 13:46:32
-* @author oxygenbytes
-*/ 
-#include "leetcode.h" 
-
 /**
  * Definition for singly-linked list.
  * struct ListNode {
@@ -139,12 +116,16 @@ public:
         return fast;
     }
 };
-
-     
 ```
 
-## 其他版本
+历史源码　[C++](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/lc-142.cpp)
 
-- [2021-02-27 的题解](/leetcode/list/142环形链表-ii/)
+其他版本　[2021-02-27 的题解](/leetcode/list/142环形链表-ii/)
 
-原始代码　[C++](https://github.com/oxygenbytes/notes/blob/main/solutions/cpp/leetcode/lc-142.cpp)
+## 复杂度分析
+
+**时间**　`O(n)`。
+
+**额外空间**　`O(1)`。
+
+找相遇点至多走链长加一圈，再同步走到入口。只保存几个指针。

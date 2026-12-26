@@ -1,0 +1,119 @@
+{
+  "title": "分组反转",
+  "example": "k = 2",
+  "kind": "list",
+  "simulation": {
+    "type": "algorithm",
+    "group": "lists",
+    "algorithm": "groups",
+    "fields": [
+      "head",
+      "k"
+    ],
+    "variants": [
+      [
+        [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        2
+      ],
+      [
+        [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        3
+      ]
+    ],
+    "question": "剩余节点够不够反转一整组？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "4"
+          },
+          {
+            "value": "5"
+          }
+        ]
+      ],
+      "caption": "先数够两个节点。",
+      "watch": "第 1 组 [1, 2]"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          },
+          {
+            "value": "4",
+            "state": "current"
+          },
+          {
+            "value": "5"
+          }
+        ]
+      ],
+      "caption": "第一组反转，继续检查第二组。",
+      "watch": "第 2 组 [3, 4]"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "4",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "kept"
+          },
+          {
+            "value": "5",
+            "state": "unused"
+          }
+        ]
+      ],
+      "caption": "最后只剩一个节点，不足一组，保持原样。",
+      "watch": "剩余 1 < k"
+    }
+  ]
+}

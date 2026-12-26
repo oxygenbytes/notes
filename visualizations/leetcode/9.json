@@ -1,0 +1,81 @@
+{
+  "title": "整数回文",
+  "example": "121",
+  "kind": "array",
+  "simulation": {
+    "type": "algorithm",
+    "group": "numbers",
+    "algorithm": "palInt",
+    "fields": [
+      "x"
+    ],
+    "variants": [
+      [
+        121
+      ],
+      [
+        -121
+      ]
+    ],
+    "question": "符号也参与回文比较吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "取末位 1。",
+      "watch": "剩余 12  ·  逆序 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "当前逆序值是 12。",
+      "watch": "剩余 1  ·  逆序 12"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "最后得到 121，和原数相等。",
+      "watch": "121 = 121"
+    }
+  ]
+}

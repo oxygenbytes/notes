@@ -1,0 +1,133 @@
+{
+  "title": "双指针",
+  "example": "蓝色为已结算的水",
+  "kind": "bars",
+  "simulation": {
+    "type": "algorithm",
+    "group": "arrays",
+    "algorithm": "rain",
+    "fields": [
+      "height"
+    ],
+    "variants": [
+      [
+        [
+          3,
+          0,
+          2,
+          0,
+          4
+        ]
+      ],
+      [
+        [
+          3,
+          0,
+          2,
+          0,
+          1
+        ]
+      ]
+    ],
+    "question": "降低右墙，哪一格的水位先受影响？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "左高 2 < 右高 3",
+      "caption": "右边已经有 3 挡住。只要左侧最高还是 2，就能确定左侧当前列的水面，先处理左边。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "water": 0
+          },
+          {
+            "value": "0",
+            "state": "current",
+            "water": 2
+          },
+          {
+            "value": "1",
+            "water": 0
+          },
+          {
+            "value": "3",
+            "water": 0
+          }
+        ]
+      ],
+      "watch": "下标 1  ·  水深 2 − 0 = 2",
+      "caption": "左侧最高仍是 2。当前列高度为 0，可以装两格水。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "water": 0
+          },
+          {
+            "value": "0",
+            "water": 2
+          },
+          {
+            "value": "1",
+            "state": "current",
+            "water": 1
+          },
+          {
+            "value": "3",
+            "water": 0
+          }
+        ]
+      ],
+      "watch": "下标 2  ·  水深 2 − 1 = 1",
+      "caption": "这一列已经有一格柱子，只能再装一格水。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "water": 0
+          },
+          {
+            "value": "0",
+            "water": 2
+          },
+          {
+            "value": "1",
+            "water": 1
+          },
+          {
+            "value": "3",
+            "state": "current",
+            "water": 0
+          }
+        ]
+      ],
+      "watch": "总量 0 + 2 + 1 + 0 = 3",
+      "caption": "最后一列左右最高都变成 3，柱顶没有水。整段一共装 3 格水。"
+    }
+  ]
+}

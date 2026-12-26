@@ -1,0 +1,188 @@
+{
+  "title": "单调队列",
+  "example": "k = 3",
+  "kind": "array",
+  "simulation": {
+    "type": "algorithm",
+    "group": "search",
+    "algorithm": "sliding",
+    "fields": [
+      "nums",
+      "k"
+    ],
+    "variants": [
+      [
+        [
+          1,
+          3,
+          -1,
+          -3,
+          5,
+          3,
+          6,
+          7
+        ],
+        3
+      ],
+      [
+        [
+          1,
+          3,
+          -1,
+          -3,
+          5,
+          3,
+          6,
+          7
+        ],
+        2
+      ]
+    ],
+    "question": "旧的最大值什么时候过期？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current",
+            "above": "读",
+            "below": "队头"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "4"
+          }
+        ]
+      ],
+      "watch": "队列下标 [0]  ·  输出 []",
+      "caption": "1 入队。队列保存下标，才能判断何时滑出窗口。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "3",
+            "state": "current",
+            "above": "读",
+            "below": "队头"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "4"
+          }
+        ]
+      ],
+      "watch": "队列下标 [1]  ·  输出 []",
+      "caption": "3 更大，而且比 1 更晚过期。下标 0 不可能再当最大值，从队尾删除。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "3",
+            "state": "kept",
+            "below": "队头"
+          },
+          {
+            "value": "2",
+            "state": "current",
+            "above": "读",
+            "below": "队尾"
+          },
+          {
+            "value": "4"
+          }
+        ]
+      ],
+      "watch": "队列下标 [1, 2]  ·  输出 [3]",
+      "caption": "2 小于 3，排在它后面。窗口第一次满，读队头对应的 3。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "unused"
+          },
+          {
+            "value": "3",
+            "state": "kept",
+            "below": "队头"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "4",
+            "state": "current",
+            "above": "读"
+          }
+        ]
+      ],
+      "watch": "队列下标 [1]  ·  输出 [3]",
+      "caption": "窗口左端移到 1。下标 0 早已淘汰，不必再删。新来的 4 先从队尾挤掉 2。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "unused"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "4",
+            "state": "current",
+            "above": "读"
+          }
+        ]
+      ],
+      "watch": "队列下标 []  ·  输出 [3]",
+      "caption": "3 也不大于 4，继续从队尾弹出。只检查一次就会把 3 错留在队头。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "unused"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "4",
+            "state": "current",
+            "above": "读",
+            "below": "队头"
+          }
+        ]
+      ],
+      "watch": "队列下标 [3]  ·  输出 [3, 4]",
+      "caption": "把下标 3 放进队尾。现在队头的值是 4，两个窗口的结果为 [3, 4]。"
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+{
+  "title": "嵌套解码",
+  "example": "2[a3[b]]",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "strings",
+    "algorithm": "expand",
+    "fields": [
+      "s"
+    ],
+    "variants": [
+      [
+        "3[a2[c]]"
+      ],
+      [
+        "3[a]2[c]"
+      ]
+    ],
+    "question": "括号嵌套时，数字作用在哪段字符串上？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "["
+          },
+          {
+            "value": "a"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "["
+          },
+          {
+            "value": "b"
+          },
+          {
+            "value": "]"
+          },
+          {
+            "value": "]"
+          }
+        ]
+      ],
+      "watch": "curNum = 2",
+      "caption": "连续的数字组成重复次数。读到左括号前，还不能展开。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "[",
+            "state": "current"
+          },
+          {
+            "value": "a"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "["
+          },
+          {
+            "value": "b"
+          },
+          {
+            "value": "]"
+          },
+          {
+            "value": "]"
+          }
+        ]
+      ],
+      "watch": "次数栈 [2]  ·  前缀栈 [空]",
+      "caption": "把 2 和空前缀压进两个栈，清空当前次数和字符串。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "["
+          },
+          {
+            "value": "a",
+            "state": "current"
+          },
+          {
+            "value": "3",
+            "state": "current"
+          },
+          {
+            "value": "["
+          },
+          {
+            "value": "b"
+          },
+          {
+            "value": "]"
+          },
+          {
+            "value": "]"
+          }
+        ]
+      ],
+      "watch": "当前串 a  ·  次数 3",
+      "caption": "外层先读到 a。里层的重复次数是 3。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "["
+          },
+          {
+            "value": "a"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "[",
+            "state": "current"
+          },
+          {
+            "value": "b",
+            "state": "current"
+          },
+          {
+            "value": "]"
+          },
+          {
+            "value": "]"
+          }
+        ]
+      ],
+      "watch": "次数栈 [2, 3]  ·  前缀栈 [空, a]",
+      "caption": "保存外层已经读出的 a，开始单独收集内层的 b。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "["
+          },
+          {
+            "value": "a"
+          },
+          {
+            "value": "3"
+          },
+          {
+            "value": "["
+          },
+          {
+            "value": "b",
+            "state": "kept"
+          },
+          {
+            "value": "]",
+            "state": "current"
+          },
+          {
+            "value": "]"
+          }
+        ]
+      ],
+      "watch": "弹出 3 和 a  ·  a + bbb",
+      "caption": "遇到右括号，先重复内层 b，再把保存的前缀接回去。内层结束时当前串是 abbb。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2"
+          },
+          {
+            "value": "["
+          },
+          {
+            "value": "abbb",
+            "state": "kept"
+          },
+          {
+            "value": "]",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "弹出 2 和空串  ·  两栈均空",
+      "caption": "外层的 2 作用于整个 abbb，返回 abbbabbb。"
+    }
+  ]
+}

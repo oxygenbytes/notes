@@ -1,0 +1,92 @@
+{
+  "title": "连续计数",
+  "example": "n = 4",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "strings",
+    "algorithm": "describe",
+    "fields": [
+      "n"
+    ],
+    "variants": [
+      [
+        5
+      ],
+      [
+        6
+      ]
+    ],
+    "question": "连续的 1 要合成一组还是逐个读？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "第一项是 1。",
+      "watch": "第 1 项  1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "一个 1，读成 11。",
+      "watch": "第 2 项  11"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "两个 1，读成 21。",
+      "watch": "第 3 项  21"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "一个 2、一个 1，第四项是 1211。",
+      "watch": "第 4 项  12 + 11"
+    }
+  ]
+}

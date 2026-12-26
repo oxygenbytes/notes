@@ -1,0 +1,76 @@
+{
+  "title": "二分整数根",
+  "example": "x = 8",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "search",
+    "algorithm": "sqrt",
+    "fields": [
+      "x"
+    ],
+    "variants": [
+      [
+        16
+      ],
+      [
+        15
+      ]
+    ],
+    "question": "平方数减一，整数根会减一吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "0"
+          },
+          {
+            "value": "4",
+            "state": "current"
+          },
+          {
+            "value": "8"
+          }
+        ]
+      ],
+      "caption": "区间 [0, 8] 的中点 4 太大。",
+      "watch": "4 > 8 ÷ 4"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "0"
+          },
+          {
+            "value": "2",
+            "state": "current"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "caption": "上次排除了 4 和更大的数。在 [0, 3] 里向上取中点 2，平方不超过 8。",
+      "watch": "2 ≤ 8 ÷ 2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "2",
+            "state": "kept"
+          },
+          {
+            "value": "3",
+            "state": "unused"
+          }
+        ]
+      ],
+      "caption": "3 的平方为 9，返回 2。",
+      "watch": "2² ≤ 8 < 3²"
+    }
+  ]
+}

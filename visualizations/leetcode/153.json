@@ -1,0 +1,114 @@
+{
+  "title": "二分",
+  "example": "对照第二种写法",
+  "kind": "array",
+  "simulation": {
+    "type": "algorithm",
+    "group": "search",
+    "algorithm": "minimum",
+    "fields": [
+      "nums"
+    ],
+    "variants": [
+      [
+        [
+          4,
+          5,
+          1,
+          2,
+          3
+        ]
+      ],
+      [
+        [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      ]
+    ],
+    "question": "没有旋转时最小值还会落在中间吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "4"
+          },
+          {
+            "value": "5"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "2"
+          },
+          {
+            "value": "3"
+          }
+        ]
+      ],
+      "caption": "中点 1 不大于末尾的 3，保留左半边和中点。",
+      "watch": "[0, 4]  ·  mid = 2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "4"
+          },
+          {
+            "value": "5",
+            "state": "current"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "2",
+            "state": "unused"
+          },
+          {
+            "value": "3",
+            "state": "unused"
+          }
+        ]
+      ],
+      "caption": "5 大于 3，向右找。",
+      "watch": "[0, 2]  ·  mid = 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "4",
+            "state": "unused"
+          },
+          {
+            "value": "5",
+            "state": "unused"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "2",
+            "state": "unused"
+          },
+          {
+            "value": "3",
+            "state": "unused"
+          }
+        ]
+      ],
+      "caption": "区间缩到一个位置，最小值为 1。",
+      "watch": "[2, 2]  ·  最小下标 2"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "title": "异或",
+  "example": "4、1、4",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "numbers",
+    "algorithm": "xorOne",
+    "fields": [
+      "nums"
+    ],
+    "variants": [
+      [
+        [
+          4,
+          1,
+          2,
+          1,
+          2
+        ]
+      ],
+      [
+        [
+          4,
+          1,
+          2,
+          4,
+          2
+        ]
+      ]
+    ],
+    "question": "配对的数在异或里怎样抵消？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "4",
+            "state": "current"
+          },
+          {
+            "value": "1"
+          },
+          {
+            "value": "4"
+          }
+        ]
+      ],
+      "caption": "从 0 开始异或，得到 4。",
+      "watch": "000 ⊕ 100 = 100"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "4",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          },
+          {
+            "value": "4"
+          }
+        ]
+      ],
+      "caption": "4 异或 1 得 5。",
+      "watch": "100 ⊕ 001 = 101"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "4",
+            "state": "kept"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "4",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "5 异或 4 得 1，两个 4 抵消。",
+      "watch": "101 ⊕ 100 = 001"
+    }
+  ]
+}

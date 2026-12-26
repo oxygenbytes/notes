@@ -1,0 +1,81 @@
+{
+  "title": "按位取反",
+  "example": "5",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "numbers",
+    "algorithm": "invertBits",
+    "fields": [
+      "n"
+    ],
+    "variants": [
+      [
+        5
+      ],
+      [
+        8
+      ]
+    ],
+    "question": "只翻转有效位，最高位左边要保留吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "0"
+          },
+          {
+            "value": "1",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "最低位 1 变为 0。",
+      "watch": "第 0 位 1 → 0"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "1"
+          },
+          {
+            "value": "0",
+            "state": "current"
+          },
+          {
+            "value": "0",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "中间的 0 变为 1。",
+      "watch": "第 1 位 0 → 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "0",
+            "state": "current"
+          },
+          {
+            "value": "1",
+            "state": "kept"
+          },
+          {
+            "value": "0",
+            "state": "kept"
+          }
+        ]
+      ],
+      "caption": "最高位变为 0，二进制 010 即 2。",
+      "watch": "第 2 位 1 → 0"
+    }
+  ]
+}

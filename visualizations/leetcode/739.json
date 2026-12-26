@@ -1,0 +1,118 @@
+{
+  "title": "单调栈",
+  "example": "从右向左扫描",
+  "kind": "array",
+  "simulation": {
+    "type": "algorithm",
+    "group": "structures",
+    "algorithm": "warmer",
+    "fields": [
+      "temperatures"
+    ],
+    "variants": [
+      [
+        [
+          73,
+          74,
+          75,
+          71,
+          69,
+          72,
+          76,
+          73
+        ]
+      ],
+      [
+        [
+          73,
+          74,
+          75,
+          71,
+          69,
+          72,
+          75,
+          73
+        ]
+      ]
+    ],
+    "question": "一样暖的一天可以算作更暖吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "73"
+          },
+          {
+            "value": "71"
+          },
+          {
+            "value": "74",
+            "state": "current"
+          }
+        ]
+      ],
+      "watch": "i = 2  ·  栈空  ·  等 0 天",
+      "caption": "最后一天没有未来的温度，答案为 0。把下标 2 入栈。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "73"
+          },
+          {
+            "value": "71",
+            "state": "current"
+          },
+          {
+            "value": "74",
+            "state": "kept"
+          }
+        ]
+      ],
+      "watch": "i = 1  ·  2 − 1 = 1",
+      "caption": "74 比 71 高，栈顶正好是下一天。记录 1 天，把下标 1 压到 2 上面。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "73",
+            "state": "current"
+          },
+          {
+            "value": "71",
+            "state": "unused"
+          },
+          {
+            "value": "74",
+            "state": "kept"
+          }
+        ]
+      ],
+      "watch": "栈 [2, 1] → [2]",
+      "caption": "71 不够暖，弹出下标 1。对更早的日子来说，73 也比 71 更近、更暖。"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "73",
+            "state": "current"
+          },
+          {
+            "value": "71"
+          },
+          {
+            "value": "74",
+            "state": "kept"
+          }
+        ]
+      ],
+      "watch": "i = 0  ·  2 − 0 = 2",
+      "caption": "栈顶留下 74，比 73 高，两天后才升温。按原下标读出 [2, 1, 0]。"
+    }
+  ]
+}

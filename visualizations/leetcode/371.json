@@ -1,0 +1,87 @@
+{
+  "title": "位运算加法",
+  "example": "3 + 1",
+  "kind": "rows",
+  "simulation": {
+    "type": "algorithm",
+    "group": "numbers",
+    "algorithm": "bitAdd",
+    "fields": [
+      "a",
+      "b"
+    ],
+    "variants": [
+      [
+        7,
+        1
+      ],
+      [
+        6,
+        1
+      ]
+    ],
+    "question": "连续的 1 会让进位传几轮？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "011",
+            "state": "current"
+          },
+          {
+            "value": "001"
+          }
+        ]
+      ],
+      "caption": "先算 3 和 1 的异或与进位。",
+      "watch": "a = 3  ·  b = 1"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "010",
+            "state": "current"
+          },
+          {
+            "value": "010"
+          }
+        ]
+      ],
+      "caption": "不带进位的和是 2，进位也是 2。",
+      "watch": "异或 2  ·  进位 2"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "000"
+          },
+          {
+            "value": "100",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "两个 2 相加又向前进一位。",
+      "watch": "异或 0  ·  进位 4"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "100",
+            "state": "kept"
+          },
+          {
+            "value": "000"
+          }
+        ]
+      ],
+      "caption": "进位清零，返回 4。",
+      "watch": "异或 4  ·  进位 0"
+    }
+  ]
+}

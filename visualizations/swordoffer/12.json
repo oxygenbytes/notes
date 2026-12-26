@@ -1,0 +1,137 @@
+{
+  "title": "路径搜索",
+  "example": "单词 ABD",
+  "kind": "matrix",
+  "simulation": {
+    "type": "algorithm",
+    "group": "matrix",
+    "algorithm": "word",
+    "fields": [
+      "grid",
+      "word"
+    ],
+    "variants": [
+      [
+        [
+          [
+            "A",
+            "B",
+            "C",
+            "E"
+          ],
+          [
+            "S",
+            "F",
+            "C",
+            "S"
+          ],
+          [
+            "A",
+            "D",
+            "E",
+            "E"
+          ]
+        ],
+        "ABCCED"
+      ],
+      [
+        [
+          [
+            "A",
+            "B",
+            "C",
+            "E"
+          ],
+          [
+            "S",
+            "F",
+            "C",
+            "S"
+          ],
+          [
+            "A",
+            "D",
+            "E",
+            "E"
+          ]
+        ],
+        "ABCB"
+      ]
+    ],
+    "question": "走过的 B 能在同一路径里再用一次吗？"
+  },
+  "steps": [
+    {
+      "rows": [
+        [
+          {
+            "value": "A",
+            "state": "current"
+          },
+          {
+            "value": "B"
+          }
+        ],
+        [
+          {
+            "value": "C"
+          },
+          {
+            "value": "D"
+          }
+        ]
+      ],
+      "caption": "从 A 开始。",
+      "watch": "路径 A  ·  待匹配 BD"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "A",
+            "state": "kept"
+          },
+          {
+            "value": "B",
+            "state": "current"
+          }
+        ],
+        [
+          {
+            "value": "C"
+          },
+          {
+            "value": "D"
+          }
+        ]
+      ],
+      "caption": "向右找到 B，不能回头再用 A。",
+      "watch": "路径 AB  ·  待匹配 D"
+    },
+    {
+      "rows": [
+        [
+          {
+            "value": "A",
+            "state": "kept"
+          },
+          {
+            "value": "B",
+            "state": "kept"
+          }
+        ],
+        [
+          {
+            "value": "C"
+          },
+          {
+            "value": "D",
+            "state": "current"
+          }
+        ]
+      ],
+      "caption": "向下读到 D，单词匹配完成。",
+      "watch": "路径 ABD  ·  匹配完毕"
+    }
+  ]
+}
